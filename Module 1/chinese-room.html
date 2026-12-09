@@ -227,7 +227,17 @@
     {t:'From the outside, the room does its job well.',ok:true,why:'Yes. Behavioral performance is real and observable.'}
   ];
   var $=function(id){return document.getElementById(id)};
-  var order,idx,reply,tries,startTime,log,sorted;
+  var order,idx,reply,tries,startTime,log,sorted,cardTries,sortWrong;
+  // Tell the session's tutor what the student did (Arthur embedded-activity reporting).
+  // Safe when the page is opened on its own or inside the lesson: nothing there listens for it.
+  function tellTutor(event,detail){
+    try{
+      if(window.parent===window)return;
+      var m={type:'arthur:stage',event:event};
+      if(detail)m.detail=String(detail).slice(0,500);
+      window.parent.postMessage(m,'*');
+    }catch(e){}
+  }
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function sym(ch,cls){var b=el('span','sym'+(cls?' '+cls:''),ch);b.setAttribute('aria-label',SYM[ch]);return b}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -274,7 +284,7 @@
     r.forEach(function(ch){inc.appendChild(sym(ch))});
     inc.setAttribute('aria-label','Incoming message: '+names(r));
     inc.classList.remove('arrive');void inc.offsetWidth;inc.classList.add('arrive');
-    reply=[];renderReply();renderDots();
+    reply=[];renderReply();renderDots();cardTries=0;
   }
   function send(){
     if(mode==='shift')return shiftSend();
@@ -283,15 +293,17 @@
     if(same(reply,rule[1])){
       log.push({inp:rule[0],out:rule[1]});
       idx++;
+      tellTutor('progress','Card '+idx+' of '+order.length+' correct: received '+names(rule[0])+', returned '+names(rule[1])+(cardTries?' after '+cardTries+' wrong '+(cardTries===1?'try':'tries'):' on the first try')+'.');
       if(idx<order.length){
         say('ok','Correct reply sent. Next card.');showCard();
       }else{
         renderDots();finish();
       }
     }else{
-      tries++;
+      tries++;cardTries++;
       var r=$('reply');r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');
       say('bad','That does not match the rulebook row for '+names(rule[0])+'. Check the row, then try again.');
+      if(cardTries===3)tellTutor('failure','Three wrong tries on card '+(idx+1)+' of '+order.length+' (received '+names(rule[0])+'). Last reply sent: '+names(reply)+'. They may be reading the wrong rulebook row.');
       reply=[];renderReply();
     }
   }
@@ -312,12 +324,13 @@
     var p2=el('p','','Before you read on, answer these privately in your notes: Did you understand the symbols? What did you know how to do?');
     $('you').appendChild(p1);$('you').appendChild(p2);
     buildSort();
+    tellTutor('success','All '+log.length+' cards answered correctly in about '+secs+' seconds with '+tries+' wrong '+(tries===1?'try':'tries')+' in total. The observer window (log of messages in and replies out) is now open, with private notes and the six-statement sort below it.');
     $('observe').classList.add('show');
     $('observe').scrollIntoView&&setTimeout(function(){$('observe').scrollIntoView({behavior:'smooth',block:'start'})},60);
     fit();
   }
   function buildSort(){
-    var ul=$('sort');ul.innerHTML='';sorted=0;$('final').className='status final';
+    var ul=$('sort');ul.innerHTML='';sorted=0;sortWrong=0;$('final').className='status final';
     shuffle(STATEMENTS).forEach(function(st){
       var li=el('li');li.appendChild(el('span','q',st.t));
       var ch=el('span','choices');
@@ -331,6 +344,8 @@
           li.appendChild(w);
           Array.prototype.forEach.call(ch.children,function(x){x.disabled=true});
           if(!good){
+            sortWrong++;
+            tellTutor('progress','Statement sort: judged "'+st.t+'" as '+(o[1]?'supported by the log':'not settled by the log')+', which is wrong. Retrying.');
             var retry=el('button',null,'Try the other box');retry.type='button';
             retry.addEventListener('click',function(){li.classList.remove('wrong');w.remove();retry.remove();Array.prototype.forEach.call(ch.children,function(x){x.disabled=false})});
             w.appendChild(document.createTextNode(' '));w.appendChild(retry)}
@@ -343,6 +358,7 @@
     });
   }
   function done(){
+    tellTutor('done','Statement sort complete: all 6 statements placed correctly'+(sortWrong?' after '+sortWrong+' wrong '+(sortWrong===1?'judgement':'judgements'):' on the first try')+'. The student has seen that the log shows correct replies but cannot settle whether anyone inside understands. Optional timed shifts remain available.');
     var f=$('final');f.classList.add('show');f.classList.add('ok');
     f.textContent='Behavior on the outside looks the same whether or not the person inside understands. Carry that into Reading 1.5: what does fluent output establish, and what does it leave open?';
   }
@@ -375,6 +391,7 @@
     buildStatic();$('rulebook').classList.remove('dim');$('sh-peek').classList.remove('show');
     $('count').textContent=memory?'Memory shift':'Timed shift';$('dots').innerHTML='';
     $('hud').classList.add('show');updateHud();shiftCard();
+    tellTutor('note','Started a 60-second '+(memory?'memory shift (rulebook fades after three seconds)':'timed shift')+'.');
     say('info',memory?'Memory shift. The rulebook fades in three seconds. Peek if you must; it costs three seconds.':'Timed shift. Sixty seconds. Keep the correct replies coming.');
     if(memory)setTimeout(function(){if(mode==='shift'&&sh.memory){$('rulebook').classList.add('dim');$('sh-peek').classList.add('show')}},3000);
     sh.timer=setInterval(function(){updateHud();if(Date.now()>=sh.end)endShift()},100);
@@ -411,6 +428,7 @@
     $('sr-memory').disabled=false;$('sh-start-memory').disabled=false;
     $('shiftResults').classList.add('show');
     say('ok','Shift over. '+sh.correct+' correct, score '+sh.score+', rank '+rank(sh.score)+'.');
+    tellTutor('progress',(sh.memory?'Memory shift':'Timed shift')+' over: '+sh.correct+' correct, '+sh.wrong+' wrong, best streak '+sh.bestStreak+', score '+sh.score+', rank '+rank(sh.score)+(sh.memory?', '+sh.peeks+' peeks':'')+(isBest&&sh.score>0?', a new personal best':'')+'.');
     setTimeout(function(){$('shiftResults').scrollIntoView({behavior:'smooth',block:'start'})},60);fit();
   }
   $('sh-peek').addEventListener('click',function(){
@@ -453,7 +471,7 @@
   $('clear').addEventListener('click',function(){reply=[];renderReply()});
   $('s0').addEventListener('click',function(){removeAt(0)});
   $('s1').addEventListener('click',function(){removeAt(1)});
-  $('again').addEventListener('click',function(){start();document.querySelector('.wrap').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('again').addEventListener('click',function(){tellTutor('note','Restarted the room with the cards in a new order.');start();document.querySelector('.wrap').scrollIntoView({behavior:'smooth',block:'start'})});
   // Tell the parent lesson page how tall this widget needs to be.
   function fit(){
     // Measure the body, not the document: the document is never shorter than the iframe, so it could only grow.
