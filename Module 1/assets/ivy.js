@@ -1,8 +1,8 @@
-/* Ask Ivy — floating tutor launcher for AI Literacy lesson pages.
+/* Ask Professor Lovelore — floating tutor launcher for AI Literacy lesson pages.
    Usage: <script src="assets/ivy.js" data-url="https://live.arthur.digital/ask/..."
             data-lesson="Lesson 1.2" data-questions="Q1|Q2|Q3"></script>
    Arthur Live refuses to load inside an iframe (X-Frame-Options: SAMEORIGIN),
-   so the launcher opens Ivy in a new tab and lets the student copy a starter question. */
+   so the launcher opens Professor Lovelore in a new tab and lets the student copy a starter question. */
 (function(){
   var me=document.currentScript;if(!me)return;
   var url=me.getAttribute("data-url");if(!url)return;
@@ -29,7 +29,7 @@
   ".ivy-panel .qs button:hover{border-color:var(--teal,#0e8fa8)}"+
   ".ivy-panel .qs .ivy-manual{display:block;width:100%;margin-top:.35rem;padding:.45rem .55rem;border:1px solid var(--teal,#0e8fa8);border-radius:8px;font:500 .86rem/1.4 var(--sans,'IBM Plex Sans',sans-serif);color:var(--ink,#1b2430);background:#fff;resize:none;box-sizing:border-box}"+
   ".ivy-panel .qs button.copied{background:var(--ok-bg,#e3f5ea);color:var(--ok,#1f7a4d);border-color:var(--ok,#1f7a4d)}"+
-  ".ivy-panel .go{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem 1rem 1rem}"+
+  ".ivy-panel .go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem 1rem 1rem}"+
   ".ivy-panel .go a{display:inline-block;white-space:nowrap;background:var(--teal,#0e8fa8);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:.55rem .95rem;border-radius:8px}"+
   ".ivy-panel .go a:hover{background:var(--teal-deep,#0b3b4f)}"+
   ".ivy-panel .go small{font-family:var(--mono,monospace);font-size:.64rem;color:var(--ink-faint,#7c8794);letter-spacing:.04em}"+
@@ -66,10 +66,10 @@
   fab.appendChild(bot);
   var say=el("span","ivy-say","Need help? Ask your tutor.");say.setAttribute("aria-hidden","true");fab.appendChild(say);
 
-  var panel=el("aside","ivy-panel");panel.id="ivyPanel";panel.setAttribute("aria-label","Ask Ivy, the course tutor");
-  var hd=el("div","hd");var hl=el("div");var k=el("span","k","Course tutor");hl.appendChild(k);hl.appendChild(el("h3",null,"Stuck on "+lesson+"? Ask Ivy."));hd.appendChild(hl);
+  var panel=el("aside","ivy-panel");panel.id="ivyPanel";panel.setAttribute("aria-label","Ask Professor Lovelore, the course tutor");
+  var hd=el("div","hd");var hl=el("div");var k=el("span","k","Course tutor");hl.appendChild(k);hl.appendChild(el("h3",null,"Stuck on "+lesson+"? Ask Professor Lovelore."));hd.appendChild(hl);
   var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Close");hd.appendChild(x);panel.appendChild(hd);
-  panel.appendChild(el("p",null,"Ivy will ask what you already know, then help you work it out. She gives hints, not answers. No account needed."));
+  panel.appendChild(el("p",null,"Professor Lovelore will ask what you already know, then help you work it out. She gives hints, not answers. No account needed."));
 
   /* Copy that also works inside cross-origin iframes (Canvas), where navigator.clipboard is denied.
      execCommand("copy") runs synchronously inside the click, so it keeps the user gesture; the async
@@ -81,7 +81,7 @@
   }
 
   if(qs.length){
-    var lab=el("p",null,"Tap a question to copy it, then paste it to Ivy:");lab.style.marginTop=".7rem";lab.style.fontSize=".8rem";panel.appendChild(lab);
+    var lab=el("p",null,"Tap a question to copy it, then paste it to Professor Lovelore:");lab.style.marginTop=".7rem";lab.style.fontSize=".8rem";panel.appendChild(lab);
     var ul=el("ul","qs");
     qs.forEach(function(q){
       var li=el("li");var b=el("button",null,q);b.type="button";
@@ -89,7 +89,7 @@
       b.addEventListener("click",function(){
         if(manual){manual.remove();manual=null}
         copyText(q,function(ok){
-          if(ok){b.classList.add("copied");b.textContent="Copied — now paste it to Ivy";setTimeout(function(){b.classList.remove("copied");b.textContent=q},2200);return}
+          if(ok){b.classList.add("copied");b.textContent="Copied — now paste it to Professor Lovelore";setTimeout(function(){b.classList.remove("copied");b.textContent=q},2200);return}
           /* Clipboard blocked (e.g. inside a Canvas iframe): show the text selected so the student can copy it by hand. */
           b.textContent="Couldn't copy automatically — select the text below and press Ctrl+C (⌘C on Mac)";
           manual=el("textarea","ivy-manual");manual.value=q;manual.readOnly=true;manual.rows=2;manual.setAttribute("aria-label","Question to copy");
@@ -102,8 +102,8 @@
     panel.appendChild(ul);
   }
 
-  var go=el("div","go");var a=el("a",null,"Open Ivy in a new tab ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";go.appendChild(a);go.appendChild(el("small",null,"opens live.arthur.digital"));panel.appendChild(go);
-  panel.appendChild(el("div","ivy-note","Ivy is a tutor, not a source. Your submitted work must be in your own words; if Ivy helped you, say so in your AI-use disclosure."));
+  var go=el("div","go");var a=el("a",null,"Open Professor Lovelore ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";go.appendChild(a);go.appendChild(el("small",null,"opens live.arthur.digital"));panel.appendChild(go);
+  panel.appendChild(el("div","ivy-note","Professor Lovelore is a tutor, not a source. Your submitted work must be in your own words; if Professor Lovelore helped you, say so in your AI-use disclosure."));
 
   function pixels(){if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var old=panel.querySelector(".ivy-px");if(old)old.remove();var g=el("div","ivy-px");var cols=14,rows=Math.max(8,Math.round(panel.offsetHeight/(panel.offsetWidth/cols)));g.style.gridTemplateRows="repeat("+rows+",1fr)";var pal=["#0f2233","#0b3b4f","#0e8fa8","#4fd1e8","#e3f4f8"];for(var i=0;i<cols*rows;i++){var c=el("i");c.style.background=pal[Math.floor(Math.random()*pal.length)];c.style.animationDelay=(Math.random()*.45).toFixed(2)+"s";g.appendChild(c)}panel.appendChild(g);setTimeout(function(){g.remove()},1100)}
   /* Attention wave: first after 6s, then every 30s, at most WAVES times per page.
