@@ -1,1 +1,553 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading 1.4 — What Contemporary AI Systems Do</title><style>body{font-family:Arial,sans-serif;line-height:1.55;max-width:920px;margin:auto;padding:2rem;color:#17212b}header,footer{border-left:8px solid #1f6f8b;padding-left:1rem}h1,h2{color:#123e52}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;background:#eef7fa;padding:1rem;border-radius:8px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #7a8793;padding:.6rem;text-align:left}th{background:#e5f2f6}.callout{background:#fff6df;border-left:5px solid #b7791f;padding:1rem}</style></head><body><header><p>AI Literacy • Module 1 • Lesson 1.4 Reading</p><h1>What Contemporary AI Systems Do</h1><p>Reading before the lesson activity</p></header><section class="meta"><div><strong>Estimated time</strong><br>15–20 minutes</div><div><strong>Focus question</strong><br>How can a system X-ray reveal what an AI product does, what shapes it, and what it cannot guarantee?</div><div><strong>Required for</strong><br>Lesson 1.4: Field Guide Entries 3–5</div></section><p><strong>Begin with a prediction.</strong> Choose a navigation app, video recommender, phone camera, chatbot, music app, or online store. In one sentence, state what you think it is trying to do for the user.</p><h2>Tasks, not magic</h2><p>“AI” is not one machine or one ability. Contemporary systems perform different tasks: detecting objects in images, transcribing speech, predicting likely choices, generating text, translating languages, recommending content, or controlling physical devices. Understanding a system begins with describing its task precisely.</p><table><thead><tr><th>Task category</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td>Classification</td><td>Assigns an item to a category.</td><td>Spam/not spam; plant species A/B/C.</td></tr><tr><td>Prediction</td><td>Estimates a likely future value or event.</td><td>Travel time or product demand.</td></tr><tr><td>Recommendation</td><td>Ranks options a user may prefer.</td><td>Suggested songs or videos.</td></tr><tr><td>Generation</td><td>Produces content.</td><td>Text, image, audio, code, or video.</td></tr><tr><td>Perception</td><td>Extracts information from images, sound, or sensors.</td><td>Speech transcription or object detection.</td></tr><tr><td>Planning/control</td><td>Selects actions toward a goal under constraints.</td><td>Route selection or robot movement.</td></tr></tbody></table><p>A single app may combine several tasks. A route planner perceives location data, predicts travel time, searches possible routes, and recommends one. Naming tasks helps us ask better questions about performance and risk.</p><h2>Perform a system X-ray</h2><p>A <strong>system X-ray</strong> looks beneath the product name. Ask: What goes in? What comes out? What task is being attempted? What information or training may be involved? What human choices shape the system? What are the limits?</p><h2>Inputs, outputs, and human choices</h2><p>Inputs may include information you provide directly, sensor data, records created by others, or patterns in past behavior. Outputs may be labels, rankings, suggestions, generated content, or actions.</p><p>Human choices appear throughout: people choose the goal, decide what data to collect, label examples, set rules, write instructions, define success, decide who receives the system, and choose how users can appeal or override it. “The algorithm decided” is usually incomplete. System behavior is connected to human design and institutional decisions.</p><h2>Capability versus claim</h2><p>A marketing claim might say, “Our AI knows exactly what you need.” A careful description might say, “The app ranks products using patterns in past clicks and purchases; it may not reflect a user’s complete needs or interests.” The careful description identifies a mechanism, leaves room for error, and avoids pretending the system has certainty or wisdom.</p><div class="callout"><strong>Careful claim habit:</strong> Describe the observable task first. Then name what you know, what you infer, who made relevant choices, and one limitation or unanswered question.</div><h2>Key vocabulary</h2><ul><li><strong>classification:</strong> assigning items to categories.</li><li><strong>prediction:</strong> estimating an unknown or future value from available information.</li><li><strong>recommendation system:</strong> a system that ranks or suggests options based on patterns and criteria.</li><li><strong>generative system:</strong> a system that produces new content from learned patterns and instructions.</li><li><strong>system X-ray:</strong> a structured description of inputs, outputs, task, likely data/process, human choices, and limitations.</li></ul><h2>As you move to the lesson</h2><p>Choose one system. Be ready to describe it with inputs, outputs, task categories, human choices, and a limit—not just a product label.</p><footer><p>AI Literacy • Module 1 • Lesson 1.4 Reading | All essential content is available on this page as selectable text.</p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading 1.4 — What Contemporary AI Systems Do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .page{max-width:880px}
+  .reading p{font-size:1.06rem}
+  .vocab{list-style:none;padding:0;margin:.8rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}
+  .vocab li{margin:0;padding:.8rem .95rem;background:var(--paper-2);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:var(--radius)}
+  .vocab li strong{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:.2rem}
+  @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.7rem}
+  .pick{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0 .6rem}
+  .pick button{font-family:var(--sans);font-size:.92rem;padding:.5rem .9rem;min-height:40px;border-radius:999px;border:1px solid var(--teal);background:#fff;color:var(--teal-deep);cursor:pointer;text-align:left}
+  .pick button:hover{background:var(--teal-pale)}
+  .pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--cyan);color:var(--cyan)}
+  .pick button.done::after{content:" ✓";color:var(--ok)}
+  .pick button[aria-pressed="true"].done::after{color:#7fe3c7}
+  .pick button.hit{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+  .pick button.miss{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .pick button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .pick button:disabled{opacity:.5;cursor:default}
+  .lbl{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin:.6rem 0 .3rem}
+  input[type=text].one{font:inherit;font-size:.98rem;padding:.5rem .7rem;border:1px solid var(--rule-strong);border-radius:8px;background:#fff;width:100%}
+  input[type=text].one:focus{outline:3px solid var(--glow);border-color:var(--teal)}
+
+  /* ---------- Task Bench ---------- */
+  .stage{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.9rem 1rem;min-height:210px;animation:reveal .3s ease-out}
+  .stage .jlead{margin:0 0 .6rem;font-weight:600;color:var(--teal-deep)}
+  .msg{border:1px solid var(--rule-strong);border-left:4px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:.7rem .9rem;background:var(--paper-2);animation:reveal .25s ease-out}
+  .msg .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  .msg .t{font-size:1.15rem;font-weight:600;margin-top:.15rem}
+  .trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.4rem;margin:.3rem 0 .7rem}
+  .trips div{border:1px solid var(--rule);border-radius:8px;padding:.4rem .5rem;background:var(--paper-2);font-size:.86rem;text-align:center}
+  .trips b{display:block;font-family:var(--mono);font-size:1.1rem;color:var(--teal-deep)}
+  .trips .today{border:1.5px dashed var(--gold);background:var(--gold-pale)}
+  .slide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:center;border:1px solid var(--rule);border-radius:var(--radius);padding:.6rem .9rem;background:var(--paper-2)}
+  .slide input[type=range]{width:100%;accent-color:var(--teal);height:34px;cursor:pointer}
+  .slide .amt{font-family:var(--mono);font-size:1.5rem;font-weight:600;color:var(--teal-deep);min-width:6ch;text-align:right}
+  .songs{display:grid;gap:.4rem;margin:.3rem 0}
+  .songs button{display:flex;align-items:center;gap:.7rem;font:inherit;font-size:.96rem;text-align:left;padding:.55rem .8rem;min-height:46px;border:1px solid var(--rule-strong);border-radius:10px;background:#fff;cursor:pointer}
+  .songs button:hover{border-color:var(--teal)}
+  .songs button .r{flex:0 0 30px;height:30px;border-radius:8px;border:1.5px dashed var(--rule-strong);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;color:var(--teal-deep)}
+  .songs button.on{border-color:var(--teal);background:var(--teal-pale)}
+  .songs button.on .r{border:1.5px solid var(--teal);background:var(--navy);color:var(--cyan)}
+  .songs button small{display:block;color:var(--ink-soft);font-size:.8rem}
+  .songs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .gensent{font-size:1.2rem;font-weight:600;padding:.7rem .9rem;border-radius:var(--radius);background:var(--navy);color:#e6f3f7;border-left:4px solid var(--cyan);min-height:2.6em}
+  .gensent .cur{display:inline-block;width:.6em;border-bottom:2px solid var(--cyan);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .words{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.6rem}
+  .words button{font:inherit;font-size:.98rem;padding:.45rem .8rem;min-height:44px;border-radius:10px;border:1px solid var(--teal);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+  .words button small{font-family:var(--mono);font-size:.66rem;color:var(--ink-faint)}
+  .words button:hover{background:var(--teal-pale)}
+  .words button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .lens{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:1rem;align-items:center}
+  @media (max-width:560px){.lens{grid-template-columns:1fr}}
+  .lens .frame{background:var(--navy);border-radius:var(--radius);padding:.6rem;border:1px solid var(--teal-deep);overflow:hidden}
+  .lens svg{display:block;width:100%;height:auto;transition:filter .6s}
+  .gridworld{display:grid;grid-template-columns:repeat(5,46px);gap:4px;margin:.4rem 0}
+  .gridworld button{width:46px;height:46px;border-radius:8px;border:1px solid var(--rule-strong);background:var(--paper-2);font-size:1.25rem;cursor:pointer;padding:0;line-height:1}
+  .gridworld button.wall{background:var(--navy);border-color:var(--navy);cursor:not-allowed}
+  .gridworld button.trail{background:var(--teal-pale);border-color:#a9c9d4}
+  .gridworld button.can{border:2px dashed var(--teal);background:#fff}
+  .gridworld button.bot{background:var(--teal);border-color:var(--teal-deep)}
+  .gridworld button.goal{background:var(--gold-pale);border-color:var(--gold)}
+  .gridworld button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .battery{font-family:var(--mono);font-size:.84rem;color:var(--teal-deep)}
+  .battery i{display:inline-block;width:14px;height:10px;margin-right:2px;border-radius:2px;background:var(--ok);vertical-align:middle}
+  .battery i.off{background:var(--paper-3);border:1px solid var(--rule-strong)}
+  .jsum{padding:.7rem .9rem;border-radius:var(--radius);background:var(--paper-2);border:1px solid var(--rule);margin-bottom:.6rem}
+  .jsum .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.15rem}
+  .defcard{margin-top:.6rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--ok-bg);border:1px solid #b7dcc6;animation:reveal .3s ease-out}
+  .defcard .k{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:.15rem}
+  .pipe{margin-top:.9rem;border:1px solid var(--teal-deep);border-radius:var(--radius);overflow:hidden;animation:reveal .4s ease-out}
+  .pipe .pbar{background:var(--navy);color:var(--cyan);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem .9rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center}
+  .pipe .pbar button{font:inherit;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--cyan);background:var(--cyan);color:var(--navy);border-radius:6px;padding:.3rem .7rem;cursor:pointer;font-weight:600}
+  .pipe .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
+  .pipe .st{font-size:.94rem;line-height:1.45;padding:.7rem .85rem;border-right:1px solid var(--rule);background:#fff;opacity:.35;transition:opacity .4s,background .4s}
+  .pipe .st:last-child{border-right:0}
+  .pipe .st.lit{opacity:1;background:var(--teal-pale)}
+  .pipe .st .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+  .pipe .st .j{display:block;font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);margin-top:.3rem}
+
+  /* ---------- Find the people ---------- */
+  .case{border-left:4px solid var(--gold);background:var(--gold-pale);padding:.8rem 1rem;border-radius:0 var(--radius) var(--radius) 0;margin:.2rem 0 .8rem}
+  .case p{margin:.2rem 0}
+  .rank{position:sticky;top:0;z-index:2;border:1px solid var(--teal-deep);border-radius:var(--radius);background:var(--navy);color:#e6f3f7;padding:.7rem 1rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;align-items:center}
+  .rank .big{font-family:var(--mono);font-size:1.9rem;font-weight:600;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1}
+  .rank .big small{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#9fb3bf;font-weight:500;margin-top:.25rem}
+  .rank .trk{position:relative;height:16px;border-radius:8px;background:#1c3447;border:1px solid #2c4a60}
+  .rank .trk .cut{position:absolute;left:0;top:-1px;bottom:-1px;width:24%;background:rgba(31,122,77,.55);border-radius:8px 0 0 8px}
+  .rank .trk .me{position:absolute;top:-6px;width:14px;height:26px;margin-left:-7px;border-radius:4px;background:var(--gold);box-shadow:0 0 10px rgba(209,154,30,.7);transition:left .6s cubic-bezier(.4,0,.2,1)}
+  .rank .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:#9fb3bf;margin-top:.3rem}
+  .rank .out{grid-column:1 / -1;font-size:.95rem;border-top:1px dashed #2c4a60;padding-top:.45rem}
+  .rank .out b{color:var(--cyan)}
+  .rank.read .out b{color:#7fe3c7}
+  .hands{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.6rem;margin-top:.8rem}
+  .hand{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.65rem .8rem;transition:border-color .2s,box-shadow .2s}
+  .hand.changed{border-color:var(--teal);box-shadow:0 0 0 3px var(--glow)}
+  .hand .k{display:flex;justify-content:space-between;gap:.5rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  .hand .who{color:var(--ink-faint);letter-spacing:.04em;text-transform:none}
+  .hand .opts{display:grid;gap:.35rem;margin-top:.4rem}
+  .hand .opts button{font:inherit;font-size:.9rem;line-height:1.35;text-align:left;padding:.5rem .65rem;min-height:44px;border-radius:8px;border:1px solid var(--rule-strong);background:var(--paper-2);cursor:pointer;color:var(--ink)}
+  .hand .opts button[aria-pressed="true"]{border-color:var(--cyan);background:var(--navy);color:#fff}
+  .hand .opts button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .hand .fx{font-family:var(--mono);font-size:.72rem;color:var(--ok);min-height:1.2em;margin-top:.3rem}
+  .rewrite{margin-top:.8rem;padding:.8rem 1rem;border-radius:var(--radius);border:1px solid var(--rule-strong);background:var(--paper-2);font-size:1rem;line-height:1.6}
+  .rewrite s{color:var(--bad)}
+  .rewrite b{color:var(--teal-deep)}
+
+  /* ---------- Stress test ---------- */
+  .beams{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.7rem}
+  .beam{border:1.5px solid var(--rule-strong);border-radius:var(--radius);padding:.7rem .9rem;background:#fff;transition:border-color .3s,background .3s}
+  .beam .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem}
+  .beam.mk .k{color:#6d4a00}.beam.cf .k{color:var(--teal-deep)}
+  .beam q{quotes:none;font-size:1.02rem;font-weight:600;line-height:1.45}
+  .beam.cracked{border-color:var(--bad);background:var(--bad-bg)}
+  .beam.cracked q .x{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+  .beam.held{border-color:var(--ok);background:var(--ok-bg)}
+  .pips{display:flex;gap:5px;margin-top:.5rem;align-items:center;font-family:var(--mono);font-size:.7rem;color:var(--ink-soft)}
+  .pips i{width:22px;height:22px;border-radius:6px;border:1.5px dashed var(--rule-strong);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.8rem;background:#fff}
+  .pips i.y{border:1.5px solid var(--ok);background:var(--ok);color:#fff}
+  .pips i.n{border:1.5px solid var(--bad);background:var(--bad);color:#fff;animation:shake .35s}
+  .shopper{margin-top:.8rem;border:1px solid var(--rule-strong);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .shopper .sbar{background:var(--paper-3);font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);padding:.45rem .9rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .shopper .sbody{padding:.8rem .95rem}
+  .shopper h4{margin:0 0 .3rem;font-size:1.1rem;color:var(--teal-deep)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin:.5rem 0}
+  .facts div{border:1px solid var(--rule);border-radius:8px;padding:.5rem .7rem;background:var(--paper-2);font-size:.94rem}
+  .facts .k{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.15rem}
+  .facts .hid{border-style:dashed}
+  .result{margin-top:.6rem;padding:.7rem .9rem;border-radius:var(--radius);animation:reveal .3s ease-out}
+  .result.y{background:var(--ok-bg);border:1px solid #b7dcc6}
+  .result.n{background:var(--bad-bg);border:1px solid #efc2c2}
+  .result .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.15rem}
+  .result.y .k{color:var(--ok)}.result.n .k{color:var(--bad)}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 1 • Lesson 1.4 Reading" data-title="What Contemporary AI Systems Do" data-key="ail-intro-1.4-reading" data-words="CLASSIFY|PREDICT|RECOMMEND|GENERATE|PERCEIVE|PLAN"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 1 • Lesson 1.4 Reading</p>
+    <h1>What Contemporary AI Systems Do</h1>
+    <p class="lede">Reading before the lesson activity</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <section class="ledger" aria-label="Reading details">
+    <div><span class="k">Estimated time</span><span class="v">15–20 minutes</span></div>
+    <div><span class="k">Focus question</span><span class="v">How can a system X-ray reveal what an AI product does, what shapes it, and what it cannot guarantee?</span></div>
+    <div><span class="k">Required for</span><span class="v">Lesson 1.4: Field Guide Entries 3–5</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Begin with a prediction.</strong> Choose a navigation app, video recommender, phone camera, chatbot, music app, or online store. In one sentence, state what you think it is trying to do for the user.</p>
+  </div>
+
+  <div class="widget" id="predWidget">
+    <div class="bar"><span>Interactive · My prediction</span><span class="tag">One sentence</span></div>
+    <div class="body">
+      <span class="lbl">Choose one</span>
+      <div class="pick" id="predSys"></div>
+      <label class="lbl" for="predText">What I think it is trying to do for the user</label>
+      <input type="text" id="predText" class="one" placeholder="It is trying to…" maxlength="220">
+      <div class="status" id="predStatus" role="status" aria-live="polite">Pick a system and write one sentence. It is saved on this device and comes back in the lesson.</div>
+    </div>
+  </div>
+
+  <div class="reading">
+    <h2>Tasks, not magic</h2>
+    <p>“AI” is not one machine or one ability. Contemporary systems perform different tasks: detecting objects in images, transcribing speech, predicting likely choices, generating text, translating languages, recommending content, or controlling physical devices. Understanding a system begins with describing its task precisely.</p>
+
+    <div class="widget" id="benchWidget">
+      <div class="bar"><span>Interactive · The Task Bench</span><span class="tag">Six jobs, your turn</span></div>
+      <div class="body">
+        <p>Before you read the table, do the work yourself. Six short jobs are waiting. Each one is a job that some contemporary system does millions of times a day. Do the job, then name what kind of job it was.</p>
+        <div class="pick" id="benchTabs" role="tablist" aria-label="Jobs"></div>
+        <div class="stage" id="benchStage"></div>
+        <div class="pipe" id="pipe" hidden>
+          <div class="pbar"><span>One app, several tasks · a route planner</span><button type="button" id="pipeRun">Run it</button></div>
+          <div class="stages" id="pipeStages"></div>
+        </div>
+        <div class="tools">
+          <span class="counts"><span><b id="benchDone">0</b> of 6 jobs named</span></span>
+          <button type="button" class="btn ghost" id="benchReset">Start over</button>
+        </div>
+        <div class="status" id="benchStatus" role="status" aria-live="polite">Start with Job 1.</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Task category</th><th>What it does</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Classification</td><td>Assigns an item to a category.</td><td>Spam/not spam; plant species A/B/C.</td></tr>
+        <tr><td>Prediction</td><td>Estimates a likely future value or event.</td><td>Travel time or product demand.</td></tr>
+        <tr><td>Recommendation</td><td>Ranks options a user may prefer.</td><td>Suggested songs or videos.</td></tr>
+        <tr><td>Generation</td><td>Produces content.</td><td>Text, image, audio, code, or video.</td></tr>
+        <tr><td>Perception</td><td>Extracts information from images, sound, or sensors.</td><td>Speech transcription or object detection.</td></tr>
+        <tr><td>Planning/control</td><td>Selects actions toward a goal under constraints.</td><td>Route selection or robot movement.</td></tr>
+      </tbody>
+    </table>
+    <p>A single app may combine several tasks. A route planner perceives location data, predicts travel time, searches possible routes, and recommends one. Naming tasks helps us ask better questions about performance and risk.</p>
+
+    <h2>Perform a system X-ray</h2>
+    <p>A <strong>system X-ray</strong> looks beneath the product name. Ask: What goes in? What comes out? What task is being attempted? What information or training may be involved? What human choices shape the system? What are the limits?</p>
+
+    <h2>Inputs, outputs, and human choices</h2>
+    <p>Inputs may include information you provide directly, sensor data, records created by others, or patterns in past behavior. Outputs may be labels, rankings, suggestions, generated content, or actions.</p>
+    <p>Human choices appear throughout: people choose the goal, decide what data to collect, label examples, set rules, write instructions, define success, decide who receives the system, and choose how users can appeal or override it. “The algorithm decided” is usually incomplete. System behavior is connected to human design and institutional decisions.</p>
+
+    <div class="widget" id="handsWidget">
+      <div class="bar"><span>Interactive · “The algorithm decided.” Find the people.</span><span class="tag">Eight choices</span></div>
+      <div class="body">
+        <div class="case">
+          <p><strong>The case.</strong> A summer science program has 60 seats and 900 applications. A screening system ranks them, and only the top 60 are read by a person. Maya’s application came out at number 212. Her email says: <em>“The algorithm decided.”</em></p>
+          <p class="hint">A made-up program. The eight kinds of choice below are the eight named in the paragraph above.</p>
+        </div>
+        <p>Nothing about Maya’s application will change, and neither will a single line of the program’s code. Change the <strong>human choices</strong> instead, one at a time, and watch her number.</p>
+        <div class="rank" id="rank" aria-live="polite">
+          <div class="big"><span id="rankNum">#212</span><small>of 900 applications</small></div>
+          <div>
+            <div class="trk"><span class="cut"></span><span class="me" id="rankMe"></span></div>
+            <div class="cap"><span>← top 60: read by a person</span><span>ranked lower →</span></div>
+          </div>
+          <div class="out" id="rankOut"></div>
+        </div>
+        <div class="hands" id="hands"></div>
+        <div class="rewrite" id="rewrite"></div>
+        <div class="tools">
+          <span class="counts"><span><b id="handsN">0</b> of 8 choices changed</span></span>
+          <button type="button" class="btn ghost" id="handsReset">Put it back as built</button>
+        </div>
+        <div class="status" id="handsStatus" role="status" aria-live="polite">Each card shows the choice as it was made, and one other choice the same person could have made.</div>
+      </div>
+    </div>
+
+    <h2>Capability versus claim</h2>
+    <p>A marketing claim might say, “Our AI knows exactly what you need.” A careful description might say, “The app ranks products using patterns in past clicks and purchases; it may not reflect a user’s complete needs or interests.” The careful description identifies a mechanism, leaves room for error, and avoids pretending the system has certainty or wisdom.</p>
+
+    <div class="widget" id="stressWidget">
+      <div class="bar"><span>Interactive · Stress-test two claims</span><span class="tag">Five shoppers</span></div>
+      <div class="body">
+        <p>Both sentences describe the same online store. Send five shoppers through it. For each one, predict whether the store’s top suggestion will be what the shopper needs, then run the ranker and see which sentence is still standing.</p>
+        <div class="beams">
+          <div class="beam mk" id="beamMk"><span class="k">Marketing claim</span><q>“Our AI knows <span class="x">exactly</span> what you need.”</q><div class="pips" id="pipsMk"></div></div>
+          <div class="beam cf" id="beamCf"><span class="k">Careful description</span><q>“The app ranks products using patterns in past clicks and purchases; it may not reflect a user’s complete needs or interests.”</q><div class="pips" id="pipsCf"></div></div>
+        </div>
+        <div class="shopper" id="shopper"></div>
+        <div class="tools">
+          <span class="counts"><span>Your predictions: <b id="stressRight">0</b> right of <b id="stressRun">0</b> run</span></span>
+          <button type="button" class="btn ghost" id="stressReset">Start over</button>
+        </div>
+        <div class="status" id="stressStatus" role="status" aria-live="polite">Shopper 1 of 5. Read the history, predict, then run the ranker.</div>
+      </div>
+    </div>
+
+    <div class="callout"><p><strong>Careful claim habit:</strong> Describe the observable task first. Then name what you know, what you infer, who made relevant choices, and one limitation or unanswered question.</p></div>
+
+    <h2>Key vocabulary</h2>
+    <ul class="vocab">
+      <li><strong>classification:</strong> assigning items to categories.</li>
+      <li><strong>prediction:</strong> estimating an unknown or future value from available information.</li>
+      <li><strong>recommendation system:</strong> a system that ranks or suggests options based on patterns and criteria.</li>
+      <li><strong>generative system:</strong> a system that produces new content from learned patterns and instructions.</li>
+      <li><strong>system X-ray:</strong> a structured description of inputs, outputs, task, likely data/process, human choices, and limitations.</li>
+    </ul>
+
+    <h2>As you move to the lesson</h2>
+    <p>Choose one system. Be ready to describe it with inputs, outputs, task categories, human choices, and a limit—not just a product label.</p>
+  </div>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 1 • Lesson 1.4 Reading | All essential content is available on this page as selectable text.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function btn(cls,txt,fn){var b=el("button",cls,txt);b.type="button";if(fn)b.addEventListener("click",fn);return b}
+  function svgEl(tag,attrs){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  function setStatus(id,cls,msg){var s=$(id);s.className="status"+(cls?" "+cls:"");s.textContent=msg}
+
+  /* ================= Prediction ================= */
+  var SYS=["navigation app","video recommender","phone camera","chatbot","music app","online store"];
+  var pred=store.get("ail14-pred",{sys:"",text:""});
+  function predRender(){
+    var w=$("predSys");w.innerHTML="";
+    SYS.forEach(function(s){var b=btn(null,s,function(){pred.sys=pred.sys===s?"":s;store.set("ail14-pred",pred);predRender()});b.setAttribute("aria-pressed",pred.sys===s?"true":"false");w.appendChild(b)});
+    if(pred.sys&&pred.text.trim())setStatus("predStatus","ok","Saved: “A "+pred.sys+" is trying to… ” Keep it in mind. By the end of this page you may want to say it differently.");
+    else setStatus("predStatus","","Pick a system and write one sentence. It is saved on this device and comes back in the lesson.");
+  }
+  $("predText").value=pred.text||"";
+  $("predText").addEventListener("input",function(){pred.text=this.value;store.set("ail14-pred",pred);predRender()});
+  predRender();
+
+  /* ================= The Task Bench ================= */
+  var CATS=[
+    ["class","Classification","Assigns an item to a category.","Spam/not spam; plant species A/B/C."],
+    ["pred","Prediction","Estimates a likely future value or event.","Travel time or product demand."],
+    ["rec","Recommendation","Ranks options a user may prefer.","Suggested songs or videos."],
+    ["gen","Generation","Produces content.","Text, image, audio, code, or video."],
+    ["perc","Perception","Extracts information from images, sound, or sensors.","Speech transcription or object detection."],
+    ["plan","Planning/control","Selects actions toward a goal under constraints.","Route selection or robot movement."]
+  ];
+  function cat(id){return CATS.filter(function(c){return c[0]===id})[0]}
+
+  function jobInbox(box,done){
+    var M=[["WIN a FREE phone!!! Click now",1],["Practice moved to 4:30 on Thursday",0],["Account suspended. Verify your password here",1],["FREE pizza at Friday’s club fair",0],["Your library book is due tomorrow",0]];
+    var i=0,right=0,miss=[];
+    function show(){
+      box.innerHTML="";box.appendChild(el("p","jlead","Five messages arrive, one at a time. Put each one where it belongs."));
+      var c=el("div","msg");c.appendChild(el("span","k","Message "+(i+1)+" of 5 · subject line"));c.appendChild(el("div","t",M[i][0]));box.appendChild(c);
+      var row=el("div","pick");
+      [["Spam",1],["Not spam",0]].forEach(function(o){row.appendChild(btn(null,o[0],function(){
+        if(o[1]===M[i][1])right++;else miss.push(M[i][0]);i++;
+        if(i<M.length)show();
+        else done("You put five messages into two bins and matched the sender’s intent on "+right+" of 5."+(miss.length?" The one that tripped you: “"+miss[0]+".”":" Message 4 said FREE and was not spam. A filter that only counted words would have binned it."))
+      }))});
+      box.appendChild(row);
+    }
+    show();
+  }
+  function jobArrival(box,done){
+    box.innerHTML="";box.appendChild(el("p","jlead","Here are five past rides to school. Today it is raining. How long will today’s ride take?"));
+    var t=el("div","trips");[["Mon","14 min","dry"],["Tue","15 min","dry"],["Wed","22 min","rain"],["Thu","14 min","dry"],["Fri","16 min","dry"]].forEach(function(r){var d=el("div");d.appendChild(el("b",null,r[1]));d.appendChild(document.createTextNode(r[0]+" · "+r[2]));t.appendChild(d)});
+    var td=el("div","today");td.appendChild(el("b",null,"?"));td.appendChild(document.createTextNode("Today · rain"));t.appendChild(td);box.appendChild(t);
+    var s=el("div","slide"),r=document.createElement("input");r.type="range";r.min=5;r.max=35;r.value=15;r.setAttribute("aria-label","Your estimate in minutes");
+    var a=el("div","amt","15 min");r.addEventListener("input",function(){a.textContent=r.value+" min"});s.appendChild(r);s.appendChild(a);box.appendChild(s);
+    var row=el("div","tools");row.appendChild(el("span","hint","Slide to your estimate."));
+    row.appendChild(btn("btn","Lock my estimate",function(){var g=parseInt(r.value,10),off=Math.abs(g-21);
+      done("You said "+g+" minutes. The ride took 21. "+(off===0?"Exactly right, and you still could not have been sure.":"Off by "+off+".")+" You had one rainy ride to go on, and you produced a number anyway. So does every arrival estimate you have ever been shown.")}));
+    box.appendChild(row);
+  }
+  function jobSongs(box,done){
+    var S=[["Slow acoustic cover","acoustic · by an artist this listener already plays"],["Heavy metal anthem","metal · very popular this week"],["Acoustic duet","acoustic · by an artist new to this listener"],["Top-40 hit","pop · everyone is playing it"]];
+    var order=[];
+    function show(){
+      box.innerHTML="";box.appendChild(el("p","jlead","A listener played three acoustic songs all the way through and skipped two metal tracks. Four songs could come next. Tap them in the order you would offer them."));
+      var w=el("div","songs");
+      S.forEach(function(s,i){var k=order.indexOf(i);var b=btn(k>-1?"on":"",null,function(){if(k>-1)order.splice(k,1);else order.push(i);show()});
+        b.appendChild(el("span","r",k>-1?String(k+1):""));var tx=el("span");tx.appendChild(document.createTextNode(s[0]));tx.appendChild(el("small",null,s[1]));b.appendChild(tx);w.appendChild(b)});
+      box.appendChild(w);
+      var row=el("div","tools");row.appendChild(el("span","hint",order.length<4?(4-order.length)+" left to place. Tap a placed song to take it back.":"All four placed."));
+      var go=btn("btn","Offer this list",function(){
+        var first=S[order[0]][0],last=S[order[3]][0];
+        done("You put “"+first+"” first and “"+last+"” last."+(order[3]===1?" Metal went to the bottom because of two skips.":" Notice what you did with the metal track, and why.")+" You never heard a note of any of them. You ordered the options from a pattern in what this listener did before.")});
+      go.disabled=order.length<4;row.appendChild(go);box.appendChild(row);
+    }
+    show();
+  }
+  function jobWords(box,done){
+    var STEPS=[[["sunny","seen 41% of the time"],["cloudy","30%"],["rainy","22%"],["purple","under 1%"]],[["and","58%"],["but","27%"],["with","14%"]],[["warm","44%"],["windy","31%"],["clear","19%"],["loud","under 1%"]]];
+    var picked=[];
+    function show(){
+      box.innerHTML="";box.appendChild(el("p","jlead","Finish the sentence, one word at a time. Each button shows how often that word followed in a very large pile of weather reports."));
+      var s=el("div","gensent");s.appendChild(document.createTextNode("The weather today is "+picked.join(" ")+(picked.length?" ":"")));if(picked.length<3)s.appendChild(el("span","cur","\u00a0"));else s.lastChild.textContent=s.lastChild.textContent.trim()+".";box.appendChild(s);
+      if(picked.length<3){var w=el("div","words");STEPS[picked.length].forEach(function(o){var b=btn(null,null,function(){picked.push(o[0]);show()});b.appendChild(document.createTextNode(o[0]));b.appendChild(el("small",null,o[1]));w.appendChild(b)});box.appendChild(w)}
+      else{var row=el("div","tools");row.appendChild(el("span","hint","A sentence that did not exist a minute ago."));row.appendChild(btn("btn","Publish the forecast",function(){
+        var odd=picked.indexOf("purple")>-1||picked.indexOf("loud")>-1;
+        done("You wrote: “The weather today is "+picked.join(" ")+".” "+(odd?"You picked an unlikely word, and the sentence still came out grammatical.":"You picked likely words, and it reads like a real forecast.")+" Nobody looked out a window. The sentence was built from what usually comes next, not from today’s sky.")}));box.appendChild(row)}
+    }
+    show();
+  }
+  function jobLens(box,done){
+    var lvl=0,BL=[9,4.5,0],wrong=0;
+    function bike(){
+      var s=svgEl("svg",{viewBox:"0 0 160 110","aria-label":"A blurred image"});
+      var g=svgEl("g",{fill:"none",stroke:"#dff4f9","stroke-width":"5","stroke-linecap":"round","stroke-linejoin":"round"});
+      g.appendChild(svgEl("circle",{cx:42,cy:70,r:24}));g.appendChild(svgEl("circle",{cx:118,cy:70,r:24}));
+      g.appendChild(svgEl("path",{d:"M42 70 L66 36 L104 36 L118 70 M66 36 L84 70 L42 70 M84 70 L104 36 M60 30 L74 30 M104 36 L100 24 L112 22"}));
+      s.appendChild(g);s.style.filter="blur("+BL[lvl]+"px)";return s;
+    }
+    function show(){
+      box.innerHTML="";box.appendChild(el("p","jlead","A camera sent this. What is in the picture? Answer as early as you dare, or sharpen it first."));
+      var L=el("div","lens"),f=el("div","frame");f.appendChild(bike());L.appendChild(f);
+      var side=el("div");side.appendChild(el("span","lbl","Sharpness "+(lvl+1)+" of 3"));
+      var p=el("div","pick");["Eyeglasses","Bicycle","Headphones","Scooter"].forEach(function(o){p.appendChild(btn(null,o,function(){
+        if(o==="Bicycle")done("You answered “bicycle” at sharpness "+(lvl+1)+" of 3"+(wrong?", after "+wrong+" wrong reading"+(wrong>1?"s":""):"")+". You turned a patch of light and dark into a word. At low quality, two circles and a bar could be eyeglasses; a camera system meets the same doubt and has to answer anyway.");
+        else{wrong++;if(lvl<2)lvl++;show();setStatus("benchStatus","","“"+o+"” was a fair reading at that quality. It has been sharpened one step. Look again.")}
+      }))});side.appendChild(p);
+      var sh=btn("btn ghost","Sharpen",function(){lvl++;show()});sh.disabled=lvl>=2;side.appendChild(sh);L.appendChild(side);box.appendChild(L);
+    }
+    show();
+  }
+  function jobRobot(box,done){
+    var W=5,H=4,WALL={"1,3":1,"2,1":1,"3,2":1},GOAL=[4,0],MAX=8,pos,trail,moves,fails=0;
+    function reset(){pos=[0,3];trail={"0,3":1};moves=0}
+    function show(){
+      box.innerHTML="";box.appendChild(el("p","jlead","Get the robot to its charger. Dark squares are shelves. The battery lasts eight moves. Tap a dashed square to move there."));
+      var bt=el("div","battery");for(var k=0;k<MAX;k++)bt.appendChild(el("i",k<MAX-moves?"":"off"));bt.appendChild(document.createTextNode(" "+(MAX-moves)+" moves left"));box.appendChild(bt);
+      var g=el("div","gridworld");
+      for(var y=0;y<H;y++)for(var x=0;x<W;x++){(function(x,y){
+        var key=x+","+y,b=btn(null,null),adj=Math.abs(x-pos[0])+Math.abs(y-pos[1])===1&&!WALL[key];
+        if(WALL[key]){b.className="wall";b.disabled=true;b.setAttribute("aria-label","Shelf")}
+        else if(x===pos[0]&&y===pos[1]){b.className="bot";b.textContent="🤖";b.setAttribute("aria-label","Robot")}
+        else if(x===GOAL[0]&&y===GOAL[1]){b.className="goal"+(adj?" can":"");b.textContent="⚡";b.setAttribute("aria-label","Charger")}
+        else{b.className=(trail[key]?"trail":"")+(adj?" can":"");b.setAttribute("aria-label",adj?"Move here":"Floor")}
+        if(adj)b.addEventListener("click",function(){pos=[x,y];trail[key]=1;moves++;
+          if(x===GOAL[0]&&y===GOAL[1]){done("You reached the charger in "+moves+" moves"+(fails?", on attempt "+(fails+1):"")+". The shortest way takes 7. You chose a sequence of actions toward a goal, with shelves and a battery limiting what you could choose.");return}
+          if(moves>=MAX){fails++;reset();show();setStatus("benchStatus","bad","Battery empty one square short. The robot is back at the start. The lower path looks open and costs too many moves.");return}
+          show()});
+        else if(!WALL[key]){b.setAttribute("aria-disabled","true");b.style.cursor="default"}
+        g.appendChild(b)})(x,y)}
+      box.appendChild(g);
+    }
+    reset();show();
+  }
+  var JOBS=[
+    {cat:"perc",name:"The camera",run:jobLens},
+    {cat:"class",name:"The inbox",run:jobInbox},
+    {cat:"gen",name:"The forecast",run:jobWords},
+    {cat:"pred",name:"The ride",run:jobArrival},
+    {cat:"plan",name:"The warehouse",run:jobRobot},
+    {cat:"rec",name:"The playlist",run:jobSongs}
+  ];
+  var bench=store.get("ail14-bench",{cur:0,done:{},named:{},tries:0});
+  function benchSave(){store.set("ail14-bench",bench)}
+  function namedCount(){return Object.keys(bench.named).length}
+  function benchRender(){
+    var tabs=$("benchTabs");tabs.innerHTML="";
+    JOBS.forEach(function(j,i){var b=btn(bench.named[i]?"done":"","Job "+(i+1)+" · "+j.name,function(){bench.cur=i;benchSave();benchRender()});b.setAttribute("aria-pressed",bench.cur===i?"true":"false");tabs.appendChild(b)});
+    var st=$("benchStage"),j=JOBS[bench.cur],i=bench.cur;st.innerHTML="";
+    if(!bench.done[i]){j.run(st,function(sum){bench.done[i]=sum;benchSave();benchRender();setStatus("benchStatus","","Job done. Now name it: which of the six kinds of task was that?")})}
+    else{
+      var s=el("div","jsum");s.appendChild(el("span","k","Job "+(i+1)+" · what you did"));s.appendChild(document.createTextNode(bench.done[i]));st.appendChild(s);
+      st.appendChild(el("span","lbl","What kind of job was that?"));
+      var p=el("div","pick");
+      CATS.forEach(function(c){var b=btn(bench.named[i]&&c[0]===j.cat?"hit":"",c[1],function(){
+        if(c[0]===j.cat){bench.named[i]=true;benchSave();benchRender();
+          setStatus("benchStatus","ok",namedCount()===6?"All six named. You just did, by hand, the six rows of the table below. Now run the route planner: one app, several of those jobs in a row.":"Yes: "+c[1].toLowerCase()+". "+(6-namedCount())+" job"+(6-namedCount()===1?"":"s")+" to go.")}
+        else{bench.tries++;benchSave();b.classList.add("miss");b.disabled=true;setStatus("benchStatus","bad","Not "+c[1].toLowerCase()+": that one “"+c[2].charAt(0).toLowerCase()+c[2].slice(1,-1)+".” Look at what you handed back at the end of the job.")}
+      });if(bench.named[i])b.disabled=true;p.appendChild(b)});
+      st.appendChild(p);
+      if(bench.named[i]){
+        var c=cat(j.cat),d=el("div","defcard");d.appendChild(el("span","k",c[1]));d.appendChild(document.createTextNode(c[2]+" In everyday systems: "+c[3].charAt(0).toLowerCase()+c[3].slice(1)));st.appendChild(d);
+        var row=el("div","tools");row.appendChild(btn("btn ghost","Do this job again",function(){delete bench.done[i];benchSave();benchRender()}));
+        var nx=-1;for(var k=1;k<=6;k++){var q=(i+k)%6;if(!bench.named[q]){nx=q;break}}
+        if(nx>-1)row.appendChild(btn("btn","Next job",function(){bench.cur=nx;benchSave();benchRender();setStatus("benchStatus","","Job "+(nx+1)+" of 6.")}));
+        st.appendChild(row);
+      }
+    }
+    $("benchDone").textContent=namedCount();
+    $("pipe").hidden=namedCount()<6;
+  }
+  var PIPE=[["perc","Perceives","reads your position from location signals"],["pred","Predicts","estimates the travel time on every road"],["plan","Searches","tries possible routes toward your destination"],["rec","Recommends","ranks the routes and suggests one"]];
+  (function(){var w=$("pipeStages");PIPE.forEach(function(p){var d=el("div","st");d.appendChild(el("span","k",p[1]));d.appendChild(document.createTextNode(p[2]));var n=0;JOBS.forEach(function(j,i){if(j.cat===p[0])n=i+1});d.appendChild(el("span","j","you did this in Job "+n));w.appendChild(d)})})();
+  $("pipeRun").addEventListener("click",function(){
+    var st=document.querySelectorAll("#pipeStages .st");st.forEach(function(s){s.classList.remove("lit")});
+    st.forEach(function(s,i){setTimeout(function(){s.classList.add("lit");if(i===st.length-1)setStatus("benchStatus","ok","Four jobs, one tap, under a second. When an app like this gets something wrong, “which job failed?” is a better question than “is the AI good?”")},350+i*700)});
+  });
+  $("benchReset").addEventListener("click",function(){bench={cur:0,done:{},named:{},tries:0};benchSave();benchRender();setStatus("benchStatus","","Start with Job 1.")});
+  benchRender();
+
+  /* ================= Find the people ================= */
+  var HANDS=[
+    {k:"Choose the goal",who:"the program director",a:"Find applicants most likely to finish the program.",b:"Find applicants who would gain the most from it.",d:-70,fx:"Maya has never had a lab class. Under this goal that counts for her, not against her."},
+    {k:"Decide what data to collect",who:"the admissions office",a:"Collect grades and test scores only.",b:"Collect grades, scores, and the teacher recommendation.",d:-45,fx:"Maya’s recommendation is strong. Before, the system never saw it."},
+    {k:"Label examples",who:"last year’s two reviewers",a:"“Strong” means: an applicant those two reviewers picked.",b:"“Strong” means: an applicant who went on to do well in the program.",d:-30,fx:"The system was copying two people’s taste. Now it copies what happened."},
+    {k:"Set rules",who:"the software vendor",a:"An application with no optional essay loses points.",b:"Optional means optional.",d:-25,fx:"Maya skipped the optional essay. A rule nobody announced was costing her."},
+    {k:"Write instructions",who:"the program staff",a:"Told the system: favor applicants with prior lab experience.",b:"Told the system: do not weigh prior lab experience.",d:-20,fx:"One sentence of instructions, written on an ordinary afternoon."},
+    {k:"Define success",who:"the program board",a:"The system “works” if its top 60 match last year’s picks.",b:"The system “works” if its top 60 include every school in the district.",d:-15,fx:"Maya’s school sent nobody last year. “Working” now means something else."},
+    {k:"Decide who receives the system",who:"the school district",a:"Run it on every application; only the top 60 are read.",b:"Use it to sort the pile; a person reads every application.",read:true,fx:"Her number is the same. What the number is allowed to do has changed."},
+    {k:"Choose how users can appeal or override it",who:"the program director",a:"No appeals.",b:"Any applicant can ask for a human review.",appeal:true,fx:"Her number is the same. Now it is not the last word."}
+  ];
+  var hands=store.get("ail14-hands",{on:{}});
+  function handsRender(){
+    var w=$("hands");w.innerHTML="";var rank=212,n=0,read=false,appeal=false,who=[];
+    HANDS.forEach(function(h,i){
+      var on=!!hands.on[i];if(on){n++;rank+=(h.d||0);if(h.read)read=true;if(h.appeal)appeal=true;if(who.indexOf(h.who)<0)who.push(h.who)}
+      var c=el("div","hand"+(on?" changed":""));var k=el("div","k");k.appendChild(el("span",null,h.k));k.appendChild(el("span","who","decided by "+h.who));c.appendChild(k);
+      var o=el("div","opts");
+      [["As built: "+h.a,false],["Instead: "+h.b,true]].forEach(function(x){var b=btn(null,x[0],function(){if(x[1])hands.on[i]=true;else delete hands.on[i];store.set("ail14-hands",hands);handsRender();
+        setStatus("handsStatus",x[1]?"ok":"",x[1]?h.fx:"Back to the choice as it was made.")});b.setAttribute("aria-pressed",on===x[1]?"true":"false");o.appendChild(b)});
+      c.appendChild(o);c.appendChild(el("div","fx",on?(h.d?"▲ "+(-h.d)+" places":h.read?"every application is read":"review on request"):""));w.appendChild(c);
+    });
+    $("rankNum").textContent="#"+rank;$("rankMe").style.left=Math.min(100,rank/250*100)+"%";$("handsN").textContent=n;
+    var inTop=rank<=60,o=$("rankOut");o.innerHTML="";
+    $("rank").classList.toggle("read",inTop||read);
+    var msg=inTop?"Read by a person. ":read?"Read by a person, because everyone is. ":appeal?"Not read, but Maya can ask for a human review. ":"Not read by a person. ";
+    o.appendChild(el("b",null,msg));
+    o.appendChild(document.createTextNode(n===0?"This is the outcome the email called “the algorithm decided.”":"Same application. Same code. "+n+" human choice"+(n===1?"":"s")+" made differently."));
+    var rw=$("rewrite");rw.innerHTML="";
+    if(!n){rw.appendChild(document.createTextNode("The email’s sentence, so far: "));rw.appendChild(el("b",null,"“The algorithm decided.”"))}
+    else{rw.appendChild(el("s",null,"“The algorithm decided.”"));rw.appendChild(document.createTextNode(" A more complete sentence: "));
+      var list=who.length>1?who.slice(0,-1).join(", ")+(who.length>2?",":"")+" and "+who[who.length-1]:who[0];
+      rw.appendChild(el("b",null,"“"+list.charAt(0).toUpperCase()+list.slice(1)+" made choices, and the system carried them out.”"))}
+    if(n===8)setStatus("handsStatus","ok","All eight changed, and Maya went from number 212 to number "+rank+" without one line of code being rewritten. “The algorithm decided” is usually incomplete. System behavior is connected to human design and institutional decisions.");
+  }
+  $("handsReset").addEventListener("click",function(){hands={on:{}};store.set("ail14-hands",hands);handsRender();setStatus("handsStatus","","Each card shows the choice as it was made, and one other choice the same person could have made.")});
+  handsRender();
+
+  /* ================= Stress test ================= */
+  var SHOP=[
+    {n:"Dev",hist:"Bought the same running socks six times, about every two months. Last order: nine weeks ago.",need:"More running socks.",top:"Running socks, the same pair",hit:true,why:"A repeated pattern, and today’s need follows it. This is the system at its best."},
+    {n:"Priya",hist:"Bought a crib last week. Before that: phone accessories.",need:"A phone charger. The crib was a gift for her cousin.",top:"Crib sheets and a baby monitor",hit:false,why:"The purchase was real; the reason behind it was not in the data. The ranker saw a crib, not a cousin."},
+    {n:"The Okafor family",hist:"One shared account: 40 clicks on fishing gear, 12 on art supplies, 5 on jigsaw puzzles.",need:"Today Grandma is shopping. She wants a puzzle.",top:"Fishing lures",hit:false,why:"The account is three people. The pattern belongs to whoever clicks the most."},
+    {n:"Lena",hist:"Clicked on tents nine times, then bought one yesterday.",need:"A sleeping bag for the same trip.",top:"Sleeping bags: “people who bought tents also bought…”",hit:true,why:"Nobody told the store about the trip. Other shoppers’ past purchases stood in for it, and this time they pointed the right way."},
+    {n:"Sam",hist:"New account, created this morning. No clicks, no purchases.",need:"A graphing calculator for class on Monday.",top:"This week’s most popular item: phone cases",hit:false,why:"With no past clicks or purchases there is no pattern to use, so it fell back on what is popular with everyone."}
+  ];
+  var stress=store.get("ail14-stress",{cur:0,g:{},run:{}});
+  function stressRender(){
+    var runN=0,right=0,miss=0;
+    var pm=$("pipsMk"),pc=$("pipsCf");pm.innerHTML="";pc.innerHTML="";
+    SHOP.forEach(function(s,i){var r=!!stress.run[i];if(r){runN++;if((stress.g[i]==="y")===s.hit)right++;if(!s.hit)miss++}
+      pm.appendChild(el("i",r?(s.hit?"y":"n"):"",r?(s.hit?"✓":"✗"):""));pc.appendChild(el("i",r?"y":"",r?"✓":""))});
+    pm.appendChild(el("span",null,runN?" held for "+(runN-miss)+" of "+runN:" not tested yet"));pc.appendChild(el("span",null,runN?" held for "+runN+" of "+runN:" not tested yet"));
+    $("beamMk").classList.toggle("cracked",miss>0);$("beamCf").classList.toggle("held",runN===5);
+    $("stressRight").textContent=right;$("stressRun").textContent=runN;
+    var i=stress.cur,s=SHOP[i],box=$("shopper");box.innerHTML="";
+    var bar=el("div","sbar");bar.appendChild(el("span",null,"Shopper "+(i+1)+" of 5"));
+    var nav=el("span");var pv=btn("pullbtn","◀",function(){stress.cur=i-1;store.set("ail14-stress",stress);stressRender()});pv.disabled=i===0;pv.setAttribute("aria-label","Previous shopper");
+    var nx=btn("pullbtn","▶",function(){stress.cur=i+1;store.set("ail14-stress",stress);stressRender()});nx.disabled=i===4||!stress.run[i];nx.setAttribute("aria-label","Next shopper");
+    [pv,nx].forEach(function(b){b.style.cssText="font:inherit;border:1px solid var(--rule-strong);background:#fff;border-radius:6px;padding:.1rem .6rem;cursor:pointer;margin-left:.3rem"});nav.appendChild(pv);nav.appendChild(nx);bar.appendChild(nav);box.appendChild(bar);
+    var b=el("div","sbody");b.appendChild(el("h4",null,s.n));
+    var f=el("div","facts");var f1=el("div");f1.appendChild(el("span","k","What the store has on record"));f1.appendChild(document.createTextNode(s.hist));f.appendChild(f1);
+    var f2=el("div","hid");f2.appendChild(el("span","k","What the store cannot see"));f2.appendChild(document.createTextNode(s.need));f.appendChild(f2);b.appendChild(f);
+    if(!stress.run[i]){
+      b.appendChild(el("span","lbl","Will the top suggestion be what "+(i===2?"Grandma":s.n)+" needs?"));
+      var p=el("div","pick");[["Yes, it will","y"],["No, it will miss","n"]].forEach(function(o){var bb=btn(null,o[0],function(){stress.g[i]=o[1];store.set("ail14-stress",stress);stressRender()});bb.setAttribute("aria-pressed",stress.g[i]===o[1]?"true":"false");p.appendChild(bb)});b.appendChild(p);
+      var go=btn("btn","Run the ranker",function(){stress.run[i]=true;store.set("ail14-stress",stress);stressRender();
+        var ok=(stress.g[i]==="y")===s.hit,all=Object.keys(stress.run).length===5;
+        if(all){var r=0;SHOP.forEach(function(x,k){if((stress.g[k]==="y")===x.hit)r++});
+          setStatus("stressStatus","ok","Five shoppers. The marketing claim needed five of five and held for two. The careful description promised less and held every time: it identifies a mechanism, leaves room for error, and avoids pretending the system has certainty or wisdom. You called "+r+" of 5, and you did it by reasoning from the mechanism.")}
+        else setStatus("stressStatus",s.hit?"ok":"bad",(ok?"You called it. ":"Not what you predicted. ")+(s.hit?"Both sentences survive this shopper.":"“Exactly what you need” just failed. The careful sentence already said this could happen."))});
+      go.disabled=!stress.g[i];b.appendChild(go);
+    }else{
+      var r=el("div","result "+(s.hit?"y":"n"));r.appendChild(el("span","k",s.hit?"Top suggestion · a hit":"Top suggestion · a miss"));r.appendChild(el("strong",null,s.top+". "));r.appendChild(document.createTextNode(s.why));b.appendChild(r);
+      if(i<4){var row=el("div","tools");row.appendChild(el("span","hint","You predicted: "+(stress.g[i]==="y"?"yes":"no")+"."));row.appendChild(btn("btn","Next shopper",function(){stress.cur=i+1;store.set("ail14-stress",stress);stressRender();setStatus("stressStatus","","Shopper "+(i+2)+" of 5. Read the history, predict, then run the ranker.")}));b.appendChild(row)}
+    }
+    box.appendChild(b);
+  }
+  $("stressReset").addEventListener("click",function(){stress={cur:0,g:{},run:{}};store.set("ail14-stress",stress);stressRender();setStatus("stressStatus","","Shopper 1 of 5. Read the history, predict, then run the ranker.")});
+  stressRender();
+})();
+</script>
+</body>
+</html>
