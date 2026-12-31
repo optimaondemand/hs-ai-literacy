@@ -163,7 +163,7 @@
       </div>
       <div class="anth" id="anth"></div>
       <div class="disc" id="disc">
-        <h4>Disclosure line</h4>
+        <h4 aria-level="3">Disclosure line</h4>
         <label class="opt"><input type="radio" name="disc" value="none"> <span><strong>No AI assistance used.</strong></span></label>
         <label class="opt"><input type="radio" name="disc" value="used"> <span><strong>AI assistance used:</strong> [tool] helped me with [specific limited purpose].</span></label>
         <div class="fields" id="discFields" hidden><input type="text" id="discTool" placeholder="Tool" maxlength="60" aria-label="Tool"><input type="text" id="discWhat" placeholder="Specific limited purpose" maxlength="140" aria-label="Specific limited purpose"></div>
@@ -322,7 +322,7 @@
   function renderPlate(){
     var i=D.cur,e=D.entries[i],x=$("xray");x.innerHTML="";
     var t=el("div","xt");t.appendChild(el("span",null,"X-ray plate · entry "+(i+3)));t.appendChild(el("span",null,entryDone(e)+" of 9 exposed"));x.appendChild(t);
-    x.appendChild(el("h4",(e.name||"").trim()?"":"empty",(e.name||"").trim()||"Unnamed system"));
+    x.appendChild((function(x){x.setAttribute("aria-level","3");return x})(el("h4",(e.name||"").trim()?"":"empty",(e.name||"").trim()||"Unnamed system")));
     var fl=el("div","flow");fl.appendChild(xc("","In",e.inputs,"what goes in?"));fl.appendChild(el("span","arrow","→"));fl.appendChild(xc("","Out",e.outputs,"what comes out?"));x.appendChild(fl);
     var has=e.tasks&&e.tasks.length,c=el("div","core"+(has?" on":""));c.appendChild(el("span","k","Task"));c.appendChild(document.createTextNode(has?e.tasks.join(" + "):"which task is being attempted?"));x.appendChild(c);
     x.appendChild(xc("","Likely process / data"+(e.evtag?" · "+EVN[e.evtag]:""),e.process,"what does it likely do with the inputs?"));

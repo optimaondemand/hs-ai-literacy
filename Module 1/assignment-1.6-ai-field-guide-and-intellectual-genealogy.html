@@ -185,7 +185,7 @@
       <div class="counts"><span>Total: <b id="wcTotal">0</b> words</span><span>target <b>400–600</b></span><span id="rangeNote" class="muted"></span></div>
       <div class="anth" id="defAnth"></div>
       <div class="disc" id="disc">
-        <h4>Disclosure line</h4>
+        <h4 aria-level="3">Disclosure line</h4>
         <label class="opt"><input type="radio" name="disc" value="none"> <span><strong>No AI assistance used.</strong></span></label>
         <label class="opt"><input type="radio" name="disc" value="used"> <span><strong>AI assistance used:</strong> [tool] helped me with [specific limited purpose].</span></label>
         <div class="fields" id="discFields" hidden><input type="text" id="discTool" placeholder="Tool" maxlength="60" aria-label="Tool"><input type="text" id="discWhat" placeholder="Specific limited purpose" maxlength="140" aria-label="Specific limited purpose"></div>
@@ -341,7 +341,7 @@
   }
   function renderForm(){
     var i=D.cur,e=D.entries[i],f=$("form");f.innerHTML="";
-    var head=el("div","fhead");head.appendChild(el("h4",null,"Entry "+(i+1)+" of 5"));
+    var head=el("div","fhead");head.appendChild((function(x){x.setAttribute("aria-level","3");return x})(el("h4",null,"Entry "+(i+1)+" of 5")));
     var pull=el("button","pullbtn","Pull my earlier work");pull.type="button";
     pull.addEventListener("click",function(){
       var p=earlier(i),st=$("bStatus"),got=[];

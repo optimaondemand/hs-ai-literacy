@@ -527,7 +527,7 @@
     var nav=el("span");var pv=btn("pullbtn","◀",function(){stress.cur=i-1;store.set("ail14-stress",stress);stressRender()});pv.disabled=i===0;pv.setAttribute("aria-label","Previous shopper");
     var nx=btn("pullbtn","▶",function(){stress.cur=i+1;store.set("ail14-stress",stress);stressRender()});nx.disabled=i===4||!stress.run[i];nx.setAttribute("aria-label","Next shopper");
     [pv,nx].forEach(function(b){b.style.cssText="font:inherit;border:1px solid var(--rule-strong);background:#fff;border-radius:6px;padding:.1rem .6rem;cursor:pointer;margin-left:.3rem"});nav.appendChild(pv);nav.appendChild(nx);bar.appendChild(nav);box.appendChild(bar);
-    var b=el("div","sbody");b.appendChild(el("h4",null,s.n));
+    var b=el("div","sbody");b.appendChild((function(x){x.setAttribute("aria-level","3");return x})(el("h4",null,s.n)));
     var f=el("div","facts");var f1=el("div");f1.appendChild(el("span","k","What the store has on record"));f1.appendChild(document.createTextNode(s.hist));f.appendChild(f1);
     var f2=el("div","hid");f2.appendChild(el("span","k","What the store cannot see"));f2.appendChild(document.createTextNode(s.need));f.appendChild(f2);b.appendChild(f);
     if(!stress.run[i]){

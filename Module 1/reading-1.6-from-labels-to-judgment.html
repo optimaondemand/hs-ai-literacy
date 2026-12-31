@@ -181,7 +181,7 @@
             <div class="face back"><span class="kicker">Bounded use</span><dl><dt>Good for</dt><dd>helping sort large sets of images</dd><dt>Conditions</dt><dd>images like the ones it was trained on</dd><dt>Oversight</dt><dd>a person reviews unfamiliar or high-stakes cases</dd><dt>Limits</dt><dd>it may fail on unfamiliar cases</dd></dl></div>
           </div></button>
           <div class="own">
-            <h4>Your card · one system from your Field Guide</h4>
+            <h4 aria-level="3">Your card · one system from your Field Guide</h4>
             <label for="ownSys">System</label><input type="text" id="ownSys" data-store="ail16-own-sys" placeholder="Name it">
             <label for="ownGood">Good for</label><input type="text" id="ownGood" data-store="ail16-own-good" placeholder="…">
             <label for="ownCond">Under what conditions</label><input type="text" id="ownCond" data-store="ail16-own-cond" placeholder="…">
@@ -206,9 +206,9 @@
         <p>Eight claims a student wrote about a fictional study app called NoteNest. Drag each card into the bin it belongs in, or click a card and then a bin. The bins use the definitions above.</p>
         <div class="pool" id="pool" aria-label="Claims to sort"></div>
         <div class="bins">
-          <div class="bin" data-bin="evidence"><h4>Evidence-based <span class="cnt" id="cnt-evidence"></span></h4><p class="def">supported by observation, documentation, data, or credible sources</p><div class="drop"></div></div>
-          <div class="bin" data-bin="inference"><h4>Inference <span class="cnt" id="cnt-inference"></span></h4><p class="def">a conclusion drawn from available evidence</p><div class="drop"></div></div>
-          <div class="bin" data-bin="unsupported"><h4>Unsupported assertion <span class="cnt" id="cnt-unsupported"></span></h4><p class="def">presented as fact without enough evidence</p><div class="drop"></div></div>
+          <div class="bin" data-bin="evidence"><h4 aria-level="3">Evidence-based <span class="cnt" id="cnt-evidence"></span></h4><p class="def">supported by observation, documentation, data, or credible sources</p><div class="drop"></div></div>
+          <div class="bin" data-bin="inference"><h4 aria-level="3">Inference <span class="cnt" id="cnt-inference"></span></h4><p class="def">a conclusion drawn from available evidence</p><div class="drop"></div></div>
+          <div class="bin" data-bin="unsupported"><h4 aria-level="3">Unsupported assertion <span class="cnt" id="cnt-unsupported"></span></h4><p class="def">presented as fact without enough evidence</p><div class="drop"></div></div>
         </div>
         <div class="status" id="sorterStatus" role="status" aria-live="polite">Eight claims. Sort them all.</div>
         <p class="align-right" style="margin:.6rem 0 0"><button type="button" class="btn ghost" id="sorterReset">Shuffle and start over</button></p>
