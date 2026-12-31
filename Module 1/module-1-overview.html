@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 Overview — What Is Intelligence?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .page{max-width:920px}
+  .three{counter-reset:q;list-style:none;padding:0;margin:.7rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+  .three li{counter-increment:q;margin:0;padding:.8rem .9rem .8rem 2.9rem;position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);font-weight:600}
+  .three li::before{content:counter(q,decimal-leading-zero);position:absolute;left:.8rem;top:.85rem;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--teal)}
+  .must{counter-reset:must;list-style:none;padding:0;margin:.6rem 0}
+  .must>li{counter-increment:must;margin:0 0 .5rem;padding:.7rem .9rem .7rem 2.8rem;position:relative;background:#fff;border:1px solid var(--rule);border-radius:var(--radius)}
+  .must>li::before{content:"0" counter(must);position:absolute;left:.7rem;top:.7rem;width:30px;height:26px;border-radius:6px;background:var(--navy);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:.78rem;border:1px solid var(--teal)}
+  .rubric td:nth-child(2){text-align:center;font-family:var(--mono);font-weight:600;color:var(--teal-deep);white-space:nowrap}
+  .rhythm{list-style:none;padding:0;margin:.7rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
+  .rhythm li{margin:0;padding:.75rem .9rem;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:var(--radius);font-size:.95rem}
+  .rhythm .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:.25rem}
+  .rhythm .t{display:block;font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);margin-top:.35rem}
+
+  /* ---------- Module route ---------- */
+  .route{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin:.6rem 0 1rem;padding-top:.2rem}
+  .route::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:3px;background:var(--rule-strong);border-radius:2px}
+  .route .fill{position:absolute;left:8%;top:28px;height:3px;background:var(--teal);border-radius:2px;box-shadow:0 0 8px var(--glow);transition:width .35s;width:0}
+  .stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:0;padding:0 0 .2rem;cursor:pointer;font:inherit;color:var(--ink-soft);min-height:84px}
+  .stop .dot{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--rule-strong);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:.95rem;color:var(--teal-deep);transition:transform .15s,background .2s,border-color .2s}
+  .stop:hover .dot{border-color:var(--teal);transform:translateY(-2px)}
+  .stop.passed .dot{border-color:var(--teal);background:var(--teal-pale)}
+  .stop[aria-selected="true"] .dot{background:var(--navy);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 4px var(--glow)}
+  .stop.started .dot::after,.stop.finished .dot::after{content:"";position:absolute;top:0;margin-left:38px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:var(--gold)}
+  .stop.finished .dot::after{background:var(--ok)}
+  .stop .lab{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.3}
+  .stop[aria-selected="true"] .lab{color:var(--teal-deep);font-weight:600}
+  .stop:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+  @media (max-width:560px){.stop .dot{width:42px;height:42px}.route::before,.route .fill{top:23px}.stop .lab{font-size:.56rem}.stop.started .dot::after,.stop.finished .dot::after{margin-left:30px}}
+  .panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.9rem;align-items:start}
+  @media (max-width:760px){.panel{grid-template-columns:1fr}}
+  .info{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.9rem 1rem}
+  .info .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .info h3{margin:.2rem 0 .5rem;font-size:1.25rem;line-height:1.25}
+  .info .fq{margin:0 0 .7rem;font-size:1rem;border-left:4px solid var(--teal);padding:.1rem 0 .1rem .7rem;color:var(--ink)}
+  .info dl{margin:0;display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.35rem .7rem;font-size:.93rem}
+  .info dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep);padding-top:.2rem}
+  .info dd{margin:0}
+  .info .prog{margin-top:.7rem;font-family:var(--mono);font-size:.76rem;color:var(--ink-soft);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  .info .prog .bar3{flex:1;min-width:90px;height:8px;border-radius:4px;background:var(--paper-3);border:1px solid var(--rule);overflow:hidden}
+  .info .prog .bar3 i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+  .binder{border-radius:var(--radius);background:var(--navy);background-image:linear-gradient(rgba(79,209,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,209,232,.06) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--teal-deep);padding:.8rem;color:#e6f3f7}
+  .binder .bt{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);display:flex;justify-content:space-between;gap:.5rem}
+  .binder h3{margin:.3rem 0 .6rem;color:#fff;font-size:1.05rem}
+  .pieces{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  .piece{border:1.5px dashed #3b5565;border-radius:10px;padding:.5rem .6rem;font-size:.86rem;line-height:1.35;color:#5d7889;min-height:58px;transition:background .35s,border-color .35s,color .35s}
+  .piece .k{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.15rem}
+  .piece.on{border:1.5px solid var(--cyan);background:rgba(79,209,232,.1);color:#e6f3f7}
+  .piece.on .k{color:var(--cyan)}
+  .piece.new{border-color:var(--gold);background:rgba(209,154,30,.16)}
+  .piece.new .k{color:var(--gold)}
+  .piece.wide{grid-column:1/-1}
+  .binder .bf{margin-top:.5rem;font-family:var(--mono);font-size:.68rem;color:#9fb3bf}
+  .rnav{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 1 • Overview" data-title="What Is Intelligence?" data-key="ail-intro-1-overview" data-words="KNOW|REASON|ACT|UNDERSTAND?|EVIDENCE|JUDGMENT"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 1 • Overview</p>
+    <h1>What Is Intelligence? AI, Knowledge, and the Human Person</h1>
+    <p class="lede">Module overview and project brief</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <section class="ledger" aria-label="Module details">
+    <div><span class="k">Length</span><span class="v">2 weeks · 6 lessons</span></div>
+    <div><span class="k">Format</span><span class="v">Self-paced, no live sessions</span></div>
+    <div><span class="k">Module project</span><span class="v">AI Field Guide and Intellectual Genealogy</span></div>
+    <div><span class="k">Final submission</span><span class="v">Lesson 1.6</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Module essential question:</strong> What does it mean to know, reason, or act intelligently—and in what sense, if any, do machines do these things?</p>
+  </div>
+
+  <h2>Why this module comes first</h2>
+  <p>You encounter systems described as “smart” every day: recommendation feeds, navigation apps, autocorrect, facial recognition, chatbots, game opponents, and thermostats. But “smart” can mean several different things. A system may follow a fixed rule very reliably without adapting. It may detect patterns without understanding why those patterns matter. It may produce language that sounds thoughtful while lacking a human life, intention, or responsibility.</p>
+  <p>This course begins by separating three questions that are often blended together:</p>
+  <ol class="three">
+    <li>What can a system do?</li>
+    <li>How does it do it?</li>
+    <li>What, if anything, does it understand?</li>
+  </ol>
+  <p>Keeping those questions distinct will help you use AI clearly and evaluate its claims honestly.</p>
+
+  <h2>The route through Module 1</h2>
+  <p>Six lessons, each with a reading, a lesson page, and one assignment. Every lesson also adds one piece to your module project, so by Lesson 1.6 the Field Guide is already mostly built.</p>
+
+  <div class="widget" id="routeWidget">
+    <div class="bar"><span>Interactive · Module route</span><span class="tag">Six stops</span></div>
+    <div class="body">
+      <p>Tap a stop to see its focus question, what you submit, and what it adds to your Field Guide. The binder on the right fills up as you travel; gold is what that lesson adds. A small marker on a stop shows lesson steps you have marked complete on this device.</p>
+      <div class="route" id="route" role="tablist" aria-label="Lessons"><span class="fill" id="routeFill" aria-hidden="true"></span></div>
+      <div class="panel">
+        <div class="info" id="info" role="tabpanel" aria-live="polite"></div>
+        <div class="binder" id="binder" aria-live="polite"></div>
+      </div>
+      <div class="rnav"><button type="button" class="btn ghost" id="prev">← Previous stop</button><button type="button" class="btn" id="next">Next stop →</button></div>
+      <div class="status" id="routeStatus" role="status" aria-live="polite">Start at Lesson 1.1.</div>
+    </div>
+  </div>
+
+  <h2>Module project: AI Field Guide and Intellectual Genealogy</h2>
+  <p>You will choose five systems you actually encounter and describe each one so that a reader can inspect each claim, see what evidence supports it, and recognize what remains uncertain. You submit the finished guide in Lesson 1.6.</p>
+  <h3>Required components</h3>
+  <ol class="must">
+    <li><strong>Five Field Guide entries.</strong> Each entry must include: system name/context; task category; inputs; outputs; likely process or data use; human choices; one benefit; one limitation/risk; and citations or labeled inferences.</li>
+    <li><strong>One history/genealogy note.</strong> Connect a chosen system to an earlier development such as symbolic rules/expert systems, statistical learning, neural networks, search, or generative models. Do not claim direct descent unless evidence supports it.</li>
+    <li><strong>Written defense (400–600 words).</strong> Answer all four questions:<ul><li>Which entry required the most careful inference, and why?</li><li>Revise one claim you initially made after learning more.</li><li>What can one system in your guide do well?</li><li>What should a user not assume merely because the system’s output is impressive?</li></ul></li>
+  </ol>
+  <h3>Project rubric (50 points)</h3>
+  <table class="rubric">
+    <thead><tr><th scope="col">Criterion</th><th scope="col">Points</th><th scope="col">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Accurate system/task descriptions</td><td>10</td><td>Five entries name task categories precisely.</td></tr>
+      <tr><td>Inputs, outputs, process/data, and human choices</td><td>10</td><td>Entries show a complete system X-ray.</td></tr>
+      <tr><td>Benefits, limitations, and responsible language</td><td>10</td><td>Claims are qualified; limits are meaningful.</td></tr>
+      <tr><td>Evidence and citation/inference discipline</td><td>8</td><td>Sources are appropriate; guesses are labeled.</td></tr>
+      <tr><td>Historical/genealogy connection</td><td>5</td><td>Accurate, relevant conceptual connection.</td></tr>
+      <tr><td>Written defense and reflection</td><td>5</td><td>Thoughtful, individual explanation of judgment.</td></tr>
+      <tr><td>Organization, clarity, and completion</td><td>2</td><td>Readable, complete submission with disclosure.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How each lesson works</h2>
+  <ul class="rhythm">
+    <li><span class="k">Reading</span>The ideas, with short interactives that let you test them as you go.<span class="t">15–20 minutes</span></li>
+    <li><span class="k">Lesson</span>An experience first, then guided steps. You mark each step complete as you finish it.<span class="t">45–70 minutes</span></li>
+    <li><span class="k">Guided Practice</span>A Canvas quiz you may retake. The feedback is part of the lesson.<span class="t">8–10 minutes</span></li>
+    <li><span class="k">Assignment</span>One piece of independent work, submitted in Canvas.<span class="t">15–40 minutes</span></li>
+    <li><span class="k">AI Lab Notebook</span>A short reflection of 4–6 sentences with your AI-use disclosure.<span class="t">5 minutes</span></li>
+  </ul>
+  <div class="note"><p><strong>Where your work lives:</strong> What you write in an interactive is saved only in the browser on the device you are using. Nothing is submitted or graded until you paste it into Canvas. Later lessons pull your earlier work forward, so use the same device and browser through the module if you can, and copy your work out before switching.</p></div>
+
+  <h2>AI use in this module</h2>
+  <p>You may use reputable sources to verify factual details, and you should clearly label what you infer from observable behavior. <strong>Do not use generative AI to draft or rewrite your assignments.</strong> Each assignment and notebook entry ends with one disclosure line:</p>
+  <ul>
+    <li><strong>No AI assistance used.</strong> or</li>
+    <li><strong>AI assistance used:</strong> [tool] helped me with [specific limited purpose].</li>
+  </ul>
+  <p>Each assignment page states its own policy. When they differ, the assignment page is the rule for that assignment.</p>
+
+  <h2>What you need</h2>
+  <p>A device with a web browser, and a place to keep your AI Lab Notebook. No outside account is required. If an interactive does not load, every lesson includes a text or table version of the same activity.</p>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 1 • Overview | Begin with Reading 1.1, then Lesson 1.1.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  var STOPS=[
+    {t:"What Counts as Intelligent Behavior?",fq:"When does a system’s behavior justify calling it intelligent—and what should we avoid assuming from that label?",time:"45–55 minutes",exp:"What is the system doing?",sub:"A Careful Description",pts:10,form:"150–200 words",adds:"A shortlist of five candidate systems and where you encounter each one.",key:"ail11l-steps",total:6,p:["sys"]},
+    {t:"Names, Categories, and Claims About AI",fq:"How can accurate categories help us make better claims about AI systems?",time:"45–60 minutes",exp:"Which label fits?",sub:"Concept Map",pts:10,form:"map, diagram, or annotated table",adds:"A preliminary label set for each of your five systems, with an evidence-based justification.",key:"ail12l-steps",total:6,p:["lab"]},
+    {t:"A History of Thinking Machines",fq:"How can AI history help us judge current claims without either hype or panic?",time:"50–60 minutes",exp:"Promise, limitation, consequence",sub:"Timeline Source Card",pts:10,form:"200–250 words",adds:"A short genealogy note that connects one of your systems to an earlier development.",key:"ail13l-steps",total:6,p:["gen"]},
+    {t:"What Contemporary AI Systems Do",fq:"What can a system X-ray reveal that a product label hides?",time:"60–70 minutes",exp:"System X-ray",sub:"Field Guide Entries 3–5",pts:15,form:"three complete entries",adds:"Full system X-rays: entries 1–2 in the lesson and entries 3–5 in the assignment.",key:"ail14l-steps",total:7,p:["e12","e35"]},
+    {t:"Can a Machine Understand? The Chinese Room",fq:"What does fluent AI language output establish—and what does it not establish?",time:"55–65 minutes",exp:"Message-response service",sub:"Chinese Room Reflection",pts:15,form:"350–500 words",adds:"A 100–150 word language-and-understanding note for one conversational system.",key:"ail15-steps",total:6,p:["lang"]},
+    {t:"From Labels to Judgment",fq:"How can a claim about AI be specific enough to investigate and modest enough to be honest?",time:"50–60 minutes",exp:"Annotate the sample entry",sub:"AI Field Guide and Intellectual Genealogy",pts:50,form:"five entries, genealogy note, 400–600 word defense",adds:"The finished guide: every entry revised, plus your written defense.",key:"ail16l-steps",total:6,p:["rev","def"]}
+  ];
+  var PIECES=[["sys","Five systems","Names and where you meet them",0],["lab","Labels","AI? ML? automation? algorithm? uncertain?",0],["gen","Genealogy note","One system, one earlier development",0],["e12","Entries 1–2","Full system X-rays",0],["e35","Entries 3–5","Full system X-rays",0],["lang","Language note","What fluent output does not establish",0],["rev","Revised guide","Evidence, uncertainty, limits",0],["def","Written defense","400–600 words",0]];
+  var cur=store.get("ail1o-stop",0);if(!(cur>=0&&cur<6))cur=0;
+  function done(s){var o=store.get(s.key,{})||{},n=0;Object.keys(o).forEach(function(k){if(o[k])n++});return Math.min(n,s.total)}
+  function row(dl,k,v){dl.appendChild(el("dt",null,k));dl.appendChild(el("dd",null,v))}
+  function render(){
+    var r=$("route");r.querySelectorAll(".stop").forEach(function(b){b.remove()});
+    STOPS.forEach(function(s,i){
+      var d=done(s),b=el("button","stop"+(i<cur?" passed":"")+(d>=s.total?" finished":d?" started":""));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",i===cur?"true":"false");
+      b.setAttribute("aria-label","Lesson 1."+(i+1)+": "+s.t+(d?", "+d+" of "+s.total+" steps marked complete on this device":""));
+      b.appendChild(el("span","dot","1."+(i+1)));b.appendChild(el("span","lab",s.sub.length>22?s.sub.split(" ").slice(0,3).join(" "):s.sub));
+      b.addEventListener("click",function(){cur=i;store.set("ail1o-stop",cur);render()});r.appendChild(b);
+    });
+    $("routeFill").style.width=(cur/5*84)+"%";
+    var s=STOPS[cur],d=done(s),info=$("info");info.innerHTML="";
+    info.appendChild(el("span","k","Lesson 1."+(cur+1)+" · stop "+(cur+1)+" of 6"));info.appendChild(el("h3",null,s.t));info.appendChild(el("p","fq",s.fq));
+    var dl=el("dl");row(dl,"Lesson time",s.time+", plus a 15–20 minute reading");row(dl,"Experience",s.exp);row(dl,"You submit",s.sub+" · "+s.pts+" points · "+s.form);row(dl,"Field Guide",s.adds);info.appendChild(dl);
+    var pg=el("div","prog");pg.appendChild(el("span",null,"On this device:"));var b3=el("span","bar3"),f=el("i");f.style.width=(d/s.total*100)+"%";b3.appendChild(f);pg.appendChild(b3);pg.appendChild(el("span",null,d+" of "+s.total+" steps"));info.appendChild(pg);
+    var bn=$("binder");bn.innerHTML="";var have={},fresh={};STOPS.forEach(function(x,i){if(i<=cur)x.p.forEach(function(p){have[p]=1;if(i===cur)fresh[p]=1})});
+    var bt=el("div","bt");bt.appendChild(el("span",null,"Field Guide binder"));bt.appendChild(el("span",null,Object.keys(have).length+" of 8 pieces"));bn.appendChild(bt);
+    bn.appendChild(el("h3",null,"After Lesson 1."+(cur+1)+", your guide holds"));
+    var ps=el("div","pieces");PIECES.forEach(function(p){var c=el("div","piece"+(have[p[0]]?" on":"")+(fresh[p[0]]?" new":""));c.appendChild(el("span","k",p[1]));c.appendChild(document.createTextNode(have[p[0]]?p[2]:"not yet"));ps.appendChild(c)});bn.appendChild(ps);
+    bn.appendChild(el("div","bf",cur===5?"All eight pieces. This is what you submit.":"Gold is what this lesson adds."));
+    $("prev").disabled=cur===0;$("next").disabled=cur===5;
+    var st=$("routeStatus");st.className="status"+(cur===5?" ok":"");
+    st.textContent=cur===5?"The last stop. Notice that most of the project is already in the binder before you reach it; Lesson 1.6 is where you revise and defend it.":"Lesson 1."+(cur+1)+" of 6. "+(cur===0?"The project starts small: five names and where you meet them.":"Each stop reuses what the one before it built.");
+  }
+  $("prev").addEventListener("click",function(){if(cur>0){cur--;store.set("ail1o-stop",cur);render()}});
+  $("next").addEventListener("click",function(){if(cur<5){cur++;store.set("ail1o-stop",cur);render()}});
+  render();
+})();
+</script>
+</body>
+</html>

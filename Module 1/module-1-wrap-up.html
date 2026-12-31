@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 Wrap-Up — What You Should Now Be Able to Do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .page{max-width:920px}
+  .habits{counter-reset:hb;list-style:none;padding:0;margin:.7rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.6rem}
+  .habits li{counter-increment:hb;margin:0;padding:.75rem .9rem .75rem 2.9rem;position:relative;background:#fff;border:1px solid var(--rule);border-radius:var(--radius)}
+  .habits li::before{content:counter(hb,decimal-leading-zero);position:absolute;left:.8rem;top:.8rem;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--teal)}
+
+  /* ---------- Skills check ---------- */
+  .eq{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;align-items:end;height:150px;padding:.7rem .8rem .4rem;border-radius:var(--radius);background:var(--navy);background-image:linear-gradient(rgba(79,209,232,.07) 1px,transparent 1px);background-size:100% 25%;border:1px solid var(--teal-deep)}
+  .eq .col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:.3rem}
+  .eq .bar4{width:70%;max-width:54px;border-radius:6px 6px 0 0;background:#3b5565;height:4%;transition:height .4s,background .3s}
+  .eq .bar4.mid{background:var(--gold)}.eq .bar4.full{background:#7fe3c7}.eq .bar4.some{background:var(--cyan)}
+  .eq .lab{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:#b9d3dc}
+  .lgroup{margin-top:.9rem;border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .lgroup h3{margin:0;padding:.55rem .9rem;background:var(--paper-2);border-bottom:1px solid var(--rule);font-size:1rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+  .lgroup h3 .n{font-family:var(--mono);font-size:.72rem;color:var(--teal);letter-spacing:.08em}
+  .orow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .8rem;align-items:center;padding:.55rem .9rem;border-bottom:1px dashed var(--rule)}
+  .orow:last-child{border-bottom:0}
+  .orow p{margin:0;font-size:.96rem}
+  @media (max-width:640px){.orow{grid-template-columns:1fr}}
+  .rate{display:inline-flex;border:1px solid var(--rule-strong);border-radius:8px;overflow:hidden}
+  .rate button{font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem .6rem;min-height:36px;border:0;border-right:1px solid var(--rule-strong);background:#fff;color:var(--ink-soft);cursor:pointer}
+  .rate button:last-child{border-right:0}
+  .rate button[aria-pressed="true"]{color:#fff;font-weight:600}
+  .rate button.r0[aria-pressed="true"]{background:var(--bad)}
+  .rate button.r1[aria-pressed="true"]{background:var(--gold);color:#2b1d00}
+  .rate button.r2[aria-pressed="true"]{background:var(--ok)}
+  .rate button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .revisit{margin-top:.8rem;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 8px 8px 0;padding:.6rem .8rem;font-size:.94rem}
+  .revisit:empty{display:none}
+  .revisit h3{margin:0 0 .3rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#6d4a00}
+  .revisit ul{margin:0;padding-left:1.1rem}
+  .revisit li{margin:.15rem 0}
+  .wtools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.7rem}
+
+  /* ---------- Field Guide status ---------- */
+  .fgs{display:grid;gap:.4rem}
+  .frow{display:grid;grid-template-columns:5.2rem minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:.5rem .8rem}
+  .frow .l{font-family:var(--mono);font-size:.7rem;color:var(--teal);letter-spacing:.06em}
+  .frow .w{font-size:.95rem}
+  .frow .s{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:.2rem .6rem;border:1px dashed var(--rule-strong);color:var(--ink-faint);white-space:nowrap}
+  .frow.on{border-color:#b7dcc6;background:#f7fcf9}
+  .frow.on .s{border:1px solid var(--ok);color:var(--ok);background:#fff}
+  .frow.part .s{border:1px solid var(--gold);color:#6d4a00;background:var(--gold-pale)}
+  @media (max-width:560px){.frow{grid-template-columns:1fr}}
+
+  /* ---------- Vocabulary ---------- */
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem;margin:.7rem 0}
+  .vgroup{border:1px solid var(--rule);border-radius:var(--radius);background:#fff;padding:.6rem .8rem}
+  .vgroup h3{margin:0 0 .4rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep)}
+  .vgroup h3 span{display:block;font-family:var(--sans);font-size:.86rem;letter-spacing:0;text-transform:none;color:var(--ink-soft);font-weight:400}
+  .vgroup details{border-top:1px dashed var(--rule);padding:.3rem 0}
+  .vgroup summary{cursor:pointer;font-weight:600;font-size:.96rem;padding:.2rem 0;min-height:32px;display:flex;align-items:center;gap:.4rem;list-style:none}
+  .vgroup summary::-webkit-details-marker{display:none}
+  .vgroup summary::before{content:"+";font-family:var(--mono);color:var(--teal);width:1rem}
+  .vgroup details[open] summary::before{content:"–"}
+  .vgroup summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+  .vgroup details p{margin:.1rem 0 .3rem 1.4rem;font-size:.92rem;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 1 • Wrap-Up" data-title="What You Should Now Be Able to Do" data-key="ail-intro-1-wrapup" data-words="TASK|EVIDENCE|UNCERTAINTY|LIMITS|HUMAN CHOICES|JUDGMENT"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 1 • Wrap-Up</p>
+    <h1>What You Should Now Be Able to Do</h1>
+    <p class="lede">Check your understanding of Module 1 before you begin Module 2.</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <section class="ledger" aria-label="Page details">
+    <div><span class="k">Estimated time</span><span class="v">10–15 minutes</span></div>
+    <div><span class="k">Graded</span><span class="v">No</span></div>
+    <div><span class="k">You need</span><span class="v">Your finished Field Guide</span></div>
+    <div><span class="k">Next</span><span class="v">Module 2</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Module essential question:</strong> What does it mean to know, reason, or act intelligently—and in what sense, if any, do machines do these things?</p>
+  </div>
+
+  <h2>What Module 1 gave you</h2>
+  <p>The first five lessons have given you tools for thinking clearly: distinguish automation from learning, name tasks precisely, examine inputs and outputs, recognize history and hype, and separate behavior from claims about understanding. The final step is judgment.</p>
+  <p>Good judgment does not mean refusing to make claims. It means making claims that are proportional to the evidence.</p>
+
+  <h2>Check yourself against the objectives</h2>
+  <div class="widget" id="skillWidget">
+    <div class="bar"><span>Interactive · Skills check</span><span class="tag">Not graded</span></div>
+    <div class="body">
+      <p>These are the objectives from all six lessons. Rate each one honestly. The bars show where you stand lesson by lesson, and the list underneath tells you exactly what to revisit. Only you see this.</p>
+      <div class="eq" id="eq" role="img" aria-label="Your self-rating for each lesson"></div>
+      <div id="groups"></div>
+      <div class="revisit" id="revisit" aria-live="polite"></div>
+      <div class="wtools"><span class="counts"><span><b id="rated">0</b> of 19 rated</span><span><b id="solid">0</b> solid</span></span><span><button type="button" class="btn ghost" id="skClear">Clear ratings</button> <button type="button" class="btn" id="skCopy" disabled>Copy my self-check</button></span></div>
+      <div class="status" id="skStatus" role="status" aria-live="polite">Start with Lesson 1.1.</div>
+    </div>
+  </div>
+
+  <h2>Is your Field Guide complete?</h2>
+  <div class="widget" id="fgWidget">
+    <div class="bar"><span>Interactive · Field Guide status</span><span class="tag">This device</span></div>
+    <div class="body">
+      <p>This looks for each piece of your module project in this browser. Work you did on another device, or wrote straight into Canvas, will not show here, so treat a blank as a prompt to check, not as a verdict.</p>
+      <div class="fgs" id="fgs"></div>
+      <div class="status" id="fgStatus" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <h2>Four habits to carry forward</h2>
+  <ol class="habits">
+    <li><strong>Name the task.</strong> Say whether the system classifies, predicts, recommends, generates, perceives, or plans.</li>
+    <li><strong>Name the evidence.</strong> Identify whether the claim comes from direct observation, documentation, credible reporting, or an inference.</li>
+    <li><strong>Name uncertainty.</strong> Use phrases such as <em>appears to, likely, the company states,</em> or <em>the available evidence suggests</em> when you cannot verify a claim directly.</li>
+    <li><strong>Name limitations and human roles.</strong> Explain a failure mode, risk, or boundary and identify a human decision involved in the system.</li>
+  </ol>
+  <div class="note"><p>The practical question is: <strong>What is this system good for, under what conditions, with what oversight, and with what limits?</strong></p></div>
+
+  <h2>Module 1 vocabulary</h2>
+  <p>Say the definition to yourself first, then open the term to check.</p>
+  <div class="vgrid">
+      <div class="vgroup"><h3>Lesson 1.1 <span>What Counts as Intelligent Behavior?</span></h3>
+        <details><summary>automation</summary><p>A system carrying out a process with little ongoing human intervention.</p></details>
+        <details><summary>algorithm</summary><p>A defined set of steps used to solve a problem or complete a task.</p></details>
+        <details><summary>input</summary><p>Information a system receives.</p></details>
+        <details><summary>output</summary><p>Information or an action a system produces.</p></details>
+        <details><summary>adaptation</summary><p>A change in behavior based on feedback, data, or changed conditions.</p></details>
+        <details><summary>intelligent behavior</summary><p>Behavior that appears to involve abilities such as perceiving, learning, reasoning, planning, communicating, or adapting; the phrase does not settle whether a system understands.</p></details>
+      </div>
+      <div class="vgroup"><h3>Lesson 1.2 <span>Names, Categories, and Claims About AI</span></h3>
+        <details><summary>computer science</summary><p>study of computation, information, algorithms, and computing systems.</p></details>
+        <details><summary>algorithm</summary><p>defined steps for completing a task or solving a problem.</p></details>
+        <details><summary>automation</summary><p>carrying out a process with little ongoing human intervention.</p></details>
+        <details><summary>artificial intelligence</summary><p>a broad field for systems that perform tasks associated with perception, language, learning, reasoning, planning, or decision-making.</p></details>
+        <details><summary>machine learning</summary><p>an AI approach in which systems learn patterns from data or examples.</p></details>
+      </div>
+      <div class="vgroup"><h3>Lesson 1.3 <span>A History of Thinking Machines</span></h3>
+        <details><summary>symbolic AI</summary><p>AI that represents knowledge with explicit symbols and rules.</p></details>
+        <details><summary>expert system</summary><p>rule-based software designed to apply specialized knowledge in a narrow domain.</p></details>
+        <details><summary>AI winter</summary><p>reduced enthusiasm and investment after systems fail to meet expectations.</p></details>
+        <details><summary>neural network</summary><p>a machine-learning model made of connected computational units that can learn patterns from data.</p></details>
+        <details><summary>generative AI</summary><p>AI that produces new content based on learned patterns.</p></details>
+      </div>
+      <div class="vgroup"><h3>Lesson 1.4 <span>What Contemporary AI Systems Do</span></h3>
+        <details><summary>classification</summary><p>assigning items to categories.</p></details>
+        <details><summary>prediction</summary><p>estimating an unknown or future value from available information.</p></details>
+        <details><summary>recommendation system</summary><p>a system that ranks or suggests options based on patterns and criteria.</p></details>
+        <details><summary>generative system</summary><p>a system that produces new content from learned patterns and instructions.</p></details>
+        <details><summary>system X-ray</summary><p>a structured description of inputs, outputs, task, likely data/process, human choices, and limitations.</p></details>
+      </div>
+      <div class="vgroup"><h3>Lesson 1.5 <span>Can a Machine Understand? The Chinese Room</span></h3>
+        <details><summary>thought experiment</summary><p>an imagined situation used to test an idea.</p></details>
+        <details><summary>syntax</summary><p>formal rules governing symbols or their arrangement.</p></details>
+        <details><summary>semantics</summary><p>meaning; what symbols, words, or statements are about.</p></details>
+        <details><summary>behavioral performance</summary><p>observable outputs or actions.</p></details>
+        <details><summary>understanding</summary><p>a contested concept involving meaning, comprehension, or grasp.</p></details>
+      </div>
+      <div class="vgroup"><h3>Lesson 1.6 <span>From Labels to Judgment</span></h3>
+        <details><summary>anthropomorphism</summary><p>describing a nonhuman system as if it had human feelings, intentions, or understanding.</p></details>
+        <details><summary>evidence-based claim</summary><p>a statement supported by observation, documentation, data, or credible sources.</p></details>
+        <details><summary>inference</summary><p>a conclusion drawn from available evidence rather than directly observed fact.</p></details>
+        <details><summary>limitation</summary><p>a condition under which a system may fail, be unreliable, or be inappropriate.</p></details>
+        <details><summary>human oversight</summary><p>a person’s responsibility to monitor, evaluate, approve, or correct a system’s output or action.</p></details>
+      </div>
+  </div>
+
+  <h2>Before you move on</h2>
+  <ul class="checklist" id="checklist">
+    <li><label><input type="checkbox" data-check="0"><span>I submitted all six assignments, 1.1 through 1.6.</span></label></li>
+    <li><label><input type="checkbox" data-check="1"><span>I completed Guided Practice 1.1 through 1.6 and read the feedback.</span></label></li>
+    <li><label><input type="checkbox" data-check="2"><span>I wrote an AI Lab Notebook entry for each lesson, with an AI-use disclosure.</span></label></li>
+    <li><label><input type="checkbox" data-check="3"><span>I submitted my AI Field Guide and Intellectual Genealogy with the written defense.</span></label></li>
+  </ul>
+  <p class="aside">Checkmarks and ratings are saved only in this browser. They are not submitted or graded.</p>
+
+  <h2>What comes next</h2>
+  <p>Module 2 moves from broad descriptions of AI to data, perception, machine learning, and evaluation. You will investigate how data and testing shape model behavior.</p>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 1 • Wrap-Up | Not graded. Use it to decide what to revisit before Module 2.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  var TITLES=["What Counts as Intelligent Behavior?","Names, Categories, and Claims About AI","A History of Thinking Machines","What Contemporary AI Systems Do","Can a Machine Understand? The Chinese Room","From Labels to Judgment"];
+  var OBJ=[["Describe at least four behaviors commonly associated with intelligence.","Distinguish fixed automation from systems that sense, represent, decide, or adapt.","Explain why “intelligent” is both a useful and contested label."],["Define AI, machine learning, automation, algorithm, and computer science in student-ready language.","Explain how the terms overlap without treating them as synonyms.","Classify a system using evidence rather than buzzwords."],["Identify major developments in the history of AI.","Explain why periods of excitement and disappointment both occurred.","Connect a modern system to an earlier technical or intellectual development."],["Identify common task categories for contemporary AI systems.","Describe a system in terms of input, output, task, data, and human choices.","Distinguish observable capabilities from unsupported marketing claims."],["Distinguish following symbol rules from understanding a language.","Summarize the Chinese Room thought experiment.","State one serious objection or alternative interpretation.","Make a qualified claim about fluent AI language output."],["Distinguish evidence-based claims from vague or anthropomorphic claims.","Revise a system description to identify evidence, uncertainty, and limitations.","Complete and defend an accurate AI Field Guide entry."]];
+  var RL=["Not yet","Getting there","I can do this"];
+  var sk=store.get("ail1w-skills",{})||{};
+  function val(l,o){var v=sk[l+"-"+o];return v==null?-1:v}
+  function build(){
+    var g=$("groups");g.innerHTML="";
+    OBJ.forEach(function(list,l){
+      var box=el("div","lgroup"),h=el("h3");h.appendChild(el("span","n","LESSON 1."+(l+1)));h.appendChild(document.createTextNode(TITLES[l]));box.appendChild(h);
+      list.forEach(function(text,o){
+        var r=el("div","orow");r.appendChild(el("p",null,text));var rate=el("div","rate");rate.setAttribute("role","group");rate.setAttribute("aria-label","Rate: "+text);
+        RL.forEach(function(lab,v){var b=el("button","r"+v,lab);b.type="button";b.setAttribute("aria-pressed",val(l,o)===v?"true":"false");
+          b.addEventListener("click",function(){if(val(l,o)===v)delete sk[l+"-"+o];else sk[l+"-"+o]=v;store.set("ail1w-skills",sk);rate.querySelectorAll("button").forEach(function(x,k){x.setAttribute("aria-pressed",val(l,o)===k?"true":"false")});readout()});rate.appendChild(b)});
+        r.appendChild(rate);box.appendChild(r);
+      });
+      g.appendChild(box);
+    });
+    var eq=$("eq");eq.innerHTML="";OBJ.forEach(function(x,l){var c=el("div","col"),b=el("div","bar4");b.id="eq"+l;c.appendChild(b);c.appendChild(el("span","lab","1."+(l+1)));eq.appendChild(c)});
+  }
+  function summary(){
+    var lines=["Module 1 self-check",""];
+    OBJ.forEach(function(list,l){lines.push("Lesson 1."+(l+1)+" — "+TITLES[l]);list.forEach(function(t,o){var v=val(l,o);lines.push("  ["+(v<0?"not rated":RL[v])+"] "+t)});lines.push("")});
+    return lines.join("\n");
+  }
+  function readout(){
+    var rated=0,solid=0,weak=[];
+    OBJ.forEach(function(list,l){
+      var sum=0,n=0,all=true;list.forEach(function(t,o){var v=val(l,o);if(v>=0){rated++;n++;sum+=v;if(v===2)solid++;else weak.push([l,t,v])}else all=false});
+      var b=$("eq"+l),pct=n?Math.max(8,sum/(2*list.length)*100):4;b.style.height=pct+"%";b.className="bar4"+(!n?"":(all&&sum===2*list.length)?" full":sum/(2*list.length)>=.5?" some":" mid");
+    });
+    $("rated").textContent=rated;$("solid").textContent=solid;$("skCopy").disabled=!rated;
+    var rv=$("revisit");rv.innerHTML="";
+    if(weak.length){rv.appendChild(el("h3",null,"Revisit before Module 2"));var ul=el("ul");weak.forEach(function(w){var li=el("li");li.appendChild(el("strong",null,"Reading 1."+(w[0]+1)+" and Lesson 1."+(w[0]+1)+": "));li.appendChild(document.createTextNode(w[1]+(w[2]===0?" (not yet)":" (getting there)")));ul.appendChild(li)});rv.appendChild(ul)}
+    var st=$("skStatus");
+    if(!rated){st.className="status";st.textContent="Start with Lesson 1.1."}
+    else if(rated<19){st.className="status";st.textContent=rated+" of 19 rated. Keep going; an honest “not yet” is more useful than a hopeful “I can.”"}
+    else if(solid===19){st.className="status ok";st.textContent="All nineteen marked solid. Test that: pick the one you were least sure about and explain it out loud without looking."}
+    else{st.className="status";st.textContent="All nineteen rated: "+solid+" solid, "+(19-solid)+" to revisit. The list above is your study plan before Module 2."}
+  }
+  $("skClear").addEventListener("click",function(){if(!confirm("Clear your ratings on this device?"))return;sk={};store.del("ail1w-skills");build();readout()});
+  $("skCopy").addEventListener("click",function(){var b=this,t=summary();function done(ok){b.textContent=ok?"Copied ✓":"Select and copy manually";setTimeout(function(){b.textContent="Copy my self-check"},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}else done(false)});
+  build();readout();
+
+  /* ---------- Field Guide status (read-only look at earlier lessons' saved work) ---------- */
+  function filled(e,keys){var n=0;keys.forEach(function(k){if(k==="tasks"?(e.tasks&&e.tasks.length):(e[k]||"").trim())n++});return n}
+  var NINE=["name","tasks","inputs","outputs","process","human","benefit","limit","source"];
+  function entriesDone(list){return (list||[]).filter(function(e){return e&&filled(e,NINE)===9}).length}
+  function words(t){var m=(t||"").trim().match(/\S+/g);return m?m.length:0}
+  (function(){
+    var fg=store.get("ail12l-fg",{})||{},names=0,labels=0;
+    for(var i=1;i<=5;i++){if(((fg[i]||{}).name||"").trim()||(store.get("ail11l-g"+i+"n","")||"").trim())names++;var lb=(fg[i]||{}).labels;if(lb&&Object.keys(lb).some(function(k){return lb[k]}))labels++}
+    var bd=store.get("ail16a-data",null)||{},gen=((store.get("ail13l-gen",{})||{}).note||"").trim()||((bd.gen||{}).note||"").trim();
+    var e12=entriesDone((store.get("ail14l-e12",{})||{}).entries),e35=entriesDone((store.get("ail14a-data",{})||{}).entries);
+    var ln=store.get("ail15l-note",null)||{},lang=(ln.obs||"").trim()&&(ln.not||"").trim();
+    var be=entriesDone(bd.entries),dw=0,df=bd.def||{};Object.keys(df).forEach(function(k){dw+=words(df[k])});
+    var rows=[
+      ["1.1","Five candidate systems",names,5,names+" of 5 named"],
+      ["1.2","Preliminary labels",labels,5,labels+" of 5 labeled"],
+      ["1.3","Genealogy note",gen?1:0,1,"found"],
+      ["1.4","Entries 1–2 (lesson)",e12,2,e12+" of 2 complete"],
+      ["1.4","Entries 3–5 (assignment)",e35,3,e35+" of 3 complete"],
+      ["1.5","Language-and-understanding note",lang?1:0,1,"found"],
+      ["1.6","Five entries in the binder",be,5,be+" of 5 complete"],
+      ["1.6","Written defense (400–600 words)",dw>=400&&dw<=600?1:dw?0.5:0,1,dw+" words"]
+    ],w=$("fgs"),on=0,started=0;
+    rows.forEach(function(r){var full=r[2]>=r[3],part=!full&&r[2]>0;if(full)on++;if(part)started++;var d=el("div","frow"+(full?" on":part?" part":""));d.appendChild(el("span","l","Lesson "+r[0]));d.appendChild(el("span","w",r[1]));d.appendChild(el("span","s",full||part?r[4]:"not on this device"));w.appendChild(d)});
+    var st=$("fgStatus");st.className="status"+(on===8?" ok":"");
+    st.textContent=on===8?"All eight pieces are on this device. Make sure the final guide is also submitted in Canvas.":on?on+" of 8 pieces found complete on this device. For anything else, check the device you worked on, or your Canvas submissions.":started?"No piece is complete on this device yet, but "+started+" "+(started===1?"is":"are")+" started. Finish those, or check the device you worked on.":"Nothing from the module project is saved on this device. If you worked elsewhere, check there or in your Canvas submissions.";
+  })();
+
+  var checks=store.get("ail1w-checklist",{})||{};
+  document.querySelectorAll("#checklist input").forEach(function(c){var k=c.getAttribute("data-check");c.checked=!!checks[k];c.addEventListener("change",function(){checks[k]=c.checked;store.set("ail1w-checklist",checks)})});
+})();
+</script>
+</body>
+</html>
