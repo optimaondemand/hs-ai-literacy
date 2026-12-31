@@ -13,21 +13,39 @@
   .must{counter-reset:must;list-style:none;padding:0;margin:.6rem 0}
   .must li{counter-increment:must;margin:0 0 .5rem;padding:.7rem .9rem .7rem 2.8rem;position:relative;background:#fff;border:1px solid var(--rule);border-radius:var(--radius)}
   .must li::before{content:"0" counter(must);position:absolute;left:.7rem;top:.7rem;width:30px;height:26px;border-radius:6px;background:var(--navy);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:.78rem;border:1px solid var(--teal)}
-  .rubric td:nth-child(2){text-align:center;font-family:var(--mono);font-weight:600;color:var(--teal-deep);white-space:nowrap}
+  .rubric td:nth-child(2){font-family:var(--mono);font-weight:600;color:var(--teal-deep);white-space:nowrap}
   .submit{counter-reset:sub;list-style:none;padding:0;margin:.6rem 0}
   .submit li{counter-increment:sub;padding:.4rem 0 .4rem 2.2rem;position:relative;border-bottom:1px dashed var(--rule)}
   .submit li:last-child{border-bottom:0}
   .submit li::before{content:"0" counter(sub);position:absolute;left:.1rem;top:.5rem;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--teal)}
   .scaffold{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:1rem}
   @media (max-width:720px){.scaffold{grid-template-columns:1fr}}
-  .scaffold h4{margin:0 0 .4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+  .scaffold h3{margin:0 0 .4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
   .tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
   .vocabhits{display:flex;gap:.35rem;flex-wrap:wrap;margin:.3rem 0 .6rem}
   .vocabhits span{font-size:.8rem;border:1px solid var(--rule-strong);border-radius:999px;padding:.1rem .55rem;color:var(--ink-faint);background:#fff}
   .vocabhits span.hit{border-color:var(--ok);color:var(--ok);background:var(--ok-bg);font-weight:700}
+  .vocabhits span.abs{border-color:var(--bad);color:var(--bad);background:var(--bad-bg);font-weight:700}
+  .vocabhits .none{border-style:dashed}
+  .rubric td:nth-child(2){min-width:190px;text-align:left}
+  .rubric input[type=range]{width:120px;accent-color:var(--teal);vertical-align:middle}
+  .rubric .val{display:inline-block;min-width:3.2em;text-align:right}
+  .rubric tfoot td{font-weight:600;background:var(--paper-2)}
+  .gather{border:1px solid var(--teal-deep);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .gather .gbar{background:var(--navy);color:var(--cyan);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.55rem .9rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .gather .gbody{padding:.9rem 1rem}
+  .gather .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:.4rem .8rem;padding:.45rem 0;border-bottom:1px dashed var(--rule)}
+  .gather .row:last-child{border-bottom:0}
+  .gather .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);padding-top:.2rem}
+  .gather .v{font-size:.94rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .gather .v.empty{color:var(--ink-faint);font-style:italic}
+  .gather input.name{font:inherit;font-size:.95rem;padding:.35rem .55rem;border:1px solid var(--rule-strong);border-radius:8px;background:#fff;max-width:320px;width:100%}
+  .gather .gtools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;padding:.7rem 1rem;border-top:1px solid var(--rule);background:var(--paper-2)}
+  @media (max-width:560px){.gather .row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 1 • Assignment 1.5" data-title="Chinese Room Reflection" data-key="ail-intro-1.5-assignment" data-words="SYMBOLS|RULES|SYNTAX|SEMANTICS|MEANING|UNDERSTANDING?"></script>
 <main class="page">
 
   <header class="masthead">
@@ -80,11 +98,12 @@
           </div>
           <div class="tools">
             <button type="button" class="btn" id="copy">Copy draft to clipboard</button>
+            <button type="button" class="btn ghost" id="addLine">Add the final line</button>
             <button type="button" class="btn ghost" id="clear">Clear draft</button>
           </div>
         </div>
         <div>
-          <h4>Required elements</h4>
+          <h3>Required elements</h3>
           <ul class="reqs" id="reqs">
             <li data-req="exp"><span class="dot"></span><span>Your experience</span></li>
             <li data-req="dist"><span class="dot"></span><span>Searle’s central distinction</span></li>
@@ -93,9 +112,13 @@
             <li data-req="vocab"><span class="dot"></span><span>Vocabulary: at least two terms</span></li>
             <li data-req="disc"><span class="dot"></span><span>Final line: <em>No AI assistance used.</em></span></li>
           </ul>
-          <h4 style="margin-top:.8rem">Terms found in your draft</h4>
+          <h3 style="margin-top:.8rem">Terms found in your draft</h3>
           <div class="vocabhits" id="hits"></div>
-          <p class="hint">Click the first four elements to tick them yourself as you cover each one. The vocabulary and disclosure checks update automatically.</p>
+          <h3 style="margin-top:.8rem">Absolute words</h3>
+          <div class="vocabhits" id="absHits"></div>
+          <h3 style="margin-top:.8rem">Qualifiers</h3>
+          <div class="vocabhits" id="qualHits"></div>
+          <p class="hint">Click the first four elements to tick them yourself as you cover each one. The vocabulary and disclosure checks update automatically. Absolute words are not wrong, but each one is a claim you would have to defend.</p>
         </div>
       </div>
       <div class="status" id="draftStatus" role="status" aria-live="polite">Start writing. The meter turns green inside 350–500 words.</div>
@@ -112,16 +135,35 @@
   </ul>
 
   <h2>Rubric (15 points)</h2>
-  <table class="rubric">
+  <p class="hint">Score yourself honestly before you submit. Slide each row to the points you think it has earned so far.</p>
+  <table class="rubric" id="rubric">
     <thead><tr><th scope="col">Criterion</th><th scope="col">Points</th><th scope="col">What earns full credit</th></tr></thead>
     <tbody>
-      <tr><td>Experience and Searle’s distinction</td><td>5</td><td>Accurately explains the activity and the difference between rule following and understanding claimed by Searle.</td></tr>
-      <tr><td>Vocabulary and concepts</td><td>3</td><td>Uses syntax, semantics, and/or behavioral performance accurately.</td></tr>
-      <tr><td>Serious objection</td><td>3</td><td>Represents the systems reply or another objection fairly.</td></tr>
-      <tr><td>Qualified conclusion</td><td>3</td><td>States what fluent output establishes and does not establish with reasoning.</td></tr>
-      <tr><td>Clear writing and directions</td><td>1</td><td>Meets length, is readable, and includes disclosure.</td></tr>
+      <tr data-max="5"><td>Experience and Searle’s distinction</td><td>5</td><td>Accurately explains the activity and the difference between rule following and understanding claimed by Searle.</td></tr>
+      <tr data-max="3"><td>Vocabulary and concepts</td><td>3</td><td>Uses syntax, semantics, and/or behavioral performance accurately.</td></tr>
+      <tr data-max="3"><td>Serious objection</td><td>3</td><td>Represents the systems reply or another objection fairly.</td></tr>
+      <tr data-max="3"><td>Qualified conclusion</td><td>3</td><td>States what fluent output establishes and does not establish with reasoning.</td></tr>
+      <tr data-max="1"><td>Clear writing and directions</td><td>1</td><td>Meets length, is readable, and includes disclosure.</td></tr>
     </tbody>
+    <tfoot><tr><td>Your self-score</td><td id="selfTotal">— / 15</td><td id="selfNote" class="muted">Slide each row.</td></tr></tfoot>
   </table>
+
+  <section id="gatherSection">
+    <h2>My Gathered Answers</h2>
+    <p class="hint">Your reflection as it stands, ready for the Canvas text entry.</p>
+    <div class="gather">
+      <div class="gbar"><span>Assignment 1.5 · Chinese Room Reflection</span><span id="gDate"></span></div>
+      <div class="gbody">
+        <div class="row"><span class="k">Name</span><span class="v"><input type="text" class="name" id="studentName" placeholder="Your name" maxlength="80"></span></div>
+        <div class="row"><span class="k">Reflection</span><span class="v empty" id="gText">(nothing written yet)</span></div>
+        <div class="row"><span class="k">Length</span><span class="v" id="gWords">0 words</span></div>
+        <div class="row"><span class="k">Final line</span><span class="v empty" id="gDisc">(not added yet)</span></div>
+        <div class="row"><span class="k">Self-score</span><span class="v" id="gScore">— / 15</span></div>
+      </div>
+      <div class="gtools"><button type="button" class="btn" id="gCopy" disabled>Copy for Canvas</button></div>
+    </div>
+    <div class="status" id="gStatus" role="status" aria-live="polite">Copy puts your reflection on the clipboard, with the disclosure as the final line.</div>
+  </section>
 
   <h2>How to submit in Canvas</h2>
   <ol class="submit">
@@ -204,6 +246,61 @@
     c.addEventListener("change",function(){crit[k]=c.checked;store.set(KEY_CRIT,crit)});
   });
   update();
+
+  /* ---------- Claim strength: absolute words and qualifiers ---------- */
+  var ABS=/\b(proves?|proved|proven|always|never|definitely|obviously|certainly|undeniabl[ey]|impossible|completely|totally|no doubt|without a doubt|everyone knows)\b/gi;
+  var NEGABS=/\b(does not|doesn’t|doesn't|do not|don’t|don't|did not|cannot|can’t|can't|not|nor)\s+(?:\w+\s+){0,2}(proves?|proved|proven|always|never|definitely|obviously|certainly|impossible|completely|totally)\b/gi;
+  var QUAL=/\b(may|might|could|perhaps|suggests?|appears?|seems?|likely|by itself|on its own|not necessarily|provisional(?:ly)?|does not settle|does not prove|does not show|in my view|it depends|as far as)\b/gi;
+  function uniq(m){var seen={},out=[];(m||[]).forEach(function(w){var k=w.toLowerCase();if(!seen[k]){seen[k]=1;out.push(k)}});return out}
+  function chips(id,list,cls,none){var w=$(id);w.innerHTML="";if(!list.length){var s=document.createElement("span");s.className="none";s.textContent=none;w.appendChild(s);return}list.forEach(function(x){var s=document.createElement("span");s.className=cls;s.textContent=x;w.appendChild(s)})}
+  function strength(){
+    var t=draft.value,abs=uniq(t.replace(NEGABS,"").match(ABS)),q=uniq(t.match(QUAL));
+    chips("absHits",abs,"abs","none found");chips("qualHits",q,"hit","none yet");
+    var st=$("draftStatus");
+    if(abs.length&&words(t)>0&&st.className.indexOf("ok")<0)st.textContent+=" Check “"+abs[0]+"”: is that claim qualified enough to defend?";
+  }
+  draft.addEventListener("input",strength);
+
+  /* ---------- Final line helper ---------- */
+  function hasDisc(){var lines=draft.value.trim().split(/\n+/);var last=(lines[lines.length-1]||"").trim().toLowerCase().replace(/[“”"]/g,"");return last==="no ai assistance used."||last==="no ai assistance used"}
+  $("addLine").addEventListener("click",function(){
+    if(!draft.value.trim()){$("draftStatus").textContent="Write your reflection first.";return}
+    if(!hasDisc()){draft.value=draft.value.replace(/\s+$/,"")+"\n\nNo AI assistance used.";update();strength();refresh()}
+  });
+
+  /* ---------- Rubric self-score ---------- */
+  var score=store.get("ail15a-score",{});
+  function scoreVals(){var rows=document.querySelectorAll("#rubric tbody tr"),sum=0,done=0;rows.forEach(function(tr,i){if(score[i]!=null){sum+=score[i];done++}});return {sum:sum,done:done,rows:rows.length}}
+  function scoreTotal(){
+    var s=scoreVals(),txt=(s.done===s.rows?s.sum:"—")+" / 15";$("selfTotal").textContent=txt;$("gScore").textContent=txt;
+    $("selfNote").textContent=s.done===s.rows?(s.sum===15?"Full marks by your own reading. Make sure the reflection backs it up.":"Where did you lose points? Fix that part before you submit."):(s.rows-s.done)+" row"+(s.rows-s.done>1?"s":"")+" left to score.";
+  }
+  document.querySelectorAll("#rubric tbody tr").forEach(function(tr,i){
+    var max=parseInt(tr.getAttribute("data-max"),10),cell=tr.children[1];cell.innerHTML="";
+    var r=document.createElement("input");r.type="range";r.min=0;r.max=max;r.step=1;r.value=score[i]!=null?score[i]:0;r.setAttribute("aria-label","Points of "+max);
+    var v=document.createElement("span");v.className="val";v.textContent=(score[i]!=null?score[i]:"—")+" / "+max;
+    r.addEventListener("input",function(){score[i]=parseInt(r.value,10);store.set("ail15a-score",score);v.textContent=score[i]+" / "+max;scoreTotal()});
+    cell.appendChild(r);cell.appendChild(v);
+  });
+
+  /* ---------- Gathered answers ---------- */
+  function refresh(){
+    var t=draft.value.trim(),w=words(t),g=$("gText");
+    g.textContent=t||"(nothing written yet)";g.classList.toggle("empty",!t);
+    $("gWords").textContent=w+" word"+(w===1?"":"s")+(w?(w<MIN?" · "+(MIN-w)+" short of 350":w>MAX?" · "+(w-MAX)+" over 500":" · within 350–500"):"");
+    var d=$("gDisc"),has=hasDisc();d.textContent=has?"No AI assistance used.":"(not added yet)";d.classList.toggle("empty",!has);
+    $("gCopy").disabled=!t;
+  }
+  draft.addEventListener("input",refresh);
+  $("clear").addEventListener("click",function(){strength();refresh()});
+  $("studentName").value=store.get("ail15a-name","");$("studentName").addEventListener("input",function(){store.set("ail15a-name",this.value)});
+  $("gDate").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  $("gCopy").addEventListener("click",function(){
+    var nm=$("studentName").value.trim(),t="Chinese Room Reflection"+(nm?" — "+nm:"")+"\n\n"+draft.value.trim(),st=$("gStatus");
+    function done(ok){st.className="status "+(ok?"ok":"bad");st.textContent=ok?(hasDisc()?"Copied. Paste it into the Canvas text entry.":"Copied, but the final line is missing. Add: No AI assistance used."):"Copy failed. Select the text and copy by hand."}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}else done(false);
+  });
+  strength();refresh();scoreTotal();
 })();
 </script>
 </body>

@@ -152,7 +152,7 @@
   <div class="widget" id="binder">
     <div class="bar"><span>Interactive · Field Guide binder</span><span class="tag">Five entries</span></div>
     <div class="body">
-      <p>One tab per entry, nine fields each, the same nine as the template. Systems you named in Lesson 1.1 and labeled in Lesson 1.2 are filled in where they exist on this device, and <em>Pull my earlier work</em> brings in the justification and revision you wrote for that system. Every process claim carries an evidence tag; a tag of <em>labeled inference</em> is honest, a missing tag is not. The dots on each tab count the fields done.</p>
+      <p>One tab per entry, nine fields each, the same nine as the template. Systems you named in Lesson 1.1 and labeled in Lesson 1.2 are filled in where they exist on this device, and <em>Pull my earlier work</em> brings in the justification and revision you wrote for that system, and your Lesson 1.5 language note where the system matches. Every process claim carries an evidence tag; a tag of <em>labeled inference</em> is honest, a missing tag is not. The dots on each tab count the fields done.</p>
       <div class="tabs" id="tabs" role="tablist" aria-label="Entries"></div>
       <div class="form" id="form"></div>
       <div class="anth" id="anth"></div>
@@ -348,6 +348,11 @@
       if(p.name&&!(e.name||"").trim()){e.name=p.name+(p.where?" — "+p.where:"");got.push("name")}
       if(p.rev&&!(e.process||"").trim()){e.process=p.rev;got.push("Lesson 1.6 revision → process")}
       else if(p.why&&!(e.process||"").trim()){e.process=p.why;got.push("Lesson 1.2 justification → process")}
+      var ln=store.get("ail15l-note",null);
+      if(ln){var lsys=((ln.sys==="__own"?ln.own:ln.sys)||"").trim().toLowerCase(),mine=(e.name||"").split(" — ")[0].trim().toLowerCase();
+        if(lsys&&mine&&lsys===mine){
+          if((ln.obs||"").trim()&&!(e.outputs||"").trim()){e.outputs=ln.obs.trim();got.push("Lesson 1.5 note, observable capabilities → outputs")}
+          if((ln.not||"").trim()&&!(e.limit||"").trim()){e.limit=ln.not.trim();got.push("Lesson 1.5 note, conclusion not to draw → limitation")}}}
       if(p.labels.length&&!(e.source||"").trim()&&p.labels.indexOf("unc")>-1){e.source="inference: in Lesson 1.2 I marked this system uncertain; my process claim above is reasoning from what I can observe.";e.evtag="inf";got.push("uncertain → labeled inference")}
       save();renderTabs();renderForm();
       st.className="status"+(got.length?" ok":"");st.textContent=got.length?"Pulled: "+got.join("; ")+". Revise freely.":"Nothing earlier was found for this entry on this device, or the fields are already filled.";

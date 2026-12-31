@@ -44,9 +44,40 @@
   .guide .note strong{color:#fff}
   .guide .note em{color:#ffe3a3}
   @media print{.guide{display:none}}
+  /* ---------- Step 6: the view from outside ---------- */
+  .syschips{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .8rem}
+  .syschip{font-family:var(--sans);font-size:.88rem;padding:.4rem .75rem;min-height:38px;border-radius:999px;border:1px solid var(--teal);background:#fff;color:var(--teal-deep);cursor:pointer}
+  .syschip[aria-pressed="true"]{background:var(--navy);border-color:var(--cyan);color:var(--cyan)}
+  .syschip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .syschips input{font:inherit;font-size:.9rem;padding:.4rem .6rem;border:1px solid var(--rule-strong);border-radius:8px;background:#fff;min-width:200px;flex:1;max-width:320px}
+  .roomview{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);border:1px solid var(--teal-deep);border-radius:var(--radius);overflow:hidden}
+  .roomview .side{padding:.7rem .8rem .8rem;display:flex;flex-direction:column;gap:.4rem}
+  .roomview .out{background:#fff}
+  .roomview .in{background:var(--navy);background-image:linear-gradient(rgba(79,209,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,209,232,.06) 1px,transparent 1px);background-size:22px 22px;color:#dff4f9}
+  .roomview label{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+  .roomview .in label{color:var(--cyan)}
+  .roomview .sub{font-size:.88rem;margin:0;color:var(--ink-soft)}
+  .roomview .in .sub{color:#b9d3dc}
+  .roomview textarea{width:100%;min-height:150px;flex:1;font-family:var(--sans);font-size:.96rem;line-height:1.5;padding:.55rem .65rem;border:1px solid var(--rule-strong);border-radius:8px;background:#fff;resize:vertical}
+  .roomview .in textarea{background:#0b1a28;border-color:#3b5565;color:#e6f3f7}
+  .roomview .in textarea::placeholder{color:#7f9aa8}
+  .roomview textarea:focus{outline:3px solid var(--glow);border-color:var(--teal)}
+  .roomview .wall{background:repeating-linear-gradient(0deg,#22313f 0 16px,#1a2634 16px 18px);position:relative;border-left:1px solid var(--teal-deep);border-right:1px solid var(--teal-deep)}
+  .roomview .wall::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:10px;margin-top:-5px;border-radius:3px;background:#ffd27a;box-shadow:0 0 14px rgba(255,210,122,.7)}
+  @media (max-width:860px){.roomview{grid-template-columns:1fr}.roomview .wall{height:26px;border:0;border-top:1px solid var(--teal-deep);border-bottom:1px solid var(--teal-deep)}.roomview .wall::after{left:35%;right:35%}}
+  .inside{min-height:1.2em;font-size:.84rem;color:var(--bad);display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+  .inside .w{background:var(--bad-bg);border:1px solid var(--bad);border-radius:999px;padding:.05rem .5rem}
+  .nbtools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.6rem}
+  .nb textarea{width:100%;min-height:120px;font-family:var(--sans);font-size:.98rem;line-height:1.5;padding:.55rem .65rem;border:1px solid var(--rule-strong);border-radius:8px;background:#fff;resize:vertical}
+  .nb textarea:focus{outline:3px solid var(--glow);border-color:var(--teal)}
+  .disc{margin-top:.6rem;border:1px solid var(--rule-strong);border-radius:var(--radius);padding:.6rem .8rem;background:#fff}
+  .disc label.opt{display:flex;gap:.5rem;align-items:flex-start;margin:.25rem 0;cursor:pointer;font-size:.94rem}
+  .disc input[type=radio]{accent-color:var(--teal);margin-top:.25rem}
+  .disc .dline{margin-top:.4rem;font-family:var(--mono);font-size:.78rem;color:var(--teal-deep);background:var(--teal-pale);border-radius:6px;padding:.35rem .6rem}
 </style>
 </head>
 <body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 1 • Lesson 1.5" data-title="Can a Machine Understand? The Chinese Room" data-key="ail-intro-1.5-lesson" data-words="SYMBOLS|RULES|SYNTAX|SEMANTICS|MEANING|UNDERSTANDING?"></script>
 <main class="page">
 
   <header class="masthead">
@@ -268,6 +299,40 @@
       <span class="num" aria-hidden="true">6</span>
       <div class="head"><h3>Build your AI Field Guide</h3><span class="time">5 minutes</span></div>
       <p>Choose one language-based or conversational system. Add a 100–150 word note describing its observable capabilities and one conclusion a user should not draw merely from fluent output.</p>
+
+      <div class="widget" id="fgWidget">
+        <div class="bar"><span>Interactive · The view from outside</span><span class="tag">Feeds your binder</span></div>
+        <div class="body">
+          <p>In step 1 you were inside the room. For this note you stand outside one. Pick your system, then write the note in two parts: what anyone outside can watch it do, and the one conclusion about the inside that fluent output does not earn. Every word is yours; the page only counts and checks.</p>
+          <div class="syschips" id="fgSys" role="group" aria-label="Your system"></div>
+          <div class="roomview">
+            <div class="side out">
+              <label for="fgObs">Outside · what I can observe</label>
+              <p class="sub">Its observable capabilities: what goes in, what comes back, what it does reliably.</p>
+              <textarea id="fgObs" placeholder="When I type a question, it returns…"></textarea>
+              <div class="inside" id="fgInside" aria-live="polite"></div>
+            </div>
+            <div class="wall" aria-hidden="true"></div>
+            <div class="side in">
+              <label for="fgNot">Inside · what I cannot see</label>
+              <p class="sub">One conclusion a user should not draw merely from fluent output.</p>
+              <textarea id="fgNot" placeholder="A user should not conclude, merely from fluent output, that…"></textarea>
+            </div>
+          </div>
+          <div class="meter" id="fgMeter"><div></div></div>
+          <ul class="reqs" id="fgReqs">
+            <li data-req="sys"><span class="dot"></span><span>One language-based or conversational system</span></li>
+            <li data-req="obs"><span class="dot"></span><span>Observable capabilities, with no words about the inside</span></li>
+            <li data-req="not"><span class="dot"></span><span>One conclusion a user should not draw</span></li>
+            <li data-req="len"><span class="dot"></span><span>100–150 words</span></li>
+          </ul>
+          <div class="nbtools">
+            <span class="counts"><span>Words: <b id="fgWords">0</b> <span class="muted">(target 100–150)</span></span></span>
+            <button type="button" class="btn" id="fgCopy" disabled>Copy my note</button>
+          </div>
+          <div class="status" id="fgStatus" role="status" aria-live="polite">Start by choosing the system.</div>
+        </div>
+      </div>
       <div class="foot"><button type="button" class="markbtn" data-mark="6" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
     </li>
   </ol>
@@ -284,6 +349,25 @@
 
   <h2>AI Lab Notebook entry</h2>
   <p>In 4–6 sentences, explain whether the simulation changed how you interpret a chatbot response. What evidence, if any, would matter to a claim that a system understands? Add: <em>No AI assistance used.</em> If you used the guided lesson with Iris, add this line instead: <em>AI assistance used: Iris (course guide) led me through the lesson steps.</em></p>
+
+  <div class="widget nb" id="nbWidget">
+    <div class="bar"><span>Interactive · Notebook entry</span><span class="tag">4–6 sentences</span></div>
+    <div class="body">
+      <label for="nbText" class="sr">Your notebook entry</label>
+      <textarea id="nbText" placeholder="Before the simulation, I read a chatbot response as…"></textarea>
+      <div class="meter" id="nbMeter"><div></div></div>
+      <div class="disc">
+        <label class="opt"><input type="radio" name="disc" value="none"> <span><strong>No AI assistance used.</strong></span></label>
+        <label class="opt"><input type="radio" name="disc" value="iris"> <span><strong>AI assistance used:</strong> Iris (course guide) led me through the lesson steps.</span></label>
+        <div class="dline" id="discLine">Choose one.</div>
+      </div>
+      <div class="nbtools">
+        <span class="counts"><span id="nbCount"></span></span>
+        <button type="button" class="btn" id="nbCopy" disabled>Copy for my notebook</button>
+      </div>
+      <div class="status" id="nbStatus" role="status" aria-live="polite">Write 4–6 sentences, choose a disclosure, then copy.</div>
+    </div>
+  </div>
 
   <h2>What comes next</h2>
   <p>Lesson 1.6 turns these distinctions into a practical habit: make claims about systems that are specific enough to investigate and modest enough to be honest.</p>
@@ -344,7 +428,7 @@
     steps={};checks={};store.del(KEY_STEPS);store.del(KEY_CHECK);
     document.querySelectorAll("#checklist input").forEach(function(c){c.checked=false});
     document.querySelectorAll("textarea[data-store]").forEach(function(t){t.value="";store.del(t.getAttribute("data-store"))});
-    renderRail();
+    renderRail();if(window.__ail15reset)window.__ail15reset();
   });
   renderRail();
 
@@ -457,6 +541,84 @@
   var _claimReset=claim.reset;
   $("claimReset").addEventListener("click",function(){yesList=[];noList=[];renderSentence();_claimReset()});
   renderSentence();
+
+  /* ---------- Shared helpers for the two writing widgets ---------- */
+  function setStatus(id,cls,msg){var s=$(id);s.className="status"+(cls?" "+cls:"");s.textContent=msg}
+  function wordCount(t){var m=(t||"").trim().match(/\S+/g);return m?m.length:0}
+  function sentenceCount(t){var m=(t||"").replace(/\s+/g," ").trim().match(/[^.!?]+[.!?]+(\s|$)/g);return m?m.length:0}
+  function copyText(t,b,label){
+    function done(ok){b.textContent=ok?"Copied ✓":"Select and copy manually";setTimeout(function(){b.textContent=label},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}
+    else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done(true)}catch(e){done(false)}document.body.removeChild(ta)}
+  }
+
+  /* ---------- Step 6: the view from outside (saved for the Assignment 1.6 binder) ---------- */
+  var KEY_NOTE="ail15l-note";
+  var note=store.get(KEY_NOTE,null)||{sys:"",own:"",obs:"",not:""};
+  var INSIDE=/\b(understands?|understood|knows?|knew|thinks?|believes?|feels?|wants?|cares?|realizes?|means? it|intelligent|smart|conscious|aware)\b/gi;
+  function insideWords(t){var seen={},out=[];((t||"").match(INSIDE)||[]).forEach(function(w){var k=w.toLowerCase();if(!seen[k]){seen[k]=1;out.push(w)}});return out}
+  function mySystems(){
+    var fg=store.get("ail12l-fg",{})||{},out=[];
+    for(var n=1;n<=5;n++){var nm=((fg[n]||{}).name||"").trim()||(store.get("ail11l-g"+n+"n","")||"").trim();if(nm&&out.indexOf(nm)<0)out.push(nm)}
+    return out;
+  }
+  function noteSys(){return note.sys==="__own"?(note.own||"").trim():note.sys}
+  function fgRenderSys(){
+    var w=$("fgSys");w.innerHTML="";var list=mySystems();
+    list.forEach(function(nm){var b=el("button","syschip",nm);b.type="button";b.setAttribute("aria-pressed",note.sys===nm?"true":"false");b.addEventListener("click",function(){note.sys=note.sys===nm?"":nm;store.set(KEY_NOTE,note);fgRenderSys();fgCheck()});w.appendChild(b)});
+    var o=el("button","syschip",list.length?"A different system":"Type my system");o.type="button";o.setAttribute("aria-pressed",note.sys==="__own"?"true":"false");
+    o.addEventListener("click",function(){note.sys=note.sys==="__own"?"":"__own";store.set(KEY_NOTE,note);fgRenderSys();fgCheck();var i=$("fgOwn");if(i)i.focus()});w.appendChild(o);
+    if(note.sys==="__own"){var inp=el("input");inp.type="text";inp.id="fgOwn";inp.maxLength=80;inp.placeholder="A chatbot, voice assistant, translator…";inp.setAttribute("aria-label","Your system");inp.value=note.own||"";inp.addEventListener("input",function(){note.own=inp.value;store.set(KEY_NOTE,note);fgCheck()});w.appendChild(inp)}
+  }
+  function fgText(){return "Language and understanding note: "+noteSys()+"\n\n"+(note.obs||"").trim()+"\n\n"+(note.not||"").trim()}
+  function fgCheck(){
+    var wo=wordCount(note.obs),wn=wordCount(note.not),w=wo+wn,bad=insideWords(note.obs);
+    var ins=$("fgInside");ins.innerHTML="";
+    if(bad.length){ins.appendChild(el("span",null,"About the inside:"));bad.forEach(function(x){ins.appendChild(el("span","w",x))});ins.appendChild(el("span",null,"Say what it does instead."))}
+    var met={sys:!!noteSys(),obs:wo>=20&&!bad.length,not:wn>=10,len:w>=100&&w<=150},n=0;
+    document.querySelectorAll("#fgReqs li").forEach(function(li){var ok=met[li.getAttribute("data-req")];li.classList.toggle("met",!!ok);if(ok)n++});
+    $("fgWords").textContent=w;var m=$("fgMeter");m.className="meter"+(met.len?" inrange":(w>150?" over":""));m.firstElementChild.style.width=Math.min(100,w/150*100)+"%";
+    $("fgCopy").disabled=n<4;
+    if(!met.sys&&!w)setStatus("fgStatus","","Start by choosing the system.");
+    else if(!met.sys)setStatus("fgStatus","","Choose the system this note is about.");
+    else if(bad.length)setStatus("fgStatus","bad","“"+bad[0]+"” is a claim about the inside of the room. From outside you can only see what the system does, so describe that.");
+    else if(wo<20)setStatus("fgStatus","","Describe what you can watch "+noteSys()+" do. An outside observer should be able to check each thing you list.");
+    else if(wn<10)setStatus("fgStatus","","Now the other side of the wall: name one conclusion a user should not draw merely from fluent output.");
+    else if(w<100)setStatus("fgStatus","",(100-w)+" more word"+(100-w===1?"":"s")+" to reach 100.");
+    else if(w>150)setStatus("fgStatus","bad",w+" words. Trim to 150.");
+    else setStatus("fgStatus","ok","Note complete. It is saved for your Field Guide binder in Assignment 1.6, and you can copy it now.");
+  }
+  $("fgObs").value=note.obs||"";$("fgNot").value=note.not||"";
+  $("fgObs").addEventListener("input",function(){note.obs=this.value;store.set(KEY_NOTE,note);fgCheck()});
+  $("fgNot").addEventListener("input",function(){note.not=this.value;store.set(KEY_NOTE,note);fgCheck()});
+  $("fgCopy").addEventListener("click",function(){copyText(fgText(),this,"Copy my note")});
+  fgRenderSys();fgCheck();
+
+  /* ---------- AI Lab Notebook entry ---------- */
+  var KEY_NB="ail15l-nb",KEY_DISC="ail15l-disc";
+  var discMode=store.get(KEY_DISC,"");
+  function discLine(){return discMode==="none"?"No AI assistance used.":discMode==="iris"?"AI assistance used: Iris (course guide) led me through the lesson steps.":""}
+  function nbCheck(){
+    var t=$("nbText").value,n=sentenceCount(t),w=wordCount(t),m=$("nbMeter");
+    m.className="meter"+(n>=4&&n<=6?" inrange":(n>6?" over":""));m.firstElementChild.style.width=Math.min(100,n/6*100)+"%";
+    $("nbCount").textContent=n+" sentence"+(n===1?"":"s")+" · "+w+" word"+(w===1?"":"s");
+    $("discLine").textContent=discLine()||"Choose one.";
+    $("nbCopy").disabled=!(n>=4&&n<=6&&discLine());
+    if(!t.trim())setStatus("nbStatus","","Write 4–6 sentences, choose a disclosure, then copy.");
+    else if(n<4)setStatus("nbStatus","",(4-n)+" more sentence"+(4-n===1?"":"s")+" to reach four. Say whether the simulation changed how you read a chatbot response, and what evidence would matter.");
+    else if(n>6)setStatus("nbStatus","bad",n+" sentences. Trim to six.");
+    else if(!discLine())setStatus("nbStatus","","Length is right. Choose a disclosure.");
+    else setStatus("nbStatus","ok","Ready to copy into your AI Lab Notebook.");
+  }
+  $("nbText").value=store.get(KEY_NB,"");
+  $("nbText").addEventListener("input",function(){store.set(KEY_NB,this.value);nbCheck()});
+  document.querySelectorAll("input[name=disc]").forEach(function(r){r.checked=r.value===discMode;r.addEventListener("change",function(){discMode=r.value;store.set(KEY_DISC,discMode);nbCheck()})});
+  $("nbCopy").addEventListener("click",function(){copyText($("nbText").value.trim()+"\n\n"+discLine(),this,"Copy for my notebook")});
+  nbCheck();
+  window.__ail15reset=function(){
+    note={sys:"",own:"",obs:"",not:""};store.del(KEY_NOTE);$("fgObs").value="";$("fgNot").value="";fgRenderSys();fgCheck();
+    discMode="";store.del(KEY_DISC);store.del(KEY_NB);$("nbText").value="";document.querySelectorAll("input[name=disc]").forEach(function(r){r.checked=false});nbCheck();
+  };
 })();
 </script>
 </body>
