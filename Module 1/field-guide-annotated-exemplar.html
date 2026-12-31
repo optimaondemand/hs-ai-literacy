@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Guide — Annotated Exemplar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .page{max-width:920px}
+  .habits{counter-reset:hb;list-style:none;padding:0;margin:.7rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem}
+  .habits li{counter-increment:hb;margin:0;padding:.6rem .8rem .6rem 2.6rem;position:relative;background:#fff;border:1px solid var(--rule);border-radius:var(--radius);font-weight:600;font-size:.95rem}
+  .habits li::before{content:counter(hb,decimal-leading-zero);position:absolute;left:.7rem;top:.65rem;font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--teal)}
+
+  /* ---------- You are the reviewer ---------- */
+  .rtop{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin:.3rem 0 .5rem}
+  .rdots{display:inline-flex;gap:4px}
+  .rdots i{width:20px;height:8px;border-radius:4px;background:var(--paper-3);border:1px solid var(--rule);display:inline-block}
+  .rdots i.hit{background:var(--ok);border-color:var(--ok)}.rdots i.miss{background:var(--gold);border-color:var(--gold)}.rdots i.cur{box-shadow:0 0 0 2px var(--glow);border-color:var(--teal)}
+  .rq{margin:0 0 .6rem;font-size:1.15rem;font-weight:600;line-height:1.3}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  @media (max-width:680px){.pair{grid-template-columns:1fr}}
+  .ver{display:flex;flex-direction:column;gap:.5rem;text-align:left;font:inherit;font-size:.98rem;line-height:1.5;padding:.8rem .9rem;min-height:120px;border-radius:var(--radius);border:1.5px solid var(--rule-strong);background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s}
+  .ver .tag2{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .ver:hover:not([disabled]){border-color:var(--teal);transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,34,51,.1)}
+  .ver:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .ver[disabled]{cursor:default;color:var(--ink)}
+  .ver.strong{border-color:var(--ok);background:#f7fcf9}
+  .ver.strong .tag2{color:var(--ok)}
+  .ver.weak{border-style:dashed;background:var(--paper-2);color:var(--ink-soft)}
+  .ver.picked{box-shadow:0 0 0 3px var(--glow)}
+  .why{margin-top:.7rem;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 8px 8px 0;padding:.6rem .8rem;font-size:.95rem;animation:reveal .3s ease}
+  .why p{margin:0 0 .4rem}.why p:last-child{margin:0}
+  .why .meta2{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.45rem}
+  .pill{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.15rem .55rem;border:1px solid var(--teal);color:var(--teal-deep);background:#fff}
+  .pill.rub{border-color:var(--gold);color:#6d4a00;background:var(--gold-pale)}
+  @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .rnav{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+
+  /* ---------- The annotated exemplar ---------- */
+  details.full{border:1px solid var(--teal-deep);border-radius:var(--radius);background:#fff;overflow:hidden;margin:.8rem 0}
+  details.full>summary{cursor:pointer;list-style:none;background:var(--navy);color:var(--cyan);font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:.7rem 1rem;display:flex;justify-content:space-between;gap:.6rem;align-items:center;min-height:44px}
+  details.full>summary::-webkit-details-marker{display:none}
+  details.full>summary::after{content:"Open ＋";color:#fff}
+  details.full[open]>summary::after{content:"Close －"}
+  details.full>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .ex{padding:.4rem 1rem 1rem}
+  .exh{margin:.8rem 0 .2rem;font-size:1.15rem}
+  .exrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.8rem;padding:.7rem 0;border-bottom:1px dashed var(--rule)}
+  .exrow:last-child{border-bottom:0}
+  @media (max-width:720px){.exrow{grid-template-columns:1fr}}
+  .exrow .f .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:.2rem}
+  .exrow .f .k b{color:var(--teal);margin-right:.4rem}
+  .exrow .f p{margin:0;font-size:1rem}
+  .exrow .a{border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 8px 8px 0;padding:.5rem .7rem;font-size:.9rem}
+  .exrow .a .k{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#6d4a00;margin-bottom:.15rem}
+  .exrow .a p{margin:0 0 .35rem}
+  mark.h{background:rgba(14,143,168,.16);box-shadow:inset 0 -2px 0 var(--teal);border-radius:3px;padding:.05rem .15rem;color:inherit}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 1 • Field Guide" data-title="Annotated Exemplar" data-key="ail-intro-1-exemplar" data-words="TASK|EVIDENCE|APPEARS TO|LIKELY|WHO CHOSE?|LIMITS"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 1 • Field Guide</p>
+    <h1>Annotated Exemplar: One Field Guide Entry</h1>
+    <p class="lede">See what a complete entry looks like, and why each part earns credit.</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <section class="ledger" aria-label="Page details">
+    <div><span class="k">Estimated time</span><span class="v">10–15 minutes</span></div>
+    <div><span class="k">Graded</span><span class="v">No</span></div>
+    <div><span class="k">Use it with</span><span class="v">Lesson 1.4, Assignment 1.4, Assignment 1.6</span></div>
+    <div><span class="k">Example system</span><span class="v">A school email spam filter</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Focus question:</strong> What makes a Field Guide entry one that a reader can inspect?</p>
+  </div>
+
+  <h2>How to use this page</h2>
+  <p>This page works through one complete Field Guide entry and one genealogy note for a single system: the spam filter in a school email account. Each part comes with a note explaining what it does well and which part of the project rubric it serves.</p>
+  <p>A strong description identifies the system, its task, inputs, outputs, and likely process. It separates direct evidence from inference. The exemplar follows the four habits of responsible AI description:</p>
+  <ol class="habits">
+    <li>Name the task.</li>
+    <li>Name the evidence.</li>
+    <li>Name uncertainty.</li>
+    <li>Name limitations and human roles.</li>
+  </ol>
+  <div class="note"><p><strong>Use the moves, not the words.</strong> The exemplar shows what each field needs to do. Your own entries must describe your own systems in your own wording, and because this system is already written up here, choose other systems for your five.</p></div>
+
+  <div class="widget" id="revWidget">
+    <div class="bar"><span>Interactive · You are the reviewer</span><span class="tag">Nine fields</span></div>
+    <div class="body">
+      <p>Before you read the exemplar, review it. For each of the nine fields you get two versions written about the same spam filter. Choose the one you would accept into a Field Guide. Then read why, and which rubric row it earns.</p>
+      <div class="rtop"><span id="rCount">Field 1 of 9</span><span class="rdots" id="rDots" aria-hidden="true"></span></div>
+      <p class="rq" id="rQ"></p>
+      <div class="pair" id="rPair"></div>
+      <div id="rWhy" aria-live="polite"></div>
+      <div class="rnav">
+        <span class="counts"><span><b id="rHits">0</b> stronger versions chosen</span></span>
+        <span><button type="button" class="btn ghost" id="rBack">← Back</button> <button type="button" class="btn" id="rNext" disabled>Next field →</button></span>
+      </div>
+      <div class="status" id="rStatus" role="status" aria-live="polite">Read both versions, then choose.</div>
+      <p class="align-right" style="margin:.6rem 0 0"><button type="button" class="btn ghost" id="rReset">Start over</button></p>
+    </div>
+  </div>
+
+  <h2>The full annotated exemplar</h2>
+  <p>Here is the whole entry with its notes, followed by the genealogy note. It opens by itself when you finish the review above, and you can open it at any time.</p>
+  <details class="full" id="full">
+    <summary><span>Field Guide entry · school email spam filter</span></summary>
+    <div class="ex" id="ex"></div>
+  </details>
+
+  <h2>What the exemplar does not do</h2>
+  <ul>
+    <li>It does not say the filter <em>knows</em>, <em>understands</em>, or <em>decides</em>. It says what the filter does.</li>
+    <li>It does not present a guess as a fact. Where the writer could not verify a claim, the entry says so.</li>
+    <li>It does not claim the system is perfect or useless. It names a real benefit and a real limit.</li>
+    <li>It does not hide the people. A reader can see who made choices and who can overrule the system.</li>
+  </ul>
+  <div class="note"><p>The practical question is: <strong>What is this system good for, under what conditions, with what oversight, and with what limits?</strong></p></div>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 1 • Field Guide | A model, not a template to copy. Your entries must be your own.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  var R1="Accurate system/task descriptions",R2="Inputs, outputs, process/data, and human choices",R3="Benefits, limitations, and responsible language",R4="Evidence and citation/inference discipline",R5="Historical/genealogy connection";
+  /* s = the exemplar text; w = the weaker draft; first = which one is shown on the left (fixed, so the page is the same for everyone) */
+  var F=[
+    {k:"System/context",q:"Which version tells a stranger what this is and where it shows up?",first:"w",
+     s:"The spam filter in my school email account. It checks every incoming message before the message reaches my inbox.",
+     w:"The spam filter. It is an AI that keeps my email safe.",
+     why:["The stronger version names the system and the place a person meets it, so a reader who has never seen it knows what is being described.","The weaker one leans on the label “AI” and on “safe,” a promise the entry has not earned yet."],habit:"Name the task",rub:R1},
+    {k:"Task category",q:"Which version names the job the system is attempting?",first:"s",
+     s:"Classification. It assigns each incoming message to one of two categories: inbox or spam.",
+     w:"Smart filtering. It uses artificial intelligence to figure out what I want to see.",
+     why:["The stronger version uses one of the six task categories and says exactly which categories the items are sorted into.","“Smart filtering” is a product phrase, and “figure out what I want” describes a mind, not a task."],habit:"Name the task",rub:R1},
+    {k:"Likely inputs",q:"Which version tells you what the system receives?",first:"w",
+     s:"The incoming message itself: the sender’s address, the subject line, the body text, and any links or attachments. It likely also uses earlier reports from people who marked similar messages as spam.",
+     w:"Emails.",
+     why:["The stronger version lists specific pieces of information and separates what the system receives now from records created by other people earlier.","It marks the second part with “likely,” because the writer cannot see it directly. “Emails” is true but gives a reader nothing to inspect."],habit:"Name uncertainty",rub:R2},
+    {k:"Outputs",q:"Which version tells you what the system produces?",first:"s",
+     s:"A label for each message (spam or not spam) and an action: a message labeled spam is moved to the spam folder, sometimes with a warning banner.",
+     w:"It blocks bad emails so they never bother me.",
+     why:["The stronger version names both kinds of output, a label and an action, and describes what a user would actually see.","“Blocks bad emails” hides the label behind a judgment (“bad”), and “never” is a claim nobody could support."],habit:"Name the task",rub:R2},
+    {k:"Process/data (evidence or inference)",q:"Which version is honest about how the writer knows?",first:"w",
+     s:"It appears to compare features of a new message with patterns found in messages that people previously marked as spam or not spam. That user reports are used comes from the provider’s documentation. Which features matter most is my labeled inference from the messages I saw moved.",
+     w:"It knows which emails are dangerous because it has learned everything about spam, and it always catches them.",
+     why:["The stronger version describes a likely process with “appears to,” then says where each part of the claim comes from: one part from documentation, one part a labeled inference.","The weaker version has three words that need evidence: knows, everything, always. It also presents a guess about the inside of the system as a fact."],habit:"Name the evidence",rub:R4},
+    {k:"Human choice",q:"Which version shows you the people?",first:"s",
+     s:"People at the email provider chose how cautious the filter is: a stricter setting catches more spam but hides more real mail. My school’s administrators can add blocked or allowed senders. I can overrule the filter by marking a message “not spam.”",
+     w:"The algorithm decides what counts as spam.",
+     why:["The stronger version names three human decisions: a goal set by the provider, a rule set by the school, and a way for the user to override the result.","“The algorithm decides” is usually incomplete. A system’s behavior is connected to human design and institutional decisions."],habit:"Name limitations and human roles",rub:R2},
+    {k:"Benefit",q:"Which version states a benefit a reader could check?",first:"w",
+     s:"It saves time and reduces my exposure to scams, mainly when the unwanted mail resembles spam that people have reported before.",
+     w:"It protects everyone from all scams and makes email completely safe.",
+     why:["The stronger version gives one useful purpose and the condition under which it holds. A benefit with a condition is one a reader can test.","“Everyone,” “all,” and “completely” turn a real benefit into a claim that one counterexample would break."],habit:"Name uncertainty",rub:R3},
+    {k:"Limitation/risk/question",q:"Which version names a meaningful boundary?",first:"s",
+     s:"A user should not assume that the inbox is safe or that the spam folder holds nothing real. The filter can miss a new kind of scam, and I observed it move a genuine message from a teacher into spam. I do not know how often it is wrong for my account.",
+     w:"It isn’t perfect.",
+     why:["The stronger version says what a user should not assume, names two ways the system fails, labels one as observed, and ends with an honest unanswered question.","“It isn’t perfect” is true of everything. It is a limitation that tells a reader nothing about where confidence should stop."],habit:"Name limitations and human roles",rub:R3},
+    {k:"Source or labeled inference",q:"Which version could a reader follow up?",first:"w",
+     s:"Documentation: my email provider’s help page on spam, [page title], [link], read on [date]. Direct observation: messages I saw moved to spam over two weeks. Labeled inference: my claim about which features matter most.",
+     w:"I just know from using it.",
+     why:["The stronger version separates three kinds of support: documentation, direct observation, and inference. A reader can tell which claims rest on which. In your own entry, the bracketed parts are where the real page title, link, and date go.","“I just know” may be sincere, but it gives a reader no way to check anything."],habit:"Name the evidence",rub:R4}
+  ];
+  var GEN={k:"History/genealogy note",
+    s:"The spam filter is conceptually connected to statistical learning: instead of a person writing every rule in advance, the system finds patterns in examples that people labeled. It also shares one idea with the expert systems of the 1970s and 1980s, because a list of blocked senders is a set of hand-written if–then rules. I am not claiming that the filter descends directly from any particular earlier program; the connection is in the approach.",
+    why:["It names the earlier development, statistical learning, and says what the system shares with it.","It notices a second, smaller connection to rules and expert systems rather than forcing the system into one box.","It does not claim direct descent. The last sentence says plainly that the connection is conceptual."],habit:"Name uncertainty",rub:R5};
+
+  var K="ail1x-review";
+  var S=store.get(K,null)||{cur:0,pick:{}};
+  function save(){store.set(K,S)}
+  function hits(){var n=0;F.forEach(function(f,i){if(S.pick[i]==="s")n++});return n}
+  function answered(){return Object.keys(S.pick).length}
+  function whyBox(f,pick){
+    var w=el("div","why");
+    if(pick)w.appendChild(el("p",null,pick==="s"?"✓ That is the version in the exemplar.":"The other version is the one in the exemplar. Here is the difference."));
+    f.why.forEach(function(t){w.appendChild(el("p",null,t))});
+    var m=el("div","meta2");m.appendChild(el("span","pill","Habit: "+f.habit));m.appendChild(el("span","pill rub","Rubric: "+f.rub));w.appendChild(m);return w;
+  }
+  function render(focus){
+    var i=S.cur,f=F[i],pick=S.pick[i];
+    $("rCount").textContent="Field "+(i+1)+" of 9 · "+f.k;
+    var d=$("rDots");d.innerHTML="";F.forEach(function(x,k){var c=el("i",(S.pick[k]?(S.pick[k]==="s"?"hit":"miss"):"")+(k===i?" cur":""));d.appendChild(c)});
+    $("rQ").textContent=f.q;
+    var p=$("rPair");p.innerHTML="";var order=f.first==="s"?["s","w"]:["w","s"],firstBtn=null;
+    order.forEach(function(v,n){
+      var b=el("button","ver"+(pick?(v==="s"?" strong":" weak")+(pick===v?" picked":""):""));b.type="button";
+      b.appendChild(el("span","tag2",pick?(v==="s"?"In the exemplar":"Weaker draft")+(pick===v?" · your choice":""):"Version "+(n?"B":"A")));
+      b.appendChild(el("span",null,f[v]));
+      if(pick)b.disabled=true;else b.addEventListener("click",function(){S.pick[i]=v;save();render(true)});
+      p.appendChild(b);if(!firstBtn)firstBtn=b;
+    });
+    var w=$("rWhy");w.innerHTML="";if(pick)w.appendChild(whyBox(f,pick));
+    $("rHits").textContent=hits();
+    $("rBack").disabled=i===0;var nx=$("rNext");nx.textContent=i===F.length-1?"See the full exemplar ↓":"Next field →";nx.disabled=!pick;
+    var st=$("rStatus"),a=answered();
+    if(a===9){st.className="status ok";st.textContent="All nine reviewed. You chose the stronger version "+hits()+" of 9 times. Notice the pattern: the stronger version is almost always longer, because it adds a condition, a source, or a person."}
+    else{st.className="status";st.textContent=pick?"Read the note, then go on.":"Read both versions, then choose."}
+    if(a===9)$("full").open=true;
+    if(focus){if(pick)nx.focus();else if(firstBtn)firstBtn.focus()}
+  }
+  $("rBack").addEventListener("click",function(){if(S.cur>0){S.cur--;save();render(true)}});
+  $("rNext").addEventListener("click",function(){
+    if(S.cur<F.length-1){S.cur++;save();render(true)}
+    else{$("full").open=true;$("full").scrollIntoView({block:"start",behavior:"smooth"})}
+  });
+  $("rReset").addEventListener("click",function(){S={cur:0,pick:{}};save();render(false)});
+
+  /* ---------- Full annotated exemplar ---------- */
+  function exRow(n,f){
+    var r=el("div","exrow"),a=el("div","f"),k=el("span","k");if(n)k.appendChild(el("b",null,n));k.appendChild(document.createTextNode(f.k));a.appendChild(k);a.appendChild(el("p",null,f.s));r.appendChild(a);
+    var b=el("div","a");b.appendChild(el("span","k","Why this works"));b.appendChild(el("p",null,f.why[0].replace(/^The stronger version/,"This field")));
+    if(!n)f.why.slice(1).forEach(function(t){b.appendChild(el("p",null,t))});
+    var m=el("div","meta2");m.appendChild(el("span","pill","Habit: "+f.habit));m.appendChild(el("span","pill rub","Rubric: "+f.rub));b.appendChild(m);r.appendChild(b);return r;
+  }
+  var ex=$("ex");ex.appendChild(el("h3","exh","The entry"));
+  F.forEach(function(f,i){ex.appendChild(exRow("0"+(i+1),f))});
+  ex.appendChild(el("h3","exh","The genealogy note"));ex.appendChild(exRow("",GEN));
+  render(false);
+})();
+</script>
+</body>
+</html>
