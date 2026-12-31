@@ -106,7 +106,46 @@
   .gauge .ndl{position:absolute;top:-7px;width:6px;height:28px;margin-left:-3px;border-radius:3px;background:var(--navy);box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.3);transition:left .45s cubic-bezier(.4,0,.2,1)}
   .gauge .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:.45rem}
 
-  /* ---------- Step 6: audit ---------- */
+  /* ---------- Step 4: X-ray interview (entries 1 and 2) ---------- */
+  .ivtabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0 .7rem}
+  .ivtab{font-family:var(--sans);font-size:.9rem;padding:.45rem .85rem;min-height:40px;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal-deep);cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+  .ivtab[aria-selected="true"]{background:var(--navy);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 3px var(--glow)}
+  .ivtab .c{font-family:var(--mono);font-size:.72rem;opacity:.85}
+  .ivtab:focus-visible,.ivrow:focus-visible,.ivchip:focus-visible,.ivtag:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .ivcard{border-radius:var(--radius);background:var(--navy);background-image:linear-gradient(rgba(79,209,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,209,232,.06) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--teal-deep);padding:.9rem 1rem 1rem;color:#e6f3f7}
+  .ivcard .meta{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+  .ivdots{display:inline-flex;gap:4px}
+  .ivdots i{width:14px;height:6px;border-radius:3px;background:#3b5565;display:inline-block}
+  .ivdots i.on{background:#7fe3c7}.ivdots i.cur{box-shadow:0 0 0 2px var(--cyan)}
+  .ivcard h4{margin:.5rem 0 .3rem;color:#fff;font-size:1.3rem;line-height:1.3}
+  .ivcard .hintq{margin:0 0 .7rem;font-size:.93rem;line-height:1.5;color:#b9d3dc}
+  .ivcard input[type=text],.ivcard textarea{width:100%;font-family:var(--sans);font-size:1rem;line-height:1.5;padding:.6rem .7rem;border:1px solid var(--cyan);border-radius:8px;background:#fff;color:var(--ink)}
+  .ivcard textarea{min-height:92px;resize:vertical}
+  .ivcard input:focus,.ivcard textarea:focus{outline:3px solid rgba(79,209,232,.45)}
+  .ivchips{display:flex;gap:.35rem;flex-wrap:wrap}
+  .ivchip{font-family:var(--sans);font-size:.9rem;padding:.4rem .8rem;min-height:40px;border-radius:999px;border:1px solid var(--cyan);background:transparent;color:#dff4f9;cursor:pointer}
+  .ivchip[aria-pressed="true"]{background:var(--cyan);color:var(--navy);font-weight:600}
+  .ivtags{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;margin-top:.5rem;font-size:.82rem;color:#b9d3dc}
+  .ivtag{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;padding:.4rem .6rem;min-height:34px;border-radius:4px;border:1px solid #5d7889;background:transparent;color:#dff4f9;cursor:pointer}
+  .ivtag[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:var(--navy);font-weight:600}
+  .ivtag.inf[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2b1d00}
+  .ivflag{min-height:1.2em;margin-top:.4rem;font-size:.84rem;color:#ffb3b3}
+  .ivnav{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem}
+  .ivnav .btn.ghost{background:transparent;color:#dff4f9;border-color:#5d7889}
+  .ivnav .btn[disabled]{opacity:.45}
+  .ivfile{margin-top:.7rem;border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .ivfile .ft{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);background:var(--paper-2);padding:.4rem .7rem;border-bottom:1px solid var(--rule)}
+  .ivrow{display:grid;grid-template-columns:2rem 9.5rem minmax(0,1fr);gap:.5rem;align-items:baseline;width:100%;text-align:left;font:inherit;font-size:.9rem;padding:.4rem .7rem;min-height:36px;border:0;border-bottom:1px dashed var(--rule);background:#fff;color:var(--ink);cursor:pointer}
+  .ivrow:last-child{border-bottom:0}
+  .ivrow:hover{background:var(--teal-pale)}
+  .ivrow.cur{background:var(--teal-pale);box-shadow:inset 3px 0 0 var(--teal)}
+  .ivrow .n{font-family:var(--mono);font-size:.72rem;color:var(--teal);font-weight:600}
+  .ivrow .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep)}
+  .ivrow .v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ivrow.todo .v{color:var(--ink-faint);font-style:italic}
+  @media (max-width:560px){.ivrow{grid-template-columns:2rem minmax(0,1fr)}.ivrow .v{grid-column:2}}
+
+  /* ---------- Step 7: audit ---------- */
   .audit{display:grid;gap:.5rem}
   .arow{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.6rem .8rem}
   .arow.ok{border-color:#b7dcc6;background:#f7fcf9}
@@ -147,12 +186,12 @@
   <div class="rail" id="rail" aria-label="Lesson progress">
     <span class="label">Lesson progress</span>
     <div class="segs" id="segs" aria-hidden="true"></div>
-    <span class="pct" id="pct" aria-live="polite">0 of 6 steps</span>
+    <span class="pct" id="pct" aria-live="polite">0 of 7 steps</span>
     <button type="button" id="resetAll" title="Clear saved progress on this device">Reset</button>
   </div>
 
   <section class="ledger" aria-label="Lesson details">
-    <div><span class="k">Estimated time</span><span class="v">50–60 minutes</span></div>
+    <div><span class="k">Estimated time</span><span class="v">60–70 minutes</span></div>
     <div><span class="k">Lesson type</span><span class="v">System analysis + application</span></div>
     <div><span class="k">Submit today</span><span class="v">Field Guide Entries 3–5</span></div>
     <div><span class="k">Module project</span><span class="v">Complete system X-rays</span></div>
@@ -280,6 +319,25 @@
     <!-- ============ STEP 4 ============ -->
     <li class="step" data-step="4">
       <span class="num" aria-hidden="true">4</span>
+      <div class="head"><h3>X-ray your first two systems</h3><span class="time">10–12 minutes</span></div>
+      <p>Complete entries 1–2 of your Module 1 AI Field Guide. For each of your first two systems, record the same parts you exposed in the X-ray Lab: system and context, task category, likely inputs, outputs, likely process or data use, one human choice, one benefit, one limitation, and a source or labeled inference. You will complete entries 3–5 in Assignment 1.4.</p>
+      <div class="widget" id="ivWidget">
+        <div class="bar"><span>Interactive · X-ray interview</span><span class="tag">Entries 1 and 2</span></div>
+        <div class="body">
+          <p>In the lab you could run experiments. On a real system you cannot, so you interview it instead: nine questions, one at a time, each one a part of the plate. Your answers build the file underneath. Every word is yours; the page only asks and files.</p>
+          <div class="ivtabs" id="ivTabs" role="tablist" aria-label="Entries"></div>
+          <div class="ivcard" id="ivCard"></div>
+          <div class="ivfile" id="ivFile"></div>
+          <div class="tools"><span class="counts"><span><b id="ivN">0</b> of 18 answers filed</span></span><button type="button" class="btn" id="ivCopy" disabled>Copy entries 1 and 2</button></div>
+          <div class="status" id="ivStatus" role="status" aria-live="polite">Start with entry 1.</div>
+        </div>
+      </div>
+      <div class="foot"><button type="button" class="markbtn" data-mark="4" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 5 ============ -->
+    <li class="step" data-step="5">
+      <span class="num" aria-hidden="true">5</span>
       <div class="head"><h3>Guided Practice 1.4</h3><span class="time">8–10 minutes</span></div>
       <p>Complete the Canvas quiz. You may retake it; feedback is part of the lesson.</p>
       <ul class="quizlist">
@@ -289,21 +347,21 @@
         <li>Revise a marketing claim into a cautious description.</li>
         <li>Explain why one app may use several tasks.</li>
       </ul>
-      <div class="foot"><button type="button" class="markbtn" data-mark="4" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
-    </li>
-
-    <!-- ============ STEP 5 ============ -->
-    <li class="step" data-step="5">
-      <span class="num" aria-hidden="true">5</span>
-      <div class="head"><h3>Independent application: Field Guide Entries 3–5</h3><span class="time">15–20 minutes</span></div>
-      <p>Open <strong>Assignment 1.4 — Field Guide Entries 3–5</strong>. Complete three system X-rays using the required fields.</p>
-      <p><strong>AI-use guidance:</strong> You may use reputable sources to verify facts. Clearly label inferences. Do not use generative AI to draft or rewrite your entries.</p>
       <div class="foot"><button type="button" class="markbtn" data-mark="5" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
     </li>
 
     <!-- ============ STEP 6 ============ -->
     <li class="step" data-step="6">
       <span class="num" aria-hidden="true">6</span>
+      <div class="head"><h3>Independent application: Field Guide Entries 3–5</h3><span class="time">15–20 minutes</span></div>
+      <p>Open <strong>Assignment 1.4 — Field Guide Entries 3–5</strong>. Complete three system X-rays using the required fields.</p>
+      <p><strong>AI-use guidance:</strong> You may use reputable sources to verify facts. Clearly label inferences. Do not use generative AI to draft or rewrite your entries.</p>
+      <div class="foot"><button type="button" class="markbtn" data-mark="6" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 7 ============ -->
+    <li class="step" data-step="7">
+      <span class="num" aria-hidden="true">7</span>
       <div class="head"><h3>Build your AI Field Guide</h3><span class="time">5 minutes</span></div>
       <p>Review all five systems. Mark any claim that still needs evidence or a more cautious wording. Your goal is a Field Guide a reader can inspect.</p>
       <div class="widget" id="auditWidget">
@@ -315,7 +373,7 @@
           <div class="status" id="auditStatus" role="status" aria-live="polite">Stamp each system.</div>
         </div>
       </div>
-      <div class="foot"><button type="button" class="markbtn" data-mark="6" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+      <div class="foot"><button type="button" class="markbtn" data-mark="7" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
     </li>
   </ol>
 
@@ -326,6 +384,7 @@
     <li><label><input type="checkbox" data-check="2"><span>I can name a human choice and a limitation.</span></label></li>
     <li><label><input type="checkbox" data-check="3"><span>I completed Guided Practice 1.4 and read feedback.</span></label></li>
     <li><label><input type="checkbox" data-check="4"><span>I submitted Entries 3–5 with evidence or labeled inference.</span></label></li>
+    <li><label><input type="checkbox" data-check="5"><span>I filed Entries 1–2 in the X-ray interview.</span></label></li>
   </ul>
   <p class="aside">Checkmarks, step progress, and notes are saved only in this browser. They are not submitted or graded.</p>
 
@@ -380,7 +439,7 @@
   function light(listId,key,state){var li=document.querySelector("#"+listId+' [data-l="'+key+'"]');if(li)li.className=state||""}
 
   /* ---------- Step progress + rail ---------- */
-  var KEY_STEPS="ail14l-steps",KEY_CHECK="ail14l-checklist",TOTAL=6;
+  var KEY_STEPS="ail14l-steps",KEY_CHECK="ail14l-checklist",TOTAL=7;
   var steps=store.get(KEY_STEPS,{});
   function renderRail(){
     var segs=$("segs");segs.innerHTML="";var n=0;
@@ -590,10 +649,82 @@
   }
   $("revText").addEventListener("input",revCheck);revCheck();
 
-  /* ================= STEP 6: Inspection stamps ================= */
+  /* ================= STEP 4: X-ray interview (entries 1 and 2) ================= */
+  /* Same field keys as Assignment 1.4, so the Lesson 1.6 binder can carry these forward. */
+  var IVK="ail14l-e12";
+  function ivBlank(){return {entries:[{},{}],cur:0,q:[0,0]}}
+  var e12=store.get(IVK,null)||ivBlank();if(!e12.q)e12.q=[0,0];
+  function ivSave(){store.set(IVK,e12)}
+  var IVQ=[
+    {k:"name",l:"System/context",q:"Which system is this, and where do people meet it?",h:"Name it the way a stranger would recognize it: the product, and the place it shows up.",t:"input",p:"e.g. the video recommender on my phone’s home feed"},
+    {k:"tasks",l:"Task category",q:"Which job, or jobs, is it attempting?",h:"These are the six jobs from the reading. Many systems chain more than one.",t:"chips"},
+    {k:"inputs",l:"Likely inputs",q:"What goes in?",h:"In the lab you found inputs by feeding the system two different things. What does this one receive from you, from sensors, or from other people’s records?",t:"input",p:"What information does it receive?"},
+    {k:"outputs",l:"Outputs",q:"What comes out?",h:"A label, a ranking, a suggestion, content, or an action?",t:"input",p:"What does it produce?"},
+    {k:"process",l:"Process/data",q:"What does it likely do with those inputs, and how do you know?",h:"You cannot open this one up. Say what is likely, then tag where that comes from. A tag of labeled inference is honest; a missing tag is not.",t:"textarea",p:"It likely…"},
+    {k:"human",l:"Human choice",q:"Who chose what?",h:"In the lab, the same input gave a different output when a person changed one setting. Name one choice about goals, data, rules, access, or oversight, and who made it.",t:"textarea",p:"Someone decided…"},
+    {k:"benefit",l:"Benefit",q:"What is it useful for, and under what conditions?",h:"One useful purpose. The conditions matter as much as the purpose.",t:"textarea",p:"It is useful for… when…"},
+    {k:"limit",l:"Limitation/risk/question",q:"What should a user not assume?",h:"Every system in the lab had an input that broke it. What is this one’s boundary, risk, or unanswered question?",t:"textarea",p:"A user should not assume…"},
+    {k:"source",l:"Source or labeled inference",q:"What backs this up?",h:"Name or link a source, or write “inference:” and your reasoning.",t:"input",p:"A source, or inference: …"}
+  ];
+  var IVTASKS=["classification","prediction","recommendation","generation","perception","planning/control"];
+  var IVEVT=[["obs","observation"],["doc","documentation"],["rep","credible reporting"],["inf","labeled inference"]],IVEVN={obs:"observation",doc:"documentation",rep:"credible reporting",inf:"labeled inference"};
+  var IVANTH=/\b(knows?|understands?|wants?|thinks?|feels?|perfect|always|cares?|believes?|intelligent|smart|guarantees?|realizes?)\b/gi;
+  function ivMind(t){var s=(t||"").replace(/\b(does not|doesn’t|doesn't|do not|don’t|don't|cannot|can’t|can't|not|never|should not assume (?:that )?it)\s+(?:\w+\s+){0,2}(knows?|understands?|wants?|thinks?|feels?|cares?|believes?|perfect|guarantees?|realizes?|always)\b/gi,"");var seen={},out=[];(s.match(IVANTH)||[]).forEach(function(w){var k=w.toLowerCase();if(!seen[k]){seen[k]=1;out.push(w)}});return out}
+  function ivPrefill(){e12.entries.forEach(function(e,i){if(e.name)return;var n=i+1,fg=store.get("ail12l-fg",{})[n]||{};var name=(fg.name||"").trim()||(store.get("ail11l-g"+n+"n","")||"").trim(),where=(store.get("ail11l-g"+n+"s","")||"").trim();if(name)e.name=name+(where?" — "+where:"")})}
+  function ivHas(e,q){if(q.k==="tasks")return !!(e.tasks&&e.tasks.length);if(q.k==="process")return !!((e.process||"").trim()&&e.evtag);return !!(e[q.k]||"").trim()}
+  function ivCount(e){return IVQ.filter(function(q){return ivHas(e,q)}).length}
+  function ivVal(e,q){if(q.k==="tasks")return (e.tasks||[]).join(" + ");if(q.k==="process")return (e.process||"").trim()+(e.evtag&&(e.process||"").trim()?" ("+IVEVN[e.evtag]+")":"");return (e[q.k]||"").trim()}
+  function ivShort(e,i){return ((e.name||"").split(" — ")[0].trim()||"System "+(i+1)).slice(0,24)}
+  function ivText(e,i){return "Entry "+(i+1)+"\nSystem/context: "+(e.name||"")+"\nTask category: "+((e.tasks||[]).join(", "))+"\nLikely inputs: "+(e.inputs||"")+"\nOutputs: "+(e.outputs||"")+"\nProcess/data ("+(e.evtag?IVEVN[e.evtag]:"evidence or inference")+"): "+(e.process||"")+"\nHuman choice: "+(e.human||"")+"\nBenefit: "+(e.benefit||"")+"\nLimitation/risk/question: "+(e.limit||"")+"\nSource or labeled inference: "+(e.source||"")}
+  function ivSide(){ /* everything except the question card, so typing never loses focus */
+    var i=e12.cur,e=e12.entries[i],qi=e12.q[i]||0;
+    var tabs=$("ivTabs");tabs.innerHTML="";
+    e12.entries.forEach(function(en,k){var b=btn("ivtab",null,function(){e12.cur=k;ivSave();ivRender(false)});b.setAttribute("role","tab");b.setAttribute("aria-selected",k===i?"true":"false");b.appendChild(document.createTextNode("Entry "+(k+1)+" · "+ivShort(en,k)));b.appendChild(el("span","c",ivCount(en)+"/9"));tabs.appendChild(b)});
+    var f=$("ivFile");f.innerHTML="";f.appendChild(el("div","ft","File · entry "+(i+1)+" · tap a line to return to it"));
+    IVQ.forEach(function(q,k){var v=ivVal(e,q),has=ivHas(e,q);var r=btn("ivrow"+(k===qi?" cur":"")+(has?"":" todo"),null,function(){e12.q[i]=k;ivSave();ivRender(true)});r.appendChild(el("span","n","0"+(k+1)));r.appendChild(el("span","k",q.l));r.appendChild(el("span","v",has?v:(q.k==="process"&&(e.process||"").trim()?"needs a tag":"not answered yet")));f.appendChild(r)});
+    var n0=ivCount(e12.entries[0]),n1=ivCount(e12.entries[1]);$("ivN").textContent=n0+n1;$("ivCopy").disabled=!(n0+n1);
+    var nx=$("ivNext");if(nx)nx.disabled=!ivHas(e,IVQ[qi]);
+    var fl=$("ivFlag");if(fl){var q=IVQ[qi],mw=q.t==="chips"?[]:ivMind(e[q.k]);fl.textContent=mw.length?"Needs evidence or a hedge: "+mw.join(", "):""}
+    document.querySelectorAll("#ivCard .ivdots i").forEach(function(d,k){d.className=(ivHas(e,IVQ[k])?"on":"")+(k===qi?" cur":"")});
+    if(n0===9&&n1===9)setStatus("ivStatus","ok","Both entries filed. They are saved on this device for your Field Guide binder in Assignment 1.6. Entries 3–5 are next, in Assignment 1.4.");
+    else setStatus("ivStatus","",(n0+n1)?"Entry 1: "+n0+" of 9. Entry 2: "+n1+" of 9.":"Start with entry 1.");
+  }
+  function ivRender(focus){
+    var i=e12.cur,e=e12.entries[i],qi=e12.q[i]||0,q=IVQ[qi],c=$("ivCard");c.innerHTML="";
+    var meta=el("div","meta");meta.appendChild(el("span",null,"Entry "+(i+1)+" · question "+(qi+1)+" of 9"));var dots=el("span","ivdots");IVQ.forEach(function(){dots.appendChild(el("i"))});meta.appendChild(dots);c.appendChild(meta);
+    c.appendChild(el("h4",null,q.q));c.appendChild(el("p","hintq",q.h));
+    var first=null;
+    if(q.t==="chips"){
+      var ch=el("div","ivchips");ch.setAttribute("role","group");ch.setAttribute("aria-label",q.l);
+      IVTASKS.forEach(function(t){var b=btn("ivchip",t,function(){e.tasks=e.tasks||[];var k=e.tasks.indexOf(t);if(k>-1)e.tasks.splice(k,1);else e.tasks.push(t);b.setAttribute("aria-pressed",k>-1?"false":"true");ivSave();ivSide()});b.setAttribute("aria-pressed",(e.tasks||[]).indexOf(t)>-1?"true":"false");ch.appendChild(b);if(!first)first=b});
+      c.appendChild(ch);
+    }else{
+      var inp=document.createElement(q.t==="textarea"?"textarea":"input");if(q.t==="input")inp.type="text";inp.placeholder=q.p;inp.value=e[q.k]||"";inp.setAttribute("aria-label",q.q);
+      inp.addEventListener("input",function(){e[q.k]=inp.value;ivSave();ivSide()});
+      if(q.t==="input")inp.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ivHas(e,q)){ev.preventDefault();ivGo(1)}});
+      c.appendChild(inp);first=inp;
+      if(q.k==="process"){var tg=el("div","ivtags");tg.appendChild(el("span",null,"How you know:"));IVEVT.forEach(function(t){var b=btn("ivtag"+(t[0]==="inf"?" inf":""),t[1],function(){e.evtag=e.evtag===t[0]?"":t[0];ivSave();tg.querySelectorAll(".ivtag").forEach(function(x,k){x.setAttribute("aria-pressed",e.evtag===IVEVT[k][0]?"true":"false")});ivSide()});b.setAttribute("aria-pressed",e.evtag===t[0]?"true":"false");tg.appendChild(b)});c.appendChild(tg)}
+    }
+    var fl=el("div","ivflag");fl.id="ivFlag";fl.setAttribute("aria-live","polite");c.appendChild(fl);
+    var nav=el("div","ivnav"),back=btn("btn ghost","← Back",function(){ivGo(-1)});back.disabled=qi===0;nav.appendChild(back);
+    var next=btn("btn",qi===IVQ.length-1?"File entry "+(i+1):"Next question →",function(){ivGo(1)});next.id="ivNext";nav.appendChild(next);c.appendChild(nav);
+    ivSide();if(focus&&first)first.focus();
+  }
+  function ivGo(d){
+    var i=e12.cur,qi=(e12.q[i]||0)+d;
+    if(qi>=IVQ.length){ /* filed: move to the other entry if it is unfinished */
+      var o=1-i;if(ivCount(e12.entries[i])===9&&ivCount(e12.entries[o])<9){e12.cur=o;var fq=0;while(fq<8&&ivHas(e12.entries[o],IVQ[fq]))fq++;e12.q[o]=fq}
+      ivSave();ivRender(true);auditRender();return;
+    }
+    e12.q[i]=Math.max(0,qi);ivSave();ivRender(true);auditRender();
+  }
+  $("ivCopy").addEventListener("click",function(){copyText(e12.entries.map(ivText).join("\n\n"),this,"Copy entries 1 and 2")});
+  ivPrefill();
+
+  /* ================= STEP 7: Inspection stamps ================= */
   var audit=store.get("ail14l-audit",{});
   function auditInfo(i){
-    var fg=store.get("ail12l-fg",{})[i]||{},a14=(store.get("ail14a-data",{entries:[]}).entries||[])[i-3]||{};
+    var fg=store.get("ail12l-fg",{})[i]||{},a14=(i<3?e12.entries[i-1]:(store.get("ail14a-data",{entries:[]}).entries||[])[i-3])||{};
     var name=(audit[i]&&audit[i].name)||((a14.name||"").split(" — ")[0].trim())||(fg.name||"").trim()||(store.get("ail11l-g"+i+"n","")||"").trim();
     var said=(a14.process||"").trim()?"Entry "+i+", process: "+a14.process.trim():(fg.why||"").trim()?"Lesson 1.2 justification: "+fg.why.trim():"";
     return {name:name,said:said};
@@ -615,7 +746,7 @@
     else if(f)setStatus("auditStatus","","All five reviewed. "+f+" system"+(f===1?" has":"s have")+" a claim to fix before Lesson 1.6. That is the list you came here to make.");
     else setStatus("auditStatus","ok","All five stamped as inspectable. Before you trust that, reread the one you were least sure about.");
   }
-  auditRender();
+  auditRender();ivRender(false);
 
   /* ================= Notebook ================= */
   var disc=store.get("ail14l-disc",{mode:"",tool:"",what:""});
@@ -646,11 +777,11 @@
     steps={};checks={};store.del(KEY_STEPS);store.del(KEY_CHECK);
     document.querySelectorAll("#checklist input").forEach(function(c){c.checked=false});
     document.querySelectorAll("[data-store]").forEach(function(t){t.value="";store.del(t.getAttribute("data-store"))});
-    ["ail14l-pred","ail14l-lab","ail14l-mix","ail14l-audit","ail14l-disc"].forEach(store.del);
+    ["ail14l-pred","ail14l-lab","ail14l-mix","ail14l-audit","ail14l-disc","ail14l-e12"].forEach(store.del);e12=ivBlank();ivPrefill();
     pred={sys:"",text:"",from:""};$("predText").value="";predRender();
     lab={cur:0,s:{}};labRender();setStatus("labStatus","","Start with the route planner. Pick an input and run it.");
     mix={t:0,e:0,b:0,moved:0};mixRender();revCheck();
-    audit={};auditRender();disc={mode:"",tool:"",what:""};discRender();nbCheck();renderRail();
+    audit={};auditRender();ivRender(false);disc={mode:"",tool:"",what:""};discRender();nbCheck();renderRail();
   });
   renderRail();
 })();

@@ -316,15 +316,15 @@
     Object.keys(desk).forEach(function(id){if(desk[id].name&&name&&desk[id].name.toLowerCase()===name.toLowerCase()&&desk[id].after)rev=desk[id].after.trim()});
     return {name:name,where:where,labels:labels,why:why,rev:rev};
   }
-  /* Carry forward entries 3–5 drafted in Assignment 1.4 while the binder entry is still untouched */
-  (function(){var a=store.get("ail14a-data",null);if(!a||!a.entries)return;
+  /* Carry forward entries 1–2 from the Lesson 1.4 interview and entries 3–5 from Assignment 1.4 while the binder entry is still untouched */
+  [["ail14l-e12",0],["ail14a-data",2]].forEach(function(src){var a=store.get(src[0],null);if(!a||!a.entries)return;
     var TM={classification:"classifies",prediction:"predicts",recommendation:"recommends",generation:"generates",perception:"perceives","planning/control":"plans"},F=["inputs","outputs","process","human","benefit","limit","source"],moved=false;
-    a.entries.forEach(function(s,k){var e=D.entries[k+2];if(!s||!e)return;
+    a.entries.forEach(function(s,k){var e=D.entries[k+src[1]];if(!s||!e)return;
       if(F.some(function(f){return (e[f]||"").trim()})||(e.tasks&&e.tasks.length))return;
       if(!F.some(function(f){return (s[f]||"").trim()}))return;
       if((s.name||"").trim())e.name=s.name;F.forEach(function(f){if(s[f])e[f]=s[f]});
       if(s.evtag)e.evtag=s.evtag;e.tasks=(s.tasks||[]).map(function(t){return TM[t]}).filter(Boolean);moved=true});
-    if(moved)save()})();
+    if(moved)save()});
   D.entries.forEach(function(e,i){if(!e.name){var p=earlier(i);if(p.name)e.name=p.name+(p.where?" — "+p.where:"")}});
 
   /* ---------- Entry tabs and form ---------- */
