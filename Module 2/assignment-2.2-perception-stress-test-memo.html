@@ -1,1 +1,267 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignment 2.2 — Perception Stress-Test Memo</title><style>body{font-family:Arial,sans-serif;line-height:1.55;max-width:900px;margin:auto;padding:2rem;color:#17212b}header,footer{border-left:8px solid #1f6f8b;padding-left:1rem}h1,h2{color:#123e52}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;background:#eef7fa;padding:1rem;border-radius:8px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #7a8793;padding:.65rem;text-align:left}th{background:#e5f2f6}.box{background:#fff6df;border-left:5px solid #b7791f;padding:1rem}</style></head><body><header><p>AI Literacy • Module 2 • Assignment 2.2</p><h1>Perception Stress-Test Memo</h1><p>Predict how changing conditions can affect an AI perception system.</p></header><section class="meta"><div><strong>Estimated time</strong><br>15–20 minutes</div><div><strong>Points</strong><br>10</div><div><strong>Submission</strong><br>Canvas text entry</div><div><strong>Length</strong><br>250–350 words or equivalent table</div></section><p><strong>Task:</strong> Choose one perception system: image/object recognition, speech recognition, face-unlocking, navigation sensing, or another appropriate system. Write a memo predicting three conditions likely to degrade performance.</p><h2>For each of three conditions, include</h2><ol><li>The changed condition (for example, backlighting, cropping, wind noise, overlapping speech, rain).</li><li>How the signal/input changes.</li><li>What output error or uncertainty could follow.</li><li>Why the system may not have enough relevant evidence.</li><li>One appropriate human oversight or testing response.</li></ol><div class="box"><strong>Text template:</strong><br><strong>System:</strong><br><strong>Condition 1:</strong> input change / likely risk / why / response<br><strong>Condition 2:</strong> input change / likely risk / why / response<br><strong>Condition 3:</strong> input change / likely risk / why / response<br><strong>Conclusion:</strong> one sentence about limits of perception.</div><h2>AI-use disclosure</h2><p>Write the memo yourself. You may cite a credible source or product documentation for factual system details. Add a disclosure line naming any tool used and its limited purpose, or state <strong>No AI assistance used.</strong></p><h2>Success criteria</h2><ul><li>I identify three distinct, plausible conditions.</li><li>I explain changes to the signal, not only a vague error.</li><li>I connect each risk to oversight or a test response.</li><li>I include disclosure and any sources.</li></ul><h2>Rubric (10 points)</h2><table><tr><th>Criterion</th><th>Points</th><th>Full-credit evidence</th></tr><tr><td>Stressors and signal reasoning</td><td>4</td><td>Three conditions and specific input changes are accurate.</td></tr><tr><td>Consequences and limits</td><td>3</td><td>Likely errors/uncertainties and reasons are clear.</td></tr><tr><td>Oversight/testing response</td><td>2</td><td>Each condition includes a sensible response.</td></tr><tr><td>Completion/disclosure</td><td>1</td><td>Readable, complete, disclosed, and sourced if needed.</td></tr></table><h2>Submit in Canvas</h2><ol><li>Click Submit Assignment.</li><li>Select Text Entry.</li><li>Include all three conditions and your disclosure.</li><li>Review the success criteria and submit.</li></ol><footer><p>AI Literacy • Module 2 • Assignment 2.2 | Submit independently; do not upload identifiable images or recordings.</p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assignment 2.2 — Perception Stress-Test Memo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .must{counter-reset:must;list-style:none;padding:0;margin:.6rem 0}
+  .must>li{counter-increment:must;margin:0 0 .45rem;padding:.6rem .9rem .6rem 2.8rem;position:relative;background:#fff;border:1px solid var(--rule);border-radius:var(--radius)}
+  .must>li::before{content:"0" counter(must);position:absolute;left:.7rem;top:.6rem;width:30px;height:26px;border-radius:6px;background:var(--navy);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:.78rem;border:1px solid var(--teal)}
+  .template{font-family:var(--mono);font-size:.86rem;line-height:1.75}
+  .tablewrap{overflow-x:auto}
+  .rubric td:nth-child(2){text-align:center;font-family:var(--mono);font-weight:600;color:var(--teal-deep);white-space:nowrap}
+  .rubric input[type=range]{width:100%;min-width:90px;min-height:32px;accent-color:var(--teal)}
+  .rubric .sc{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);display:block;text-align:center}
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.7rem}
+  .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin:.8rem 0 .25rem;display:block}
+  .opts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0}
+  .opt{font:inherit;font-size:.93rem;min-height:40px;padding:.45rem .9rem;border-radius:999px;border:1.5px solid var(--rule-strong);background:#fff;color:var(--ink);cursor:pointer}
+  .opt:hover{border-color:var(--teal)}
+  .opt[aria-pressed="true"]{background:var(--navy);border-color:var(--cyan);color:#fff}
+  .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .desk input[type=text],.desk textarea{width:100%;font:inherit;font-size:.97rem;padding:.5rem .65rem;border:1px solid var(--rule-strong);border-radius:8px;background:#fff;min-height:40px}
+  .desk textarea{min-height:4.2rem;resize:vertical;line-height:1.45}
+  .desk input:focus,.desk textarea:focus{outline:3px solid var(--glow);border-color:var(--teal)}
+  .cond{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;margin-top:.7rem;overflow:hidden}
+  .cond>h3{margin:0;padding:.5rem .8rem;background:var(--navy);color:var(--cyan);font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:.5rem}
+  .cond>h3 span{color:#fff;letter-spacing:.04em;text-transform:none}
+  .cond .in{padding:.6rem .8rem .8rem}
+  .cond.done{border-color:#7fc49a}
+  .four{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  @media (max-width:700px){.four{grid-template-columns:1fr}}
+  .four label,.one label{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:.2rem}
+  .four label small{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:0;text-transform:none;color:var(--ink-soft);margin-top:.1rem}
+  .vague{margin:.4rem 0 0;font-size:.86rem;color:#8a3b12;border-left:3px solid var(--gold);padding-left:.5rem}
+  .vague:empty{display:none}
+  .radios{display:grid;gap:.3rem;margin:.3rem 0}
+  .radios label{display:flex;gap:.5rem;align-items:flex-start;min-height:32px}
+  .gather{white-space:pre-wrap;font-family:var(--mono);font-size:.84rem;line-height:1.6;background:#fff;border:1px solid var(--rule-strong);border-radius:var(--radius);padding:.8rem 1rem;max-height:26rem;overflow:auto;margin:.5rem 0}
+  .stamp{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ok);color:var(--ok);border-radius:6px;padding:.25rem .6rem;transform:rotate(-2deg)}
+  .stamp[hidden]{display:none}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 2 • Assignment 2.2" data-title="Perception Stress-Test Memo" data-key="ail-intro-2.2-assignment" data-words="CONDITION|SIGNAL|RISK|EVIDENCE|OVERSIGHT|LIMITS"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 2 • Assignment 2.2</p>
+    <h1>Perception Stress-Test Memo</h1>
+    <p class="lede">Predict how changing conditions can affect an AI perception system.</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <section class="ledger" aria-label="Assignment details">
+    <div><span class="k">Estimated time</span><span class="v">15–20 minutes</span></div>
+    <div><span class="k">Points</span><span class="v">10</span></div>
+    <div><span class="k">Submission</span><span class="v">Canvas text entry</span></div>
+    <div><span class="k">Length</span><span class="v">250–350 words or equivalent table</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Task:</strong> Choose one perception system: image/object recognition, speech recognition, face-unlocking, navigation sensing, or another appropriate system. Write a memo predicting three conditions likely to degrade performance.</p>
+  </div>
+
+  <h2>For each of three conditions, include</h2>
+  <ol class="must">
+    <li>The changed condition (for example, backlighting, cropping, wind noise, overlapping speech, rain).</li>
+    <li>How the signal/input changes.</li>
+    <li>What output error or uncertainty could follow.</li>
+    <li>Why the system may not have enough relevant evidence.</li>
+    <li>One appropriate human oversight or testing response.</li>
+  </ol>
+  <div class="box template"><strong>Text template:</strong><br><strong>System:</strong><br><strong>Condition 1:</strong> input change / likely risk / why / response<br><strong>Condition 2:</strong> input change / likely risk / why / response<br><strong>Condition 3:</strong> input change / likely risk / why / response<br><strong>Conclusion:</strong> one sentence about limits of perception.</div>
+
+  <div class="widget desk" id="desk">
+    <div class="bar"><span>Interactive · Memo desk</span><span class="tag">Write it in the template</span></div>
+    <div class="body">
+      <p>Write your memo here in the shape of the template. The desk checks structure only: it never writes or rewrites your sentences. When the checks pass, copy the finished memo into Canvas.</p>
+
+      <span class="lbl" id="sysL" style="margin-top:0">System</span>
+      <div class="opts" id="sysOpts" role="group" aria-labelledby="sysL"></div>
+      <input type="text" id="sysName" placeholder="Name the system and where it is used (for example: the speech-to-text on my phone’s keyboard)" aria-label="System name and context" maxlength="160">
+      <div class="tools" style="margin-top:.5rem"><span class="hint" style="margin:0" id="pullNote">You can bring in the condition names you logged in the Lesson 2.2 explorer. Only the names come over; the reasoning is yours to write.</span><button type="button" class="btn ghost" id="pull">Bring in my Lesson 2.2 conditions</button></div>
+
+      <div id="conds"></div>
+
+      <div class="one">
+        <label class="lbl" for="concl">Conclusion · one sentence about limits of perception</label>
+        <textarea id="concl" style="min-height:3.2rem"></textarea>
+        <label class="lbl" for="src">Sources, if you used any</label>
+        <input type="text" id="src" placeholder="Title or link of any documentation or credible source you used">
+      </div>
+
+      <span class="lbl" id="discL">AI-use disclosure</span>
+      <div class="radios" role="radiogroup" aria-labelledby="discL">
+        <label><input type="radio" name="disc" value="none"> <span>No AI assistance used.</span></label>
+        <label><input type="radio" name="disc" value="used"> <span>A tool was used (name it and its limited purpose).</span></label>
+      </div>
+      <input type="text" id="discTool" placeholder="Tool and its limited purpose" aria-label="Tool and its limited purpose" hidden>
+
+      <div class="meter" id="wMeter" style="margin-top:.8rem"><span id="wCount">0 words</span></div>
+      <ul class="reqs" id="reqs">
+        <li data-r="sys"><span class="dot" aria-hidden="true"></span>One system is named.</li>
+        <li data-r="three"><span class="dot" aria-hidden="true"></span>Three distinct conditions are named.</li>
+        <li data-r="parts"><span class="dot" aria-hidden="true"></span>Each condition has all four parts: input change, likely risk, why, and response.</li>
+        <li data-r="signal"><span class="dot" aria-hidden="true"></span>No vague errors: each input change says what happens to the signal.</li>
+        <li data-r="concl"><span class="dot" aria-hidden="true"></span>The conclusion is one sentence.</li>
+        <li data-r="len"><span class="dot" aria-hidden="true"></span>The memo is 250–350 words.</li>
+        <li data-r="disc"><span class="dot" aria-hidden="true"></span>A disclosure is included.</li>
+      </ul>
+      <div class="tools"><span class="stamp" id="stamp" hidden>Ready to submit</span><button type="button" class="btn ghost" id="clear">Clear the desk</button></div>
+      <div class="status" id="deskStatus" role="status" aria-live="polite">Start by choosing your system.</div>
+    </div>
+  </div>
+
+  <h2>AI-use disclosure</h2>
+  <p>Write the memo yourself. You may cite a credible source or product documentation for factual system details. Add a disclosure line naming any tool used and its limited purpose, or state <strong>No AI assistance used.</strong></p>
+
+  <h2>Success criteria</h2>
+  <ul class="checklist" id="criteria">
+    <li><label><input type="checkbox" data-check="0"><span>I identify three distinct, plausible conditions.</span></label></li>
+    <li><label><input type="checkbox" data-check="1"><span>I explain changes to the signal, not only a vague error.</span></label></li>
+    <li><label><input type="checkbox" data-check="2"><span>I connect each risk to oversight or a test response.</span></label></li>
+    <li><label><input type="checkbox" data-check="3"><span>I include disclosure and any sources.</span></label></li>
+  </ul>
+
+  <h2>Rubric (10 points)</h2>
+  <div class="tablewrap">
+  <table class="rubric" id="rubric">
+    <thead><tr><th scope="col">Criterion</th><th scope="col">Points</th><th scope="col">Full-credit evidence</th><th scope="col">My self-score</th></tr></thead>
+    <tbody>
+      <tr data-max="4"><td>Stressors and signal reasoning</td><td>4</td><td>Three conditions and specific input changes are accurate.</td><td></td></tr>
+      <tr data-max="3"><td>Consequences and limits</td><td>3</td><td>Likely errors/uncertainties and reasons are clear.</td><td></td></tr>
+      <tr data-max="2"><td>Oversight/testing response</td><td>2</td><td>Each condition includes a sensible response.</td><td></td></tr>
+      <tr data-max="1"><td>Completion/disclosure</td><td>1</td><td>Readable, complete, disclosed, and sourced if needed.</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="aside" id="selfNote">Slide each row to score your own memo before you submit. This is for you; it is not sent to your teacher.</p>
+
+  <h2>My Gathered Answers</h2>
+  <p class="hint">Your memo in the text template, ready to paste into Canvas.</p>
+  <div class="gather" id="gather" tabindex="0" aria-label="Your memo as plain text"></div>
+  <div class="tools"><span></span><button type="button" class="btn" id="copy" disabled>Copy for Canvas</button></div>
+  <div class="status" id="copyStatus" role="status" aria-live="polite">Nothing to copy yet.</div>
+
+  <h2>Submit in Canvas</h2>
+  <ol>
+    <li>Click Submit Assignment.</li>
+    <li>Select Text Entry.</li>
+    <li>Include all three conditions and your disclosure.</li>
+    <li>Review the success criteria and submit.</li>
+  </ol>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 2 • Assignment 2.2 | Submit independently; do not upload identifiable images or recordings.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  function words(t){var m=(t||"").trim().match(/\S+/g);return m?m.length:0}
+  function sentences(t){var m=(t||"").trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);return m?m.filter(function(s){return /\w/.test(s)}).length:0}
+  var VAGUE=/\b(gets? (very |really |totally )?confused|is confused|doesn[’']?t work|does not work|won[’']?t work|stops? working|messes? up|goes? wrong|breaks?( down)?|glitch(es)?|acts? (weird|up)|has (trouble|problems|issues))\b/i;
+
+  var SYSTEMS=[["img","Image/object recognition"],["spe","Speech recognition"],["face","Face-unlocking"],["nav","Navigation sensing"],["other","Another system"]];
+  var PARTS=[["inp","Input change","How the signal/input changes"],["risk","Likely risk","What output error or uncertainty could follow"],["why","Why","Why the system may not have enough relevant evidence"],["resp","Response","One human oversight or testing response"]];
+  var LESSON={img:["Low light","Blur","Cropping"],spe:["Cafeteria noise","Overlapping speakers","Accent mismatch"],nav:["Heavy rain","Reflective surface","Stale reading"]},LKEY={img:["img-low","img-blur","img-crop"],spe:["spe-noise","spe-over","spe-acc"],nav:["park-rain","park-refl","park-stale"]};
+  var KEY="ail22a-data";
+  function blank(){return {sys:null,name:"",c:[{},{},{}],concl:"",src:"",disc:null,tool:""}}
+  var D=store.get(KEY,null)||blank();if(!D.c||D.c.length!==3)D.c=[{},{},{}];
+  function save(){store.set(KEY,D)}
+
+  /* ---------- build ---------- */
+  (function(){
+    var so=$("sysOpts");SYSTEMS.forEach(function(s){var b=el("button","opt",s[1]);b.type="button";b.setAttribute("data-sys",s[0]);b.addEventListener("click",function(){D.sys=D.sys===s[0]?null:s[0];save();read()});so.appendChild(b)});
+    var box=$("conds");
+    for(var i=0;i<3;i++)(function(i){
+      var c=el("section","cond");c.id="cond"+i;var h=el("h3",null,"Condition "+(i+1));h.appendChild(el("span",null,""));c.appendChild(h);
+      var inn=el("div","in"),one=el("div","one"),l=el("label",null,"The changed condition");l.setAttribute("for","cn"+i);one.appendChild(l);
+      var nm=el("input");nm.type="text";nm.id="cn"+i;nm.maxLength=80;nm.placeholder="For example: backlighting, wind noise, rain";nm.value=D.c[i].n||"";nm.addEventListener("input",function(){D.c[i].n=nm.value;save();read()});one.appendChild(nm);inn.appendChild(one);
+      var four=el("div","four");four.style.marginTop=".6rem";
+      PARTS.forEach(function(p){var w=el("div"),lb=el("label",null,p[1]);lb.setAttribute("for","c"+i+p[0]);lb.appendChild(el("small",null,p[2]));w.appendChild(lb);
+        var ta=el("textarea");ta.id="c"+i+p[0];ta.value=D.c[i][p[0]]||"";ta.addEventListener("input",function(){D.c[i][p[0]]=ta.value;save();read()});w.appendChild(ta);four.appendChild(w)});
+      inn.appendChild(four);var v=el("p","vague","");v.id="vg"+i;inn.appendChild(v);c.appendChild(inn);box.appendChild(c);
+    })(i);
+    $("sysName").value=D.name||"";$("concl").value=D.concl||"";$("src").value=D.src||"";$("discTool").value=D.tool||"";
+  })();
+  $("sysName").addEventListener("input",function(){D.name=this.value;save();read()});
+  $("concl").addEventListener("input",function(){D.concl=this.value;save();read()});
+  $("src").addEventListener("input",function(){D.src=this.value;save();read()});
+  $("discTool").addEventListener("input",function(){D.tool=this.value;save();read()});
+  document.querySelectorAll("input[name=disc]").forEach(function(r){r.addEventListener("change",function(){D.disc=r.value;save();read()})});
+
+  $("pull").addEventListener("click",function(){
+    var st=$("deskStatus"),L=store.get("ail22l-log",null),names=D.sys&&LESSON[D.sys];
+    if(!D.sys){st.className="status bad";st.textContent="Choose your system first."}
+    else if(!names){st.className="status";st.textContent="The Lesson 2.2 explorer covered an image recognizer, a speech recognizer, and a parking sensor. For this system, name your own three conditions."}
+    else{var got=names.filter(function(n,k){return L&&L.log&&L.log[LKEY[D.sys][k]]});
+      if(!got.length){st.className="status";st.textContent="No logged conditions for this kind of system were found on this device. Name your own, or log them in the Lesson 2.2 explorer first."}
+      else{var n=0;for(var i=0;i<3&&n<got.length;i++){if(!(D.c[i].n||"").trim()){D.c[i].n=got[n++];$("cn"+i).value=D.c[i].n}}save();st.className="status ok";st.textContent=n?n+" condition name"+(n===1?"":"s")+" brought in. You may change them. Now write the four parts for each in your own words.":"Your condition names are already filled in, so nothing was replaced."}}
+    read(true);
+  });
+
+  function memo(){
+    var sys=(D.name||"").trim()||(D.sys&&D.sys!=="other"?SYSTEMS.filter(function(s){return s[0]===D.sys})[0][1]:"");
+    var L=["System: "+sys];
+    D.c.forEach(function(c,i){L.push("");L.push("Condition "+(i+1)+": "+(c.n||"").trim());PARTS.forEach(function(p){L.push(p[1]+": "+(c[p[0]]||"").trim())})});
+    L.push("");L.push("Conclusion: "+(D.concl||"").trim());
+    if((D.src||"").trim()){L.push("");L.push("Sources: "+D.src.trim())}
+    L.push("");L.push(D.disc==="none"?"No AI assistance used.":D.disc==="used"?"AI-use disclosure: "+(D.tool||"").trim():"[Add your AI-use disclosure]");
+    return L.join("\n");
+  }
+  function bodyWords(){var n=words(D.name)+words(D.concl);D.c.forEach(function(c){n+=words(c.n);PARTS.forEach(function(p){n+=words(c[p[0]])})});return n}
+  function read(keepStatus){
+    document.querySelectorAll("#sysOpts .opt").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-sys")===D.sys?"true":"false")});
+    document.querySelectorAll("input[name=disc]").forEach(function(r){r.checked=D.disc===r.value});$("discTool").hidden=D.disc!=="used";
+    var names=D.c.map(function(c){return (c.n||"").trim().toLowerCase()}),distinct=names.every(function(n,i){return n&&names.indexOf(n)===i});
+    var allParts=true,vagueAny=false,any=false;
+    D.c.forEach(function(c,i){
+      var filled=PARTS.filter(function(p){return words(c[p[0]])>=4}).length,vg=PARTS.filter(function(p){return VAGUE.test(c[p[0]]||"")}).map(function(p){return p[1].toLowerCase()});
+      if(filled<4)allParts=false;if(vg.length)vagueAny=true;if(filled||names[i])any=true;
+      var card=$("cond"+i),done=filled===4&&names[i]&&!vg.length;card.className="cond"+(done?" done":"");card.querySelector("h3 span").textContent=done?"✓ complete":filled+" of 4 parts";
+      $("vg"+i).textContent=vg.length?"Check your "+vg.join(" and ")+": “It gets confused” is too vague. Explain how the signal or representation changes.":"";
+    });
+    var sysOK=!!D.sys&&((D.name||"").trim().length>2||D.sys!=="other"),n=bodyWords(),lenOK=n>=250&&n<=350,cs=sentences(D.concl),conclOK=cs===1&&words(D.concl)>=6;
+    var discOK=D.disc==="none"||(D.disc==="used"&&(D.tool||"").trim().length>3);
+    var R={sys:sysOK,three:distinct,parts:allParts,signal:allParts&&!vagueAny,concl:conclOK,len:lenOK,disc:discOK},met=0;
+    document.querySelectorAll("#reqs li").forEach(function(li){var ok=!!R[li.getAttribute("data-r")];li.classList.toggle("met",ok);if(ok)met++});
+    var m=$("wMeter");m.className="meter"+(lenOK?" inrange":n>350?" over":"");$("wCount").textContent=n+" words"+(lenOK?" · in range":n>350?" · over 350":" · aim for 250–350");
+    $("stamp").hidden=met<7;
+    var has=any||sysOK||(D.concl||"").trim();$("gather").textContent=has?memo():"Your memo will appear here as you write.";$("copy").disabled=!has;
+    if(!has)$("copyStatus").textContent="Nothing to copy yet.";else if($("copyStatus").textContent==="Nothing to copy yet.")$("copyStatus").textContent=met<7?"You can copy at any time. "+(7-met)+" desk check"+(7-met===1?" is":"s are")+" still open.":"All checks pass.";
+    if(keepStatus)return;
+    var st=$("deskStatus");st.className="status"+(met===7?" ok":"");
+    st.textContent=met===7?"All seven checks pass. Score yourself on the rubric, then copy the memo into Canvas.":!sysOK?(D.sys==="other"?"Name the system you chose.":"Start by choosing your system."):!distinct?"Name three different conditions.":!allParts?"Give each condition all four parts, a few words or more for each.":vagueAny?"One part names a vague error. Say what happens to the signal.":!conclOK?(cs>1?"Trim the conclusion to one sentence.":"Add a one-sentence conclusion about the limits of perception."):!lenOK?(n<250?"You have "+n+" words. Add specifics until you reach 250.":"You have "+n+" words. Trim to 350 or fewer."):"Add your disclosure.";
+  }
+  $("clear").addEventListener("click",function(){if(!confirm("Clear everything on the desk on this device?"))return;store.del(KEY);store.del("ail22a-score");store.del("ail22a-criteria");location.reload()});
+  $("copy").addEventListener("click",function(){var st=$("copyStatus"),t=memo();
+    function bad(){st.className="status bad";st.textContent="Copy failed. Select the text above and copy it by hand."}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){st.className="status ok";st.textContent="Copied. Paste it into the Canvas text entry box."},bad);else bad()});
+
+  /* ---------- criteria + rubric self-score ---------- */
+  var crit=store.get("ail22a-criteria",{})||{};
+  document.querySelectorAll("#criteria input").forEach(function(c){var k=c.getAttribute("data-check");c.checked=!!crit[k];c.addEventListener("change",function(){crit[k]=c.checked;store.set("ail22a-criteria",crit)})});
+  var SC=store.get("ail22a-score",{})||{};
+  function score(){var t=0,all=true;document.querySelectorAll("#rubric tbody tr").forEach(function(tr,i){var mx=+tr.getAttribute("data-max"),v=SC[i];if(v==null)all=false;else t+=v;tr.querySelector(".sc").textContent=v==null?"— / "+mx:v+" / "+mx});
+    $("selfNote").textContent=all?"Your self-score: "+t+" / 10. "+(t===10?"Check it once more against the full-credit evidence column before you submit.":"Look at the rows below full marks and revise those parts first.")+" This is for you; it is not sent to your teacher.":"Slide each row to score your own memo before you submit. This is for you; it is not sent to your teacher."}
+  document.querySelectorAll("#rubric tbody tr").forEach(function(tr,i){var mx=+tr.getAttribute("data-max"),td=tr.lastElementChild,r=el("input");r.type="range";r.min=0;r.max=mx;r.step=1;r.value=SC[i]==null?0:SC[i];r.setAttribute("aria-label","My self-score for "+tr.firstElementChild.textContent+", out of "+mx);
+    r.addEventListener("input",function(){SC[i]=+r.value;store.set("ail22a-score",SC);score()});td.appendChild(r);td.appendChild(el("span","sc",""))});
+  score();read();
+})();
+</script>
+</body>
+</html>

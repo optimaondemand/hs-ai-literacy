@@ -1,1 +1,582 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 2.2 — From Sensing to Perception</title><style>body{font-family:Arial,sans-serif;line-height:1.55;max-width:960px;margin:auto;padding:2rem;color:#17212b}header,footer{border-left:8px solid #1f6f8b;padding-left:1rem}h1,h2{color:#123e52}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;background:#eef7fa;padding:1rem;border-radius:8px}.step{border:1px solid #b8c6cc;border-radius:8px;padding:1rem;margin:1rem 0}.num{font-weight:bold;color:#fff;background:#1f6f8b;border-radius:50%;padding:.2rem .55rem}.note{background:#fff6df;border-left:5px solid #b7791f;padding:1rem}</style></head><body><header><p>AI Literacy • Module 2 • Lesson 2.2</p><h1>From Sensing to Perception</h1><p>Lesson activity and guided application</p></header><section class="meta"><div><strong>Estimated time</strong><br>45–55 minutes</div><div><strong>Lesson type</strong><br>Perception + stress testing</div><div><strong>Submit today</strong><br>Perception Stress-Test Memo</div><div><strong>Module project</strong><br>Identify possible environmental tests</div></section><p><strong>Today’s Focus Question:</strong> Why does a perception system’s performance depend on the conditions under which it receives signals?</p><h2>Objectives</h2><ul><li>Distinguish sensing from perception.</li><li>Compare image, audio, and other sensor-based inputs.</li><li>Predict how environmental changes can degrade a system.</li></ul><p><strong>Materials:</strong> Reading 2.2 and Canvas text-entry access. No live or external activity is required.</p><section class="step"><p><span class="num">1</span> <strong>Retrieve and predict — 5 minutes</strong></p><p>Write one reason a camera might identify an object in daylight but miss it at dusk. Then name a similar issue for speech recognition.</p></section><section class="step"><p><span class="num">2</span> <strong>Experience: stress-test explorer — 10 minutes</strong></p><p>For each system below, predict the consequence of one changed condition: (a) image recognizer—low light, blur, cropping; (b) speech recognizer—cafeteria noise, overlapping speakers, accent mismatch; (c) parking sensor—heavy rain, reflective surface, stale reading.</p><p><strong>Accessible text fallback:</strong> Create a three-row table: system, changed condition, likely input change, likely output risk, and why. The table is the complete activity.</p><div class="note"><strong>Feedback check:</strong> “It gets confused” is too vague. Explain how the signal or representation changes: fewer visible features, noisier sound, blocked object boundaries, or inaccurate distance data.</div></section><section class="step"><p><span class="num">3</span> <strong>Learn — 10 minutes</strong></p><p>Read Reading 2.2. In notes, define sensor, perception, occlusion, and distribution shift. Add one example of each from the experience.</p></section><section class="step"><p><span class="num">4</span> <strong>Practice with feedback — 8 minutes</strong></p><p>Complete Guided Practice 2.2 in Canvas. It asks you to identify likely stressors, explain signal changes, and choose a reasonable oversight response.</p></section><section class="step"><p><span class="num">5</span> <strong>Apply independently — 15 minutes</strong></p><p>Open <strong>Assignment 2.2 — Perception Stress-Test Memo</strong>. Describe three conditions that could degrade one AI perception system and explain why each matters.</p><p><strong>AI-use guidance:</strong> Draft the memo yourself. You may cite documentation or a credible source for factual claims about the system.</p></section><section class="step"><p><span class="num">6</span> <strong>Build the portfolio — 5 minutes</strong></p><p>Add three environmental or input-variation tests to your future model investigation list. Avoid testing with people’s private images, voices, or identifying information.</p></section><h2>Success checklist</h2><ul><li>I can distinguish a sensor signal from a perceptual interpretation.</li><li>I can name a concrete condition that changes the input.</li><li>I completed Guided Practice 2.2 and read feedback.</li><li>I submitted a memo with conditions, causes, and disclosure.</li></ul><h2>AI Lab Notebook</h2><p>Write 3–5 sentences: Which stressor seems easiest to overlook when testing a perception system, and what would you do to test it fairly? Add your AI-use disclosure.</p><footer><p>AI Literacy • Module 2 • Lesson 2.2 | Complete the text fallback if any proposed interactive is unavailable.</p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2.2 — From Sensing to Perception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .objectives{counter-reset:obj;list-style:none;padding:0;margin:.6rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}
+  .objectives li{counter-increment:obj;margin:0;padding:.7rem .9rem .7rem 2.9rem;position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius)}
+  .objectives li::before{content:counter(obj,decimal-leading-zero);position:absolute;left:.8rem;top:.8rem;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--teal)}
+  @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.7rem}
+  .counts span b{color:var(--teal-deep)}
+  .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin:.8rem 0 .25rem;display:block}
+  .opts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0}
+  .opts.col{flex-direction:column;align-items:stretch}
+  .opt{font:inherit;font-size:.95rem;line-height:1.35;text-align:left;min-height:40px;padding:.5rem .9rem;border-radius:12px;border:1.5px solid var(--rule-strong);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover:not([disabled]){border-color:var(--teal)}
+  .opt[aria-pressed="true"]{background:var(--navy);border-color:var(--cyan);color:#fff}
+  .opt.right{background:#eef8f1;border-color:var(--ok);color:var(--ink)}
+  .opt.wrong{background:#fdf1ef;border-color:var(--bad);border-style:dashed;color:var(--ink-soft)}
+  .opt[disabled]{cursor:default}
+  .opt:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .opts.pill .opt{border-radius:999px}
+  input[type=range]{width:100%;min-height:32px;accent-color:var(--teal)}
+
+  /* ---------- Day to dusk ---------- */
+  .strip{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--teal-deep);background:var(--navy);padding:2px}
+  .strip span{aspect-ratio:1/1.15;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:600;transition:background .15s}
+  @media (max-width:560px){.strip span{font-size:.5rem}}
+  .stripk{display:grid;grid-template-columns:6fr 5fr 5fr;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-top:.25rem}
+  .stripk span:nth-child(2){color:var(--teal-deep);border-left:1px dashed var(--rule-strong);border-right:1px dashed var(--rule-strong)}
+  .slide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin:.5rem 0}
+  .gauge{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.5rem;margin:.3rem 0}
+  .gauge div{border:1px solid var(--rule);border-radius:var(--radius);background:#fff;padding:.5rem .7rem}
+  .gauge .k{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+  .gauge .v{font-family:var(--mono);font-size:1.25rem;font-weight:600}
+  .gauge .v.warn{color:#a15c00}
+
+  /* ---------- Stress-test explorer ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-bottom:.6rem}
+  @media (max-width:560px){.tab{font-size:.8rem !important;padding:.35rem .2rem !important;text-align:center}}
+  .tab{min-width:0;font:inherit;font-weight:600;font-size:.95rem;min-height:46px;padding:.4rem .5rem;border-radius:10px;border:1.5px solid var(--rule-strong);background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+  .tab small{font-family:var(--mono);font-size:.62rem;font-weight:500;color:var(--ink-soft);letter-spacing:.06em}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--cyan);color:#fff}
+  .tab[aria-selected="true"] small{color:var(--cyan)}
+  .stage{position:relative;border:1px solid var(--teal-deep);border-radius:var(--radius);overflow:hidden;background:var(--navy);line-height:0}
+  .stage canvas{width:100%;height:auto;display:block}
+  .stage .cap{position:absolute;left:.5rem;top:.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;background:rgba(15,34,51,.82);color:var(--cyan);padding:.2rem .5rem;border-radius:5px}
+  .outbox{margin-top:.6rem;border:1.5px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.55rem .8rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .8rem;align-items:baseline}
+  .outbox .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+  .outbox .v{font-family:var(--mono);font-weight:600;font-size:1rem;min-height:1.4em}
+  .outbox .n{grid-column:1/-1;font-size:.82rem;color:var(--ink-soft)}
+  .outbox.covered .v{color:var(--ink-faint);font-weight:400;letter-spacing:.2em}
+  .fb{margin-top:.6rem;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 8px 8px 0;padding:.6rem .8rem;font-size:.95rem;animation:reveal .3s ease}
+  .fb p{margin:0 0 .35rem}.fb p:last-child{margin:0}
+  .logwrap{overflow-x:auto;margin-top:.8rem}
+  .log{font-size:.88rem;min-width:620px}
+  .log td.mk{font-family:var(--mono);white-space:nowrap}
+  .log .empty td{color:var(--ink-faint);font-style:italic}
+  .prog3{display:flex;gap:.35rem;flex-wrap:wrap}
+  .prog3 span{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--rule-strong);border-radius:999px;padding:.15rem .6rem;color:var(--ink-faint)}
+  .prog3 span.on{border:1px solid var(--ok);color:var(--ok);background:#f7fcf9}
+
+  /* ---------- Notes ---------- */
+  .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
+  .term{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.6rem .8rem}
+  .term h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+  .term h4 .ok{color:var(--ok)}
+  .term input[type=text]{width:100%;font:inherit;font-size:.95rem;padding:.45rem .6rem;border:1px solid var(--rule-strong);border-radius:8px;min-height:40px}
+  .term select{width:100%;font:inherit;font-size:.92rem;padding:.4rem .5rem;border:1px solid var(--rule-strong);border-radius:8px;min-height:40px;background:#fff;margin-top:.4rem}
+  .term .rd{margin:.4rem 0 0;font-size:.86rem;color:var(--ink-soft);border-left:3px solid var(--teal);padding-left:.5rem}
+  .term .msg{margin:.35rem 0 0;font-size:.84rem;color:#8a3b12}
+  .term.done{border-color:#b7dcc6;background:#f7fcf9}
+  .linkbtn{font:inherit;font-size:.82rem;background:none;border:0;color:var(--teal-deep);text-decoration:underline;cursor:pointer;padding:.4rem 0;min-height:32px}
+
+  /* ---------- Test rack ---------- */
+  .rack{display:grid;gap:.6rem}
+  .slot{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.6rem .8rem}
+  .slot h4{margin:0;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);display:flex;justify-content:space-between;gap:.5rem}
+  .slot .line{margin:.5rem 0 0;font-size:.95rem;font-weight:600}
+  .slot.done{border-color:#b7dcc6;background:#f7fcf9}
+  .slot.flag{border-color:var(--bad);background:#fdf1ef}
+  .slot .warn{margin:.4rem 0 0;font-size:.88rem;color:#8a1c12}
+  .opts.sm .opt{font-size:.86rem;min-height:36px;padding:.35rem .7rem;border-radius:999px}
+
+  /* ---------- Notebook ---------- */
+  .nb textarea{width:100%;min-height:9rem;font:inherit;padding:.7rem .8rem;border:1px solid var(--rule-strong);border-radius:var(--radius);resize:vertical}
+  .nb .radios{display:grid;gap:.3rem;margin:.4rem 0}
+  .nb .radios label{display:flex;gap:.5rem;align-items:flex-start;min-height:32px}
+  .nb input[type=text]{width:100%;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule-strong);border-radius:8px;min-height:40px}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 2 • Lesson 2.2" data-title="From Sensing to Perception" data-key="ail-intro-2.2-lesson" data-words="SIGNAL|PIXELS|WAVEFORM|DISTANCE|INTERPRETATION|CONDITIONS"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 2 • Lesson 2.2</p>
+    <h1>From Sensing to Perception</h1>
+    <p class="lede">Lesson activity and guided application</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <div class="rail" id="rail" aria-label="Lesson progress">
+    <span class="label">Lesson progress</span>
+    <div class="segs" id="segs" aria-hidden="true"></div>
+    <span class="pct" id="pct" aria-live="polite">0 of 6 steps</span>
+    <button type="button" id="resetAll" title="Clear saved progress on this device">Reset</button>
+  </div>
+
+  <section class="ledger" aria-label="Lesson details">
+    <div><span class="k">Estimated time</span><span class="v">45–55 minutes</span></div>
+    <div><span class="k">Lesson type</span><span class="v">Perception + stress testing</span></div>
+    <div><span class="k">Submit today</span><span class="v">Perception Stress-Test Memo</span></div>
+    <div><span class="k">Module project</span><span class="v">Identify possible environmental tests</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Today’s Focus Question:</strong> Why does a perception system’s performance depend on the conditions under which it receives signals?</p>
+  </div>
+
+  <h2>Objectives</h2>
+  <ul class="objectives">
+    <li>Distinguish sensing from perception.</li>
+    <li>Compare image, audio, and other sensor-based inputs.</li>
+    <li>Predict how environmental changes can degrade a system.</li>
+  </ul>
+  <p><strong>Materials:</strong> Reading 2.2 and Canvas text-entry access. No live or external activity is required.</p>
+
+  <h2>Lesson sequence</h2>
+  <ol class="sequence" id="sequence">
+
+    <!-- ============ STEP 1 ============ -->
+    <li class="step" data-step="1">
+      <span class="num" aria-hidden="true">1</span>
+      <div class="head"><h3>Retrieve and predict</h3><span class="time">5 minutes</span></div>
+      <p>Write one reason a camera might identify an object in daylight but miss it at dusk. Then name a similar issue for speech recognition.</p>
+      <div class="widget" id="duskWidget">
+        <div class="bar"><span>Interactive · Day to dusk</span><span class="tag">One row of pixels</span></div>
+        <div class="body">
+          <p>This is one row of camera pixels crossing a dark object in front of a lighter background. Each number is the light that one pixel recorded, from 0 (black) to 255 (white). Drag the time from noon to dusk and watch the numbers, then answer the two questions.</p>
+          <div class="strip" id="strip" aria-hidden="true"></div>
+          <div class="stripk" aria-hidden="true"><span>Background</span><span>Object</span><span>Background</span></div>
+          <div class="slide"><span>Noon</span><input type="range" id="duskT" min="0" max="100" value="0" aria-label="Time of day, from noon to dusk"><span>Dusk</span></div>
+          <div class="gauge" aria-live="polite">
+            <div><span class="k">Object vs. background</span><span class="v" id="gDiff">130</span></div>
+            <div><span class="k">Sensor noise</span><span class="v">about ±7</span></div>
+            <div><span class="k">The edge</span><span class="v" id="gEdge">stands out</span></div>
+          </div>
+          <span class="lbl" id="q1l">1 · Why might the camera miss the object at dusk?</span>
+          <div class="opts col" id="duskQ1" role="group" aria-labelledby="q1l"></div>
+          <span class="lbl" id="q2l">2 · Which speech recognition problem is most like it?</span>
+          <div class="opts col" id="duskQ2" role="group" aria-labelledby="q2l"></div>
+          <div class="status" id="duskStatus" role="status" aria-live="polite">Drag the slider all the way to dusk first.</div>
+        </div>
+      </div>
+      <div class="foot"><button type="button" class="markbtn" data-mark="1" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 2 ============ -->
+    <li class="step" data-step="2">
+      <span class="num" aria-hidden="true">2</span>
+      <div class="head"><h3>Experience: stress-test explorer</h3><span class="time">10 minutes</span></div>
+      <p>For each system below, predict the consequence of one changed condition: (a) image recognizer—low light, blur, cropping; (b) speech recognizer—cafeteria noise, overlapping speakers, accent mismatch; (c) parking sensor—heavy rain, reflective surface, stale reading.</p>
+
+      <div class="widget" id="xWidget">
+        <div class="bar"><span>Interactive · Stress-test explorer</span><span class="tag">Three systems, nine conditions</span></div>
+        <div class="body">
+          <p>Pick a system and a condition, then turn the stress dial and watch the <strong>signal</strong> change. Before you can see what the system outputs, say how the signal changed and predict the risk. Log at least one condition for each system; all nine are open. The signals and outputs are simplified simulations built for this lesson, not real products.</p>
+          <div class="tabs" id="xTabs" role="tablist" aria-label="System"></div>
+          <div class="opts pill" id="xConds" role="group" aria-label="Changed condition"></div>
+          <div class="stage"><canvas id="xCan" width="640" height="250" role="img" aria-label="The signal the system receives under the chosen condition"></canvas><span class="cap" id="xCap">Signal</span></div>
+          <div class="slide"><span>Normal</span><input type="range" id="xLvl" min="0" max="100" value="0" aria-label="Stress level"><span id="xLvlO">0%</span></div>
+          <span class="lbl" id="xi">1 · How does the signal change?</span>
+          <div class="opts col" id="xInp" role="group" aria-labelledby="xi"></div>
+          <span class="lbl" id="xr">2 · What output risk do you predict?</span>
+          <div class="opts col" id="xRisk" role="group" aria-labelledby="xr"></div>
+          <div class="outbox covered" id="xOut" aria-live="polite"><span class="k">System output</span><span class="v" id="xOutV">• • • • •</span><span class="n" id="xOutN">Hidden until you answer both questions.</span></div>
+          <div id="xFb" aria-live="polite"></div>
+          <div class="tools">
+            <span class="prog3" id="xProg"></span>
+            <span><button type="button" class="btn ghost" id="xRedo">Redo this condition</button> <button type="button" class="btn ghost" id="xCopy" disabled>Copy my table</button></span>
+          </div>
+          <div class="logwrap"><table class="log" id="xLog">
+            <thead><tr><th scope="col">System</th><th scope="col">Changed condition</th><th scope="col">Likely input change</th><th scope="col">Likely output risk</th><th scope="col">Why</th><th scope="col">My first try</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="status" id="xStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p><strong>Accessible text fallback:</strong> Create a three-row table: system, changed condition, likely input change, likely output risk, and why. The table is the complete activity.</p>
+      <div class="note"><strong>Feedback check:</strong> “It gets confused” is too vague. Explain how the signal or representation changes: fewer visible features, noisier sound, blocked object boundaries, or inaccurate distance data.</div>
+      <div class="foot"><button type="button" class="markbtn" data-mark="2" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 3 ============ -->
+    <li class="step" data-step="3">
+      <span class="num" aria-hidden="true">3</span>
+      <div class="head"><h3>Learn</h3><span class="time">10 minutes</span></div>
+      <p>Read Reading 2.2. In notes, define sensor, perception, occlusion, and distribution shift. Add one example of each from the experience.</p>
+      <div class="widget" id="nWidget">
+        <div class="bar"><span>Interactive · Four-term notes</span><span class="tag">Define, then match an example</span></div>
+        <div class="body">
+          <p>For each term, write a short definition in your own words, then choose the example from the stress-test explorer that fits it. Each example fits one term best. You can check your wording against the reading after you have written something.</p>
+          <div class="terms" id="terms"></div>
+          <div class="tools"><span class="counts"><span><b id="nDone">0</b> of 4 terms complete</span></span><button type="button" class="btn ghost" id="nCopy" disabled>Copy my notes</button></div>
+          <div class="status" id="nStatus" role="status" aria-live="polite">Start with any term.</div>
+        </div>
+      </div>
+      <div class="foot"><button type="button" class="markbtn" data-mark="3" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 4 ============ -->
+    <li class="step" data-step="4">
+      <span class="num" aria-hidden="true">4</span>
+      <div class="head"><h3>Practice with feedback</h3><span class="time">8 minutes</span></div>
+      <p>Complete Guided Practice 2.2 in Canvas. It asks you to identify likely stressors, explain signal changes, and choose a reasonable oversight response.</p>
+      <div class="foot"><button type="button" class="markbtn" data-mark="4" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 5 ============ -->
+    <li class="step" data-step="5">
+      <span class="num" aria-hidden="true">5</span>
+      <div class="head"><h3>Apply independently</h3><span class="time">15 minutes</span></div>
+      <p>Open <strong>Assignment 2.2 — Perception Stress-Test Memo</strong>. Describe three conditions that could degrade one AI perception system and explain why each matters.</p>
+      <p><strong>AI-use guidance:</strong> Draft the memo yourself. You may cite documentation or a credible source for factual claims about the system.</p>
+      <div class="foot"><button type="button" class="markbtn" data-mark="5" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+
+    <!-- ============ STEP 6 ============ -->
+    <li class="step" data-step="6">
+      <span class="num" aria-hidden="true">6</span>
+      <div class="head"><h3>Build the portfolio</h3><span class="time">5 minutes</span></div>
+      <p>Add three environmental or input-variation tests to your future model investigation list. Avoid testing with people’s private images, voices, or identifying information.</p>
+      <div class="widget" id="tWidget">
+        <div class="bar"><span>Interactive · Test rack</span><span class="tag">Three tests for later</span></div>
+        <div class="body">
+          <p>Fill three slots. For each one, choose what you will change and what you will test it on. The three tests must change different things. These are saved on this device for your model investigation later in the module.</p>
+          <div class="rack" id="rack"></div>
+          <div class="tools"><span class="counts"><span><b id="tDone">0</b> of 3 tests ready</span></span><button type="button" class="btn ghost" id="tCopy" disabled>Copy my test list</button></div>
+          <div class="status" id="tStatus" role="status" aria-live="polite">Three empty slots.</div>
+        </div>
+      </div>
+      <div class="foot"><button type="button" class="markbtn" data-mark="6" aria-pressed="false"><span class="tick" aria-hidden="true">○</span> Mark step complete</button></div>
+    </li>
+  </ol>
+
+  <h2>Success checklist</h2>
+  <ul class="checklist" id="checklist">
+    <li><label><input type="checkbox" data-check="0"><span>I can distinguish a sensor signal from a perceptual interpretation.</span></label></li>
+    <li><label><input type="checkbox" data-check="1"><span>I can name a concrete condition that changes the input.</span></label></li>
+    <li><label><input type="checkbox" data-check="2"><span>I completed Guided Practice 2.2 and read feedback.</span></label></li>
+    <li><label><input type="checkbox" data-check="3"><span>I submitted a memo with conditions, causes, and disclosure.</span></label></li>
+  </ul>
+  <p class="aside">Checkmarks, step progress, and notes are saved only in this browser. They are not submitted or graded.</p>
+
+  <h2>AI Lab Notebook</h2>
+  <p>Write 3–5 sentences: Which stressor seems easiest to overlook when testing a perception system, and what would you do to test it fairly? Add your AI-use disclosure.</p>
+  <div class="widget nb" id="nbWidget">
+    <div class="bar"><span>Interactive · Notebook entry</span><span class="tag">3–5 sentences</span></div>
+    <div class="body">
+      <label class="lbl" for="nbText" style="margin-top:0">My entry</label>
+      <textarea id="nbText" placeholder="Write here in your own words."></textarea>
+      <div class="meter" id="nbMeter"><span id="nbCount">0 sentences</span></div>
+      <span class="lbl" id="nbDl">AI-use disclosure</span>
+      <div class="radios" role="radiogroup" aria-labelledby="nbDl">
+        <label><input type="radio" name="nbDisc" value="none"> <span>No AI assistance used.</span></label>
+        <label><input type="radio" name="nbDisc" value="used"> <span>AI assistance used (name the tool and its limited purpose).</span></label>
+      </div>
+      <input type="text" id="nbTool" placeholder="Tool and what it helped with" aria-label="Tool and what it helped with" hidden>
+      <div class="tools"><span class="hint" style="margin:0">Saved on this device only. Paste it where your teacher collects notebook entries.</span><button type="button" class="btn" id="nbCopy" disabled>Copy my entry</button></div>
+      <div class="status" id="nbStatus" role="status" aria-live="polite">Write 3–5 sentences and choose a disclosure.</div>
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 2 • Lesson 2.2 | Complete the text fallback if any proposed interactive is unavailable.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function copyText(txt,st,okMsg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){st.className="status ok";st.textContent=okMsg},function(){st.className="status bad";st.textContent="Copy failed. Select the text and copy it by hand."})}
+    else{st.className="status bad";st.textContent="Copy failed. Select the text and copy it by hand."}
+  }
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+  /* ---------- Progress rail and checklist ---------- */
+  var TOTAL=6,KEY_STEPS="ail22l-steps",KEY_CHECK="ail22l-checklist";
+  var steps=store.get(KEY_STEPS,{})||{};
+  function renderRail(){
+    var segs=$("segs"),n=0;segs.innerHTML="";
+    for(var i=1;i<=TOTAL;i++){var s=el("span","seg"+(steps[i]?" done":""));segs.appendChild(s);if(steps[i])n++}
+    $("pct").textContent=n+" of "+TOTAL+" steps";
+    document.querySelectorAll(".step").forEach(function(li){
+      var k=li.getAttribute("data-step");li.classList.toggle("done",!!steps[k]);
+      var b=li.querySelector(".markbtn");if(b){b.setAttribute("aria-pressed",steps[k]?"true":"false");
+        b.innerHTML='<span class="tick" aria-hidden="true">'+(steps[k]?"✓":"○")+'</span> '+(steps[k]?"Step complete":"Mark step complete")}
+    });
+  }
+  document.querySelectorAll(".markbtn").forEach(function(b){
+    b.addEventListener("click",function(){var k=b.getAttribute("data-mark");steps[k]=!steps[k];store.set(KEY_STEPS,steps);renderRail()});
+  });
+  var checks=store.get(KEY_CHECK,{})||{};
+  document.querySelectorAll("#checklist input").forEach(function(c){
+    var k=c.getAttribute("data-check");c.checked=!!checks[k];
+    c.addEventListener("change",function(){checks[k]=c.checked;store.set(KEY_CHECK,checks)});
+  });
+  $("resetAll").addEventListener("click",function(){
+    if(!confirm("Clear saved progress, checkmarks, and work for this lesson on this device?"))return;
+    [KEY_STEPS,KEY_CHECK,"ail22l-dusk","ail22l-log","ail22l-notes","ail22l-tests","ail22l-nb","ail22l-disc"].forEach(store.del);
+    location.reload();
+  });
+  renderRail();
+
+  /* ================= Step 1 · Day to dusk ================= */
+  var DK=store.get("ail22l-dusk",null)||{t:0,max:0,q1:null,q2:null};
+  var NOISE=(function(){var r=rng(5),a=[];for(var i=0;i<16;i++)a.push(Math.round((r()-.5)*14));return a})();
+  var Q1=[["Less light reaches the sensor, so the object and the background end up with nearly the same values. The edge is about the size of the noise.",true,"Yes. The object did not move and the camera did not change. The values crowded together until the difference was no bigger than the noise."],
+          ["The object is no longer in front of the camera.",false,"Look at the strip again: the object is still in the same five pixels. Its values are just very close to the background now."],
+          ["The camera understands less at the end of the day.",false,"The camera does not understand anything at noon either. It records light. At dusk there is less light to record."]];
+  var Q2=[["A long recording with many sentences.",false,"Length by itself does not bury the signal. Look for the option where the thing you want is barely stronger than everything else."],
+          ["A voice in a loud cafeteria: the speech is barely stronger than the background sound.",true,"Yes. In both cases the part of the signal that matters is barely larger than the noise around it."],
+          ["A speaker who talks about an unfamiliar subject.",false,"That may cause errors, but it is a different problem. At dusk the trouble was a weak signal next to the noise."]];
+  function duskRender(){
+    var t=DK.t/100,bg=200-162*t,ob=70-48*t,s=$("strip");s.innerHTML="";
+    for(var i=0;i<16;i++){var v=clamp(Math.round((i>=6&&i<=10?ob:bg)+NOISE[i]),0,255),c=el("span",null,String(v));c.style.background="rgb("+v+","+v+","+v+")";c.style.color=v<120?"#e6f3f7":"#0f2233";s.appendChild(c)}
+    var d=Math.round(bg-ob);$("gDiff").textContent=d;var weak=d<28;$("gEdge").textContent=weak?"is lost in the noise":d<60?"is getting faint":"stands out";$("gEdge").className="v"+(weak?" warn":"");$("gDiff").className="v"+(weak?" warn":"");
+    $("duskT").value=DK.t;
+    var open=DK.max>=95;
+    [["duskQ1",Q1,"q1"],["duskQ2",Q2,"q2"]].forEach(function(q){
+      var box=$(q[0]);box.innerHTML="";
+      q[1].forEach(function(o,i){var b=el("button","opt"+(DK[q[2]]===i?(o[1]?" right":" wrong"):""),o[0]);b.type="button";b.disabled=!open||(q[2]==="q2"&&!(DK.q1!=null&&Q1[DK.q1][1]));
+        b.setAttribute("aria-pressed",DK[q[2]]===i?"true":"false");
+        b.addEventListener("click",function(){DK[q[2]]=i;store.set("ail22l-dusk",DK);duskRender()});box.appendChild(b)});
+    });
+    var st=$("duskStatus"),ok1=DK.q1!=null&&Q1[DK.q1][1],ok2=DK.q2!=null&&Q2[DK.q2][1];
+    if(!open){st.className="status";st.textContent="Drag the slider all the way to dusk first."}
+    else if(DK.q1==null){st.className="status";st.textContent="At noon the object was 130 darker than the background. Now the difference is about "+d+", and the noise is about ±7. Answer question 1."}
+    else if(!ok1){st.className="status bad";st.textContent=Q1[DK.q1][2]}
+    else if(DK.q2==null){st.className="status ok";st.textContent=Q1[DK.q1][2]+" Now question 2."}
+    else if(!ok2){st.className="status bad";st.textContent=Q2[DK.q2][2]}
+    else{st.className="status ok";st.textContent=Q2[DK.q2][2]+" That is your retrieval answer: a camera reason and a matching speech reason."}
+  }
+  $("duskT").addEventListener("input",function(){DK.t=+this.value;if(DK.t>DK.max)DK.max=DK.t;store.set("ail22l-dusk",DK);duskRender()});
+  duskRender();
+
+  /* ================= Step 2 · Stress-test explorer ================= */
+  var SYS={
+    img:{n:"Image recognizer",s:"pixels",cap:"Signal · camera image",order:["low","blur","crop"],c:{
+      low:{n:"Low light",inp:"The pixel values crowd together, so there are fewer visible features.",risk:"It misses the sign, or names it with low confidence.",why:"With less light, the object and the background record similar values, so there are fewer visible features to match."},
+      blur:{n:"Blur",inp:"Edges smear into their neighbors and fine detail is lost.",risk:"It confuses the sign with another sign of a similar color and shape.",why:"Blur spreads each point of light across nearby pixels. The outline and lettering that separate one sign from another are no longer in the signal."},
+      crop:{n:"Cropping",inp:"Part of the object falls outside the frame: blocked object boundaries.",risk:"It labels the visible piece as something else, or finds nothing.",why:"A cropped image may remove exactly the evidence a model uses. Here the outline and the word are cut off."}}},
+    spe:{n:"Speech recognizer",s:"waveform",cap:"Signal · audio waveform",order:["noise","over","acc"],c:{
+      noise:{n:"Cafeteria noise",inp:"Noisier sound: the speech is buried under other sound.",risk:"Words in the transcript are wrong or missing.",why:"Unwanted signals interfere with speech. The word patterns are still there but are hard to separate from the background."},
+      over:{n:"Overlapping speakers",inp:"Two voices are added together into one waveform.",risk:"Words from both speakers are blended into one sentence.",why:"A microphone records one combined pressure signal. Nothing in that signal marks which sound came from which person."},
+      acc:{n:"Accent mismatch",inp:"The sound is clear, but it differs from the examples the system was built with.",risk:"It gives confident but wrong words for some speakers.",why:"If an audio system is evaluated with one microphone and one accent pattern, it may struggle elsewhere. The signal is not worse. It is different from the examples: a distribution shift."}}},
+    park:{n:"Parking sensor",s:"distance",cap:"Signal · distance readings",order:["rain","refl","stale"],c:{
+      rain:{n:"Heavy rain",inp:"Extra echoes come back from the rain: scattered, jumpy distance readings.",risk:"It gives false alarms, or a real obstacle is lost in the scatter.",why:"Rain adds interference. Some returns come from water instead of the obstacle: inaccurate distance data."},
+      refl:{n:"Reflective surface",inp:"The pulse bounces away, so the reading is missing.",risk:"It reports clear space where an obstacle is.",why:"A smooth, angled surface can send the pulse off to the side. If little comes back, the sensor has no evidence that anything is there."},
+      stale:{n:"Stale reading",inp:"The number is old: the scene has changed since it was measured.",risk:"It reports a safe distance that is no longer true.",why:"A stale reading describes an earlier moment. It was accurate then and is inaccurate distance data now."}}}
+  };
+  var ORDER=["img","spe","park"];
+  var X=store.get("ail22l-log",null)||{sys:"img",cond:"low",lvl:{},pick:{},log:{}};
+  if(!X.lvl)X.lvl={};if(!X.pick)X.pick={};if(!X.log)X.log={};
+  var can=$("xCan"),ctx=can.getContext("2d"),W=640,H=250,timer=null,sim={t:0,hist:[],last:null,lastAt:0};
+  function key(){return X.sys+"-"+X.cond}
+  function lvl(){return (X.lvl[key()]||0)/100}
+
+  /* --- image --- */
+  function drawImg(L){
+    var c=X.cond,shift=c==="crop"?L*345:0;
+    ctx.save();ctx.translate(shift,0);
+    ctx.fillStyle="#bfe0ee";ctx.fillRect(-400,0,W+800,H);ctx.fillStyle="#8a9f86";ctx.fillRect(-400,190,W+800,60);
+    ctx.fillStyle="#6b4f3a";ctx.fillRect(118,120,16,75);ctx.fillStyle="#4f8a5b";ctx.beginPath();ctx.arc(126,98,48,0,7);ctx.fill();
+    ctx.fillStyle="#9aa7b0";ctx.fillRect(-250,130,110,62);ctx.fillRect(520,112,90,80);
+    ctx.fillStyle="#7d8b95";ctx.fillRect(316,120,10,82);
+    ctx.beginPath();for(var i=0;i<8;i++){var a=Math.PI/8+i*Math.PI/4,x=321+58*Math.cos(a),y=82+58*Math.sin(a);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}ctx.closePath();
+    ctx.fillStyle="#c62828";ctx.fill();ctx.lineWidth=5;ctx.strokeStyle="#ffffff";ctx.stroke();
+    ctx.fillStyle="#ffffff";ctx.font="700 30px 'IBM Plex Sans',Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("STOP",321,84);
+    ctx.restore();
+    if(c==="low"){ctx.fillStyle="rgba(4,9,15,"+(L*.9)+")";ctx.fillRect(0,0,W,H)}
+    can.style.filter=c==="blur"&&L>0?"blur("+(L*9).toFixed(1)+"px)":"none";
+  }
+  function outImg(L){
+    var c=X.cond;
+    if(c==="low")return L<.55?["stop sign · "+Math.round(97-L*L*120)+"%",""]:L<.8?["stop sign? · "+Math.round(60-(L-.55)*150)+"%","Low confidence."]:["no object found","The sign is in the frame. The system reports nothing."];
+    if(c==="blur")return L<.4?["stop sign · "+Math.round(97-L*70)+"%",""]:L<.75?["round red sign · "+Math.round(58-(L-.4)*60)+"%","It can no longer tell which red sign this is."]:["red region · no sign found","The lettering and the eight-sided outline are gone."];
+    return L<.45?["stop sign · "+Math.round(97-L*60)+"%",""]:L<.82?["red sign, type unknown · "+Math.round(52-(L-.45)*70)+"%","Only part of the outline is in the frame."]:["no sign in frame","The sign is still on the street. It is not in the image."];
+  }
+
+  /* --- speech --- */
+  var WORDS=["meet","at","the","north","gate","at","nine"],CEN=[.09,.21,.31,.45,.6,.74,.87],WID=[.034,.022,.02,.04,.038,.022,.04],FRQ=[58,74,66,50,62,74,54];
+  var CEN2=[.14,.27,.39,.52,.68,.8],FRQ2=[44,82,60,70,48,78];
+  function voice(t,L,acc){var y=0;for(var i=0;i<7;i++){var c=CEN[i]+(acc?L*.03*Math.sin(i*2.1):0),w=WID[i]*(acc?1+L*.7*(i%2?1:-.4):1),f=FRQ[i]*(acc?1+L*.4*(i%2?-1:1):1),d=(t-c)/w;y+=Math.exp(-d*d)*Math.sin(t*f*6.283)}return y}
+  function voice2(t){var y=0;for(var i=0;i<6;i++){var d=(t-CEN2[i])/.035;y+=Math.exp(-d*d)*Math.sin(t*FRQ2[i]*6.283)}return y}
+  function drawSpe(L){
+    var c=X.cond,r=rng(11),i,mid=112,amp=70;
+    can.style.filter="none";ctx.fillStyle="#0f2233";ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="rgba(79,209,232,.12)";ctx.lineWidth=1;for(i=0;i<=W;i+=32){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(W,mid);ctx.stroke();
+    function line(fn,color,w){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();for(var x=0;x<=W;x+=1){var y=mid-clamp(fn(x/W),-1.45,1.45)*amp;if(x)ctx.lineTo(x,y);else ctx.moveTo(x,y)}ctx.stroke()}
+    if(c==="acc"&&L>0)line(function(t){return voice(t,0,false)},"rgba(255,255,255,.28)",1.5);
+    line(function(t){var y=voice(t,L,c==="acc");if(c==="noise")y+=(r()-.5)*2*L*1.25;if(c==="over")y+=L*1.05*voice2(t);return y},"#4fd1e8",1.6);
+    ctx.font="500 13px 'IBM Plex Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#9fb3bf";
+    for(i=0;i<7;i++)ctx.fillText(WORDS[i],CEN[i]*W,222);
+    ctx.textAlign="left";ctx.font="500 11px 'IBM Plex Mono',monospace";ctx.fillStyle="#6f8a99";ctx.fillText(c==="acc"&&L>0?"faint line = the pattern in the examples it was built with":c==="over"&&L>0?"two voices, one signal":"what was said:",8,242);
+  }
+  var TR={noise:[["“meet at the north gate at nine” · 96%",""],["“meet at the north gate at night” · 71%","One word changed."],["“meat at the north late at night” · 44%","Several words changed."],["“… at the … late …” · 19%","Most of the sentence is missing."]],
+          over:[["“meet at the north gate at nine” · 96%",""],["“meet at the north gate did you nine” · 68%","Words from the second voice appear."],["“meet did you at the finish gate the lab” · 41%","Two sentences are woven into one."],["“did you meet finish the north lab nine” · 33%","Neither speaker said this sentence."]],
+          acc:[["“meet at the north gate at nine” · 96%",""],["“meet at the north gate at nine” · 93%",""],["“meet at the north get at nine” · 90%","One word is wrong. Confidence barely moved."],["“mitt at the nord get at nine” · 87%","Three words are wrong, and it is still confident."]]};
+  function outSpe(L){return TR[X.cond][Math.min(3,Math.floor(L*4))]}
+
+  /* --- parking sensor --- */
+  var PXM=170,X0=176,TRUE=1.2;
+  function trueD(){return X.cond==="stale"?2.25-1.95*((sim.t%9)/9):TRUE}
+  function tick(){
+    var L=lvl(),c=X.cond,r=Math.random,d=trueD(),read;
+    sim.t+=.2;
+    if(c==="rain")read=r()<L*.62?.18+r()*.85:d+(r()-.5)*.05;
+    else if(c==="refl")read=r()<L*.9?null:d+(r()-.5)*.04;
+    else{var every=.2+L*3.8;if(sim.last==null||sim.t-sim.lastAt>=every){sim.last=d;sim.lastAt=sim.t}read=sim.last}
+    if(c!=="stale"){sim.last=read;sim.lastAt=sim.t}
+    sim.hist.push(read);if(sim.hist.length>16)sim.hist.shift();
+    drawPark(L);showOut();
+  }
+  function drawPark(L){
+    var c=X.cond,d=trueD(),wx=X0+d*PXM,i,r=rng(Math.round(sim.t*5));
+    can.style.filter="none";ctx.fillStyle="#e9f1f4";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(14,143,168,.10)";ctx.beginPath();ctx.moveTo(X0,125);ctx.lineTo(W,45);ctx.lineTo(W,205);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#9fb3bf";ctx.lineWidth=1;ctx.font="500 11px 'IBM Plex Mono',monospace";ctx.fillStyle="#5d7889";ctx.textAlign="center";ctx.textBaseline="alphabetic";
+    for(i=0;i<=5;i++){var tx=X0+i*.5*PXM;ctx.beginPath();ctx.moveTo(tx,222);ctx.lineTo(tx,230);ctx.stroke();ctx.fillText((i*.5).toFixed(1)+" m",tx,244)}
+    ctx.fillStyle="#0f2233";ctx.fillRect(28,78,X0-28,94);ctx.fillStyle="#4fd1e8";ctx.fillRect(X0-6,116,6,18);ctx.fillStyle="#31506a";ctx.fillRect(70,88,70,74);
+    ctx.save();ctx.translate(wx,125);if(c==="refl")ctx.rotate(-.5);ctx.fillStyle=c==="refl"?"#b9c6ce":"#6b7b86";ctx.fillRect(0,-78,16,156);if(c==="refl"){ctx.fillStyle="#ffffff";ctx.fillRect(2,-70,3,140)}ctx.restore();
+    if(c==="rain"){ctx.strokeStyle="rgba(14,90,120,.55)";ctx.lineWidth=1.3;for(i=0;i<L*150;i++){var rx=r()*W,ry=r()*H;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-3,ry+9);ctx.stroke()}}
+    sim.hist.forEach(function(v,k){var a=.15+.85*(k+1)/sim.hist.length;if(v==null)return;ctx.fillStyle="rgba(209,90,30,"+a+")";ctx.beginPath();ctx.arc(X0+v*PXM,125+((k*37)%40)-20,k===sim.hist.length-1?6:4,0,7);ctx.fill()});
+    ctx.textAlign="left";ctx.fillStyle="#5d7889";ctx.fillText("orange dots = the last readings",8,16);
+  }
+  function outPark(L){
+    var c=X.cond,d=trueD(),v=sim.last,n=sim.hist.length||1;
+    if(c==="rain"){var fa=sim.hist.filter(function(h){return h!=null&&h<.6}).length;return ["display: "+(v==null?"—":v.toFixed(2)+" m")+(v!=null&&v<.6?" · WARNING":""),fa?fa+" of the last "+n+" readings said an obstacle was closer than 0.6 m. The wall has stayed at 1.20 m.":"The wall is at 1.20 m."]}
+    if(c==="refl"){var miss=sim.hist.filter(function(h){return h==null}).length;return ["display: "+(v==null?"no obstacle":v.toFixed(2)+" m"),miss?miss+" of the last "+n+" pulses never came back. The surface is still 1.20 m away.":"The surface is 1.20 m away."]}
+    var age=sim.t-sim.lastAt;return ["display: "+(v==null?"—":v.toFixed(2)+" m"),"The reading is "+age.toFixed(1)+" s old. The obstacle is actually "+d.toFixed(2)+" m away"+(v!=null&&v-d>.4?", much closer than the display says.":".")];
+  }
+
+  function draw(){var L=lvl();if(X.sys==="img")drawImg(L);else if(X.sys==="spe")drawSpe(L);else drawPark(L)}
+  function showOut(){
+    var done=!!X.log[key()],box=$("xOut");box.className="outbox"+(done?"":" covered");
+    if(!done){$("xOutV").textContent="• • • • •";$("xOutN").textContent="Hidden until you answer both questions.";return}
+    var L=lvl(),o=X.sys==="img"?outImg(L):X.sys==="spe"?outSpe(L):outPark(L);$("xOutV").textContent=o[0];$("xOutN").textContent=o[1]||(L<.05?"Normal conditions. Turn the dial to see the output change.":"Simulated output.");
+  }
+  function rotate(arr,n){return arr.slice(n).concat(arr.slice(0,n))}
+  function xRender(){
+    var S=SYS[X.sys],C=S.c[X.cond],k=key(),pk=X.pick[k]||{},lg=X.log[k];
+    var tabs=$("xTabs");tabs.innerHTML="";
+    ORDER.forEach(function(s){var b=el("button","tab");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",X.sys===s?"true":"false");b.appendChild(document.createTextNode(SYS[s].n));b.appendChild(el("small",null,SYS[s].s));
+      b.addEventListener("click",function(){X.sys=s;X.cond=SYS[s].order[0];xSave();xStart();xRender()});tabs.appendChild(b)});
+    var cs=$("xConds");cs.innerHTML="";
+    S.order.forEach(function(c){var b=el("button","opt",(X.log[X.sys+"-"+c]?"✓ ":"")+S.c[c].n);b.type="button";b.setAttribute("aria-pressed",X.cond===c?"true":"false");
+      b.addEventListener("click",function(){X.cond=c;xSave();xStart();xRender()});cs.appendChild(b)});
+    $("xCap").textContent=S.cap;$("xLvl").value=X.lvl[k]||0;$("xLvlO").textContent=(X.lvl[k]||0)+"%";
+    var moved=(X.lvl[k]||0)>=40||!!lg,rot=S.order.indexOf(X.cond);
+    [["xInp","inp"],["xRisk","risk"]].forEach(function(q,qi){
+      var box=$(q[0]);box.innerHTML="";
+      rotate(S.order,(rot+1+qi)%3).forEach(function(c){
+        var chosen=pk[q[1]]===c,b=el("button","opt"+(lg?(c===X.cond?" right":chosen?" wrong":""):""),S.c[c][q[1]]);b.type="button";b.disabled=!moved||!!lg;b.setAttribute("aria-pressed",chosen?"true":"false");
+        b.addEventListener("click",function(){var p=X.pick[k]||(X.pick[k]={});p[q[1]]=c;if(p.inp&&p.risk){X.log[k]={inp:p.inp===X.cond,risk:p.risk===X.cond}}xSave();xRender()});box.appendChild(b)});
+    });
+    var fb=$("xFb");fb.innerHTML="";
+    if(lg){var d=el("div","fb"),both=lg.inp&&lg.risk;
+      d.appendChild(el("p",null,both?"✓ Both right.":lg.inp?"Signal change: right. Output risk: look at the highlighted answer.":lg.risk?"Output risk: right. Signal change: look at the highlighted answer.":"Neither matched this condition. The highlighted answers are the ones that fit."));
+      var p=el("p");p.appendChild(el("strong",null,"Why: "));p.appendChild(document.createTextNode(C.why));d.appendChild(p);
+      d.appendChild(el("p",null,"The output is now uncovered. Move the dial and watch it."));fb.appendChild(d)}
+    draw();showOut();
+    /* log table */
+    var tb=$("xLog").querySelector("tbody");tb.innerHTML="";var n=0,per={};
+    ORDER.forEach(function(s){SYS[s].order.forEach(function(c){var g=X.log[s+"-"+c];if(!g)return;n++;per[s]=1;var tr=el("tr"),cc=SYS[s].c[c];
+      [SYS[s].n,cc.n,cc.inp,cc.risk,cc.why].forEach(function(t){tr.appendChild(el("td",null,t))});tr.appendChild(el("td","mk",(g.inp?"✓":"✗")+" signal  "+(g.risk?"✓":"✗")+" risk"));tb.appendChild(tr)})});
+    if(!n){var e=el("tr","empty"),td=el("td",null,"Your rows appear here as you log them.");td.colSpan=6;e.appendChild(td);tb.appendChild(e)}
+    var pr=$("xProg");pr.innerHTML="";ORDER.forEach(function(s){pr.appendChild(el("span",per[s]?"on":"",(per[s]?"✓ ":"")+SYS[s].n))});
+    $("xCopy").disabled=!n;$("xRedo").disabled=!lg&&!pk.inp&&!pk.risk;
+    var st=$("xStatus"),sysDone=Object.keys(per).length;
+    if(lg){st.className="status"+(sysDone===3?" ok":"");st.textContent=sysDone===3?n+" of 9 conditions logged, at least one for every system. Your three-row table is complete; the other conditions are there if you want them.":n+" logged. "+(3-sysDone)+" system"+(3-sysDone===1?"":"s")+" still need"+(3-sysDone===1?"s":"")+" a row."}
+    else if(!moved){st.className="status";st.textContent="Turn the dial to at least 40% and watch what happens to the signal."}
+    else{st.className="status";st.textContent=pk.inp||pk.risk?"One more answer and the output is uncovered.":"You have seen the signal change. Describe it, then predict the risk."}
+  }
+  function xSave(){store.set("ail22l-log",X)}
+  function xStart(){if(timer){clearInterval(timer);timer=null}sim={t:0,hist:[],last:null,lastAt:0};if(X.sys==="park"){tick();timer=setInterval(tick,200)}}
+  $("xLvl").addEventListener("input",function(){var k=key(),was=(X.lvl[k]||0)>=40;X.lvl[k]=+this.value;$("xLvlO").textContent=this.value+"%";xSave();if(!was&&X.lvl[k]>=40)xRender();else{draw();showOut()}});
+  $("xRedo").addEventListener("click",function(){var k=key();delete X.log[k];delete X.pick[k];xSave();xRender()});
+  $("xCopy").addEventListener("click",function(){
+    var lines=["Stress-test explorer","System | Changed condition | Likely input change | Likely output risk | Why"];
+    ORDER.forEach(function(s){SYS[s].order.forEach(function(c){if(X.log[s+"-"+c]){var cc=SYS[s].c[c];lines.push([SYS[s].n,cc.n,cc.inp,cc.risk,cc.why].join(" | "))}})});
+    copyText(lines.join("\n"),$("xStatus"),"Table copied.");
+  });
+  xStart();xRender();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(X.sys!=="park")draw()});
+
+  /* ================= Step 3 · Four-term notes ================= */
+  var EX=[["",""],["mic","The microphone recording sound pressure"],["words","Turning a waveform into the words “meet at the north gate at nine”"],["crop","The stop sign partly outside the frame, with its outline cut off"],["accent","A clear voice with an accent the system was not built with"],["unit","The parking unit measuring a distance of 1.20 m"],["label","Deciding that a patch of red pixels is a stop sign"]];
+  var TERMS=[["sensor","a device that records a signal from the environment.",["mic","unit"],"A sensor only records. Look for an example where a device collects a signal and nothing is interpreted yet."],
+             ["perception","interpreting signals into usable information.",["words","label"],"Perception is the interpreting step. Look for an example where a signal is turned into a statement about the world."],
+             ["occlusion","partial blocking of relevant information.",["crop"],"Occlusion means part of what matters does not reach the sensor. Which example has something cut off or blocked?"],
+             ["distribution shift","a meaningful difference between conditions/data used before and conditions/data encountered later.",["accent"],"Look for the example where the signal is fine, but different from what the system was built with."]];
+  var NT=store.get("ail22l-notes",{})||{};
+  function nOK(i){var d=NT[i]||{};return (d.def||"").trim().split(/\s+/).filter(Boolean).length>=4&&TERMS[i][2].indexOf(d.ex)>=0}
+  function nRead(){var n=0;TERMS.forEach(function(t,i){var ok=nOK(i),card=$("term"+i),d=NT[i]||{};if(ok)n++;card.className="term"+(ok?" done":"");card.querySelector(".okm").textContent=ok?"✓":"";
+      var m=card.querySelector(".msg");m.textContent=d.ex&&TERMS[i][2].indexOf(d.ex)<0?t[3]:(d.ex&&(d.def||"").trim().split(/\s+/).filter(Boolean).length<4?"Now write the definition in a few of your own words.":"")});
+    $("nDone").textContent=n;$("nCopy").disabled=!n;var st=$("nStatus");st.className="status"+(n===4?" ok":"");st.textContent=n===4?"Four terms, each with a definition in your words and an example from the experience.":n?n+" of 4 complete.":"Start with any term."}
+  (function(){var box=$("terms");TERMS.forEach(function(t,i){
+    var d=NT[i]||(NT[i]={}),c=el("div","term");c.id="term"+i;var h=el("h4",null,t[0]);h.appendChild(el("span","ok okm",""));c.appendChild(h);
+    var inp=el("input");inp.type="text";inp.value=d.def||"";inp.placeholder="In my words…";inp.setAttribute("aria-label","Definition of "+t[0]+" in my own words");inp.maxLength=200;c.appendChild(inp);
+    var sel=el("select");sel.setAttribute("aria-label","Example of "+t[0]+" from the experience");EX.forEach(function(e,k){var o=el("option",null,k?e[1]:"Choose an example from the experience…");o.value=e[0];sel.appendChild(o)});sel.value=d.ex||"";c.appendChild(sel);
+    c.appendChild(el("p","msg",""));
+    var rd=el("p","rd","Reading 2.2: "+t[1]);rd.hidden=true;var lb=el("button","linkbtn","Check my wording against the reading");lb.type="button";
+    lb.addEventListener("click",function(){if(!(NT[i].def||"").trim()){c.querySelector(".msg").textContent="Write your own version first, then compare.";return}rd.hidden=!rd.hidden;lb.textContent=rd.hidden?"Check my wording against the reading":"Hide the reading’s definition"});
+    c.appendChild(lb);c.appendChild(rd);
+    inp.addEventListener("input",function(){NT[i].def=inp.value;store.set("ail22l-notes",NT);nRead()});
+    sel.addEventListener("change",function(){NT[i].ex=sel.value;store.set("ail22l-notes",NT);nRead()});
+    box.appendChild(c)});nRead()})();
+  $("nCopy").addEventListener("click",function(){var L=["Lesson 2.2 notes"];TERMS.forEach(function(t,i){var d=NT[i]||{},e=EX.filter(function(x){return x[0]===d.ex})[0];L.push(t[0]+": "+((d.def||"").trim()||"(no definition yet)")+(e&&e[0]?" Example: "+e[1]+".":""))});copyText(L.join("\n"),$("nStatus"),"Notes copied.")});
+
+  /* ================= Step 6 · Test rack ================= */
+  var VARY=[["light","lighting","bright light and dim light"],["angle","angle","straight on and from the side"],["scale","distance or size","close up and far away"],["cover","partial covering","fully visible and half covered"],["bg","background","a plain background and a busy one"],["blur","blur or motion","held still and moving"],["noise","background noise","a quiet room and a noisy one"],["crop","cropping","the whole item and only part of it"]];
+  var MAT=[["obj","everyday objects",false],["draw","my own drawings or handwriting",false],["print","printed text or signs",false],["leaf","leaves or other natural items",false],["sound","sounds made by objects (a clap, a bell)",false],["faces","photos of classmates or family",true],["voices","recordings of other people’s voices",true],["ids","ID cards or name tags",true]];
+  var TS=store.get("ail22l-tests",null)||[{},{},{}];
+  function find(a,k){for(var i=0;i<a.length;i++)if(a[i][0]===k)return a[i];return null}
+  function tLine(t){var v=find(VARY,t.v),m=find(MAT,t.m);return v&&m?"Vary the "+v[1]+" ("+v[2]+") using "+m[1]+".":""}
+  function tRender(){
+    var rack=$("rack");rack.innerHTML="";var ready=0,flagged=false;
+    TS.forEach(function(t,i){
+      var m=find(MAT,t.m),flag=!!(m&&m[2]),dup=t.v&&TS.some(function(o,k){return k<i&&o.v===t.v}),ok=!!(t.v&&m&&!flag&&!dup);if(ok)ready++;if(flag)flagged=true;
+      var s=el("div","slot"+(flag?" flag":ok?" done":"")),h=el("h4",null,"Test "+(i+1));h.appendChild(el("span",null,ok?"✓ ready":""));s.appendChild(h);
+      s.appendChild(el("span","lbl","What I will change"));var a=el("div","opts sm");a.setAttribute("role","group");a.setAttribute("aria-label","Test "+(i+1)+": what I will change");
+      VARY.forEach(function(v){var taken=TS.some(function(o,k){return k!==i&&o.v===v[0]}),b=el("button","opt",v[1]);b.type="button";b.disabled=taken;b.setAttribute("aria-pressed",t.v===v[0]?"true":"false");b.addEventListener("click",function(){t.v=t.v===v[0]?null:v[0];store.set("ail22l-tests",TS);tRender()});a.appendChild(b)});s.appendChild(a);
+      s.appendChild(el("span","lbl","What I will test it on"));var c=el("div","opts sm");c.setAttribute("role","group");c.setAttribute("aria-label","Test "+(i+1)+": what I will test it on");
+      MAT.forEach(function(x){var b=el("button","opt",x[1]);b.type="button";b.setAttribute("aria-pressed",t.m===x[0]?"true":"false");b.addEventListener("click",function(){t.m=t.m===x[0]?null:x[0];store.set("ail22l-tests",TS);tRender()});c.appendChild(b)});s.appendChild(c);
+      if(flag)s.appendChild(el("p","warn","Choose something else. Avoid testing with people’s private images, voices, or identifying information."));
+      else if(tLine(t))s.appendChild(el("p","line",tLine(t)));
+      rack.appendChild(s);
+    });
+    $("tDone").textContent=ready;$("tCopy").disabled=ready<3;
+    var st=$("tStatus");st.className="status"+(flagged?" bad":ready===3?" ok":"");
+    st.textContent=flagged?"One slot uses material about people. Swap it for objects, drawings, text, natural items, or object sounds.":ready===3?"Three tests ready, each changing a different condition. They are saved for your model investigation.":ready?ready+" of 3 tests ready.":"Three empty slots.";
+  }
+  $("tCopy").addEventListener("click",function(){copyText(["Model investigation: environmental and input-variation tests"].concat(TS.map(function(t,i){return (i+1)+". "+tLine(t)})).join("\n"),$("tStatus"),"Test list copied.")});
+  tRender();
+
+  /* ================= AI Lab Notebook ================= */
+  var nb=$("nbText"),disc=store.get("ail22l-disc",{})||{};
+  nb.value=store.get("ail22l-nb","")||"";
+  function sentences(t){var m=(t||"").trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);return m?m.filter(function(s){return /\w/.test(s)}).length:0}
+  function nbRender(){
+    var n=sentences(nb.value),inr=n>=3&&n<=5,m=$("nbMeter");m.className="meter"+(inr?" inrange":n>5?" over":"");$("nbCount").textContent=n+" sentence"+(n===1?"":"s")+(inr?" · in range":n>5?" · over 5":" · aim for 3–5");
+    document.querySelectorAll("input[name=nbDisc]").forEach(function(r){r.checked=disc.v===r.value});
+    $("nbTool").hidden=disc.v!=="used";if($("nbTool").value!==(disc.tool||""))$("nbTool").value=disc.tool||"";
+    var dOK=disc.v==="none"||(disc.v==="used"&&(disc.tool||"").trim().length>3),ok=inr&&dOK;$("nbCopy").disabled=!ok;
+    var st=$("nbStatus");st.className="status"+(ok?" ok":"");st.textContent=ok?"Ready to copy.":!n?"Write 3–5 sentences and choose a disclosure.":!inr?"Aim for 3–5 sentences. You have "+n+".":disc.v==="used"?"Name the tool and what it helped with.":"Choose a disclosure.";
+  }
+  nb.addEventListener("input",function(){store.set("ail22l-nb",nb.value);nbRender()});
+  document.querySelectorAll("input[name=nbDisc]").forEach(function(r){r.addEventListener("change",function(){disc.v=r.value;store.set("ail22l-disc",disc);nbRender()})});
+  $("nbTool").addEventListener("input",function(){disc.tool=this.value;store.set("ail22l-disc",disc);nbRender()});
+  $("nbCopy").addEventListener("click",function(){copyText(nb.value.trim()+"\n\n"+(disc.v==="none"?"No AI assistance used.":"AI assistance used: "+(disc.tool||"").trim()),$("nbStatus"),"Entry copied.")});
+  nbRender();
+})();
+</script>
+</body>
+</html>

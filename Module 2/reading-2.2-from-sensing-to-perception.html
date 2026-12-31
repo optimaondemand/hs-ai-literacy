@@ -1,1 +1,380 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading 2.2 — From Sensing to Perception</title><style>body{font-family:Arial,sans-serif;line-height:1.55;max-width:920px;margin:auto;padding:2rem;color:#17212b}header,footer{border-left:8px solid #1f6f8b;padding-left:1rem}h1,h2{color:#123e52}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;background:#eef7fa;padding:1rem;border-radius:8px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #7a8793;padding:.6rem;text-align:left}th{background:#e5f2f6}.callout{background:#fff6df;border-left:5px solid #b7791f;padding:1rem}</style></head><body><header><p>AI Literacy • Module 2 • Lesson 2.2 Reading</p><h1>From Sensing to Perception</h1><p>Reading before the lesson activity</p></header><section class="meta"><div><strong>Estimated time</strong><br>15–20 minutes</div><div><strong>Focus question</strong><br>Why can environmental conditions change what a perception system detects or misses?</div><div><strong>Required for</strong><br>Lesson 2.2: Perception Stress-Test Memo</div></section><p><strong>Begin with a prediction.</strong> Imagine a camera trying to identify a bicycle at dusk, in rain, and partly hidden behind a truck. Which condition is most likely to cause trouble, and why?</p><h2>Sensing is not the same as perceiving</h2><p>A <strong>sensor</strong> collects a signal: light at a camera pixel, sound pressure at a microphone, distance from a lidar unit, or motion from an accelerometer. <strong>Perception</strong> is the process of turning signals into a usable interpretation: “there is a bicycle,” “these words were spoken,” or “this object is moving toward the road.”</p><p>Human perception also depends on signals, context, attention, prior knowledge, and conditions. Computer perception differs in methods and limitations, but both can be affected by incomplete or misleading information.</p><h2>Computer vision, speech recognition, and sensor systems</h2><table><thead><tr><th>System</th><th>Signal/input</th><th>Typical task</th><th>Potential stressor</th></tr></thead><tbody><tr><td>Computer vision</td><td>Images/video pixels</td><td>Detect, classify, segment, or track objects</td><td>Lighting, angle, blur, cropping, occlusion</td></tr><tr><td>Speech recognition</td><td>Audio waveform</td><td>Transcribe or identify spoken language</td><td>Noise, accent mismatch, overlapping speakers, microphone quality</td></tr><tr><td>Sensor system</td><td>Distance, motion, temperature, location, etc.</td><td>Measure condition or support control</td><td>Calibration, interference, weather, stale readings</td></tr></tbody></table><h2>Why conditions matter</h2><p>A model learns and operates through particular representations. If training examples mostly show objects in clear daylight, it may perform less reliably at night. If an audio system is evaluated with one microphone and one accent pattern, it may struggle elsewhere. A cropped image may remove exactly the evidence a model uses.</p><p>These failures do not automatically mean that a system is useless. They identify <strong>conditions of use</strong>: situations where a system should be tested, monitored, limited, or paired with human review.</p><h2>Common environmental failure modes</h2><ul><li><strong>Lighting:</strong> shadows, glare, dusk, and backlighting change image values.</li><li><strong>Angle and scale:</strong> objects look different close up, far away, or from an unfamiliar viewpoint.</li><li><strong>Occlusion:</strong> a relevant object is partly blocked.</li><li><strong>Noise:</strong> unwanted signals interfere with speech or sensors.</li><li><strong>Distribution shift:</strong> the new environment differs meaningfully from the examples used to build or test the system.</li></ul><div class="callout"><strong>Stress-test habit:</strong> Do not ask only “Does it work?” Ask “Under what conditions was it tested, and what changes might make the input no longer resemble the examples it learned from?”</div><h2>Key vocabulary</h2><ul><li><strong>sensor:</strong> a device that records a signal from the environment.</li><li><strong>perception:</strong> interpreting signals into usable information.</li><li><strong>computer vision:</strong> methods that extract information from images or video.</li><li><strong>occlusion:</strong> partial blocking of relevant information.</li><li><strong>distribution shift:</strong> a meaningful difference between conditions/data used before and conditions/data encountered later.</li></ul><h2>As you move to the lesson</h2><p>Choose one perception system. Be ready to name three environmental conditions that could degrade its output and explain why.</p><footer><p>AI Literacy • Module 2 • Lesson 2.2 Reading | Essential content is available as selectable text.</p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading 2.2 — From Sensing to Perception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .vocab{list-style:none;padding:0;margin:.8rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}
+  .vocab li{margin:0;padding:.8rem .95rem;background:var(--paper-2);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:var(--radius)}
+  .vocab li strong{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:.2rem}
+  .modes{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.5rem}
+  .modes li{margin:0;padding:.65rem .9rem;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0}
+  .tablewrap{overflow-x:auto}
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.7rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+  .opt{font:inherit;font-size:.95rem;min-height:40px;padding:.45rem .9rem;border-radius:999px;border:1.5px solid var(--rule-strong);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover:not([disabled]){border-color:var(--teal)}
+  .opt[aria-pressed="true"]{background:var(--navy);border-color:var(--cyan);color:#fff}
+  .opt[disabled]{cursor:default;opacity:.75}
+  .opt:focus-visible,.pad:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);margin:.7rem 0 .2rem;display:block}
+
+  /* ---------- The bicycle at the crossing ---------- */
+  .scene{border:1px solid var(--teal-deep);border-radius:var(--radius);overflow:hidden;background:#cfe6f0;line-height:0}
+  .scene svg{width:100%;height:auto;display:block}
+  .scene .dusk,.scene .rain,.scene .truck{opacity:0;transition:opacity .45s}
+  .scene[data-view="dusk"] .dusk,.scene[data-view="rain"] .rain,.scene[data-view="truck"] .truck{opacity:1}
+  .scene[data-view="rain"] .bike{filter:blur(1.6px)}
+  .evi{display:grid;gap:.35rem;margin-top:.7rem}
+  .evi .r{display:grid;grid-template-columns:11rem minmax(0,1fr) 3rem;gap:.6rem;align-items:center;font-family:var(--mono);font-size:.74rem;color:var(--ink-soft)}
+  .evi .b{height:10px;border-radius:5px;background:var(--paper-3);border:1px solid var(--rule);overflow:hidden}
+  .evi .b i{display:block;height:100%;background:var(--teal);transition:width .45s,background .45s}
+  .evi .b i.low{background:var(--gold)}
+  @media (max-width:520px){.evi .r{grid-template-columns:7.5rem minmax(0,1fr) 2.6rem;font-size:.66rem}}
+
+  /* ---------- Your pointer is the sensor ---------- */
+  .bench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.8rem;align-items:start}
+  @media (max-width:760px){.bench{grid-template-columns:1fr}}
+  .pad{display:block;width:100%;height:auto;border-radius:var(--radius);background:var(--navy);background-image:linear-gradient(rgba(79,209,232,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(79,209,232,.08) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--teal-deep);touch-action:none;cursor:crosshair}
+  .readout{border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .readout h3{margin:0;padding:.45rem .8rem;background:var(--paper-2);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);display:flex;justify-content:space-between;gap:.5rem}
+  .readout h3 span{color:var(--ink-soft);letter-spacing:.04em;text-transform:none}
+  .sig{margin:0;padding:.5rem .8rem;font-family:var(--mono);font-size:.74rem;line-height:1.55;color:var(--ink-soft);white-space:pre;overflow-x:auto;min-height:8.4em}
+  .interp{padding:.6rem .8rem}
+  .interp .big{font-size:1.35rem;font-weight:600;line-height:1.2}
+  .interp .conf{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft)}
+  .interp .cues{margin:.45rem 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+  .interp .cues li{margin:.1rem 0}
+  .interp .cues b{color:var(--teal-deep)}
+  .readout+.readout{margin-top:.6rem}
+
+  /* ---------- Stress your stroke ---------- */
+  .dials{display:grid;gap:.55rem;margin-top:.2rem}
+  .dial{border:1px solid var(--rule);border-radius:var(--radius);background:#fff;padding:.5rem .75rem}
+  .dial label{display:flex;justify-content:space-between;gap:.5rem;font-weight:600;font-size:.95rem}
+  .dial label span{font-family:var(--mono);font-size:.74rem;color:var(--teal-deep);font-weight:500}
+  .dial input[type=range]{width:100%;min-height:32px;accent-color:var(--teal)}
+  .dial .d{margin:0;font-size:.84rem;color:var(--ink-soft)}
+  .dial .brk{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink-faint);margin-top:.15rem}
+  .dial.broke{border-color:var(--gold);background:#fffaf0}
+  .dial.broke .brk{color:#6d4a00}
+  .versus{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center;margin-top:.6rem;border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;padding:.55rem .8rem}
+  .versus .k{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+  .versus .v{font-weight:600;font-size:1.05rem}
+  .versus .c{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+  .versus .arrow{font-family:var(--mono);color:var(--ink-faint)}
+  .versus.changed{border-color:var(--gold);background:#fffaf0}
+</style>
+</head>
+<body>
+<script src="assets/intro.js" data-eyebrow="AI Literacy • Module 2 • Lesson 2.2 Reading" data-title="From Sensing to Perception" data-key="ail-intro-2.2-reading" data-words="SIGNAL|PIXELS|WAVEFORM|DISTANCE|INTERPRETATION|CONDITIONS"></script>
+<main class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">AI Literacy • Module 2 • Lesson 2.2 Reading</p>
+    <h1>From Sensing to Perception</h1>
+    <p class="lede">Reading before the lesson activity</p>
+    <span class="ornament" aria-hidden="true">❦</span>
+  </header>
+
+  <section class="ledger" aria-label="Reading details">
+    <div><span class="k">Estimated time</span><span class="v">15–20 minutes</span></div>
+    <div><span class="k">Focus question</span><span class="v">Why can environmental conditions change what a perception system detects or misses?</span></div>
+    <div><span class="k">Required for</span><span class="v">Lesson 2.2: Perception Stress-Test Memo</span></div>
+  </section>
+
+  <div class="plate">
+    <p><strong>Begin with a prediction.</strong> Imagine a camera trying to identify a bicycle at dusk, in rain, and partly hidden behind a truck. Which condition is most likely to cause trouble, and why?</p>
+  </div>
+
+  <div class="widget" id="predWidget">
+    <div class="bar"><span>Interactive · The bicycle at the crossing</span><span class="tag">Predict, then look</span></div>
+    <div class="body">
+      <p>Choose the condition you think will cause the most trouble and lock it in. Then look at the scene under each condition and watch what happens to the evidence the camera has to work with.</p>
+      <div class="opts" id="predOpts" role="group" aria-label="Your prediction"></div>
+      <div class="scene" id="scene" data-view="clear">
+        <svg viewBox="0 0 640 250" role="img" aria-labelledby="sceneT">
+          <title id="sceneT">A bicycle on a road, shown in clear daylight, at dusk, in rain, or partly hidden behind a truck</title>
+          <rect width="640" height="250" fill="#cfe6f0"/>
+          <rect x="30" y="70" width="90" height="125" fill="#a9c3cf"/><rect x="130" y="40" width="70" height="155" fill="#b9d0da"/><rect x="455" y="55" width="80" height="140" fill="#b9d0da"/><rect x="545" y="90" width="70" height="105" fill="#a9c3cf"/>
+          <rect y="190" width="640" height="60" fill="#5b6770"/>
+          <g fill="#e9eef1"><rect x="20" y="218" width="60" height="5"/><rect x="140" y="218" width="60" height="5"/><rect x="260" y="218" width="60" height="5"/><rect x="380" y="218" width="60" height="5"/><rect x="500" y="218" width="60" height="5"/></g>
+          <g class="bike" fill="none" stroke="#b3261e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="275" cy="176" r="32" stroke="#1d2b36"/><circle cx="375" cy="176" r="32" stroke="#1d2b36"/>
+            <path d="M275 176 L310 122 L358 122 L375 176 M310 122 L328 176 L275 176 M328 176 L358 122"/>
+            <path d="M302 112 L322 112 M352 104 L366 104 M358 122 L356 104" stroke="#1d2b36"/>
+          </g>
+          <g class="rain" id="rainG" stroke="#f4fbff" stroke-width="1.6" opacity="0"></g>
+          <g class="truck">
+            <rect x="120" y="78" width="200" height="118" rx="6" fill="#e7ecef" stroke="#7d8b95" stroke-width="2"/>
+            <rect x="320" y="118" width="22" height="78" rx="4" fill="#48637a"/>
+            <circle cx="165" cy="200" r="20" fill="#1d2b36"/><circle cx="285" cy="200" r="20" fill="#1d2b36"/>
+          </g>
+          <rect class="dusk" width="640" height="250" fill="#0a1420" fill-opacity=".8"/>
+        </svg>
+      </div>
+      <div class="opts" id="viewOpts" role="group" aria-label="Condition to view"></div>
+      <div class="evi" id="evi" aria-live="polite"></div>
+      <div class="status" id="predStatus" role="status" aria-live="polite">Lock in a prediction to start.</div>
+      <div class="tools"><span class="counts"><span><b id="predSeen">0</b> of 3 conditions viewed</span></span><button type="button" class="btn ghost" id="predReset">Start over</button></div>
+    </div>
+  </div>
+
+  <h2>Sensing is not the same as perceiving</h2>
+  <p>A <strong>sensor</strong> collects a signal: light at a camera pixel, sound pressure at a microphone, distance from a lidar unit, or motion from an accelerometer. <strong>Perception</strong> is the process of turning signals into a usable interpretation: “there is a bicycle,” “these words were spoken,” or “this object is moving toward the road.”</p>
+
+  <div class="widget" id="padWidget">
+    <div class="bar"><span>Interactive · Your pointer is the sensor</span><span class="tag">A tiny perception system</span></div>
+    <div class="body">
+      <p>Draw one shape in the dark pad with your finger or mouse: a <strong>line</strong>, a <strong>circle</strong>, or a <strong>triangle</strong>. The pad is the sensor. It only collects numbers: where your pointer was, and when. A small set of rules then turns those numbers into an interpretation. Nothing here uses AI and nothing leaves this page.</p>
+      <div class="bench">
+        <div>
+          <canvas class="pad" id="pad" width="560" height="340" tabindex="0" aria-label="Drawing pad. Draw a line, circle, or triangle, or use the sample buttons below."></canvas>
+          <div class="opts" role="group" aria-label="Sample strokes">
+            <button type="button" class="opt" data-sample="line">Draw a line for me</button>
+            <button type="button" class="opt" data-sample="circle">Draw a circle for me</button>
+            <button type="button" class="opt" data-sample="triangle">Draw a triangle for me</button>
+          </div>
+        </div>
+        <div>
+          <div class="readout"><h3>Signal <span id="sigCount">no samples yet</span></h3><pre class="sig" id="sig" aria-live="off">waiting for a stroke…</pre></div>
+          <div class="readout"><h3>Interpretation <span>rule-based</span></h3><div class="interp" id="interp" aria-live="polite"><div class="big">—</div><div class="conf">Draw a shape to see it.</div></div></div>
+        </div>
+      </div>
+      <div class="status" id="padStatus" role="status" aria-live="polite">The sensor has collected nothing yet.</div>
+      <p class="hint">Try to fool it: draw a square, a wobbly circle, or a shape the size of a pea. This recognizer only has rules for three shapes, so anything else is either forced into one of them or left as “not sure.”</p>
+    </div>
+  </div>
+
+  <p>Human perception also depends on signals, context, attention, prior knowledge, and conditions. Computer perception differs in methods and limitations, but both can be affected by incomplete or misleading information.</p>
+
+  <h2>Computer vision, speech recognition, and sensor systems</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">System</th><th scope="col">Signal/input</th><th scope="col">Typical task</th><th scope="col">Potential stressor</th></tr></thead>
+    <tbody>
+      <tr><td>Computer vision</td><td>Images/video pixels</td><td>Detect, classify, segment, or track objects</td><td>Lighting, angle, blur, cropping, occlusion</td></tr>
+      <tr><td>Speech recognition</td><td>Audio waveform</td><td>Transcribe or identify spoken language</td><td>Noise, accent mismatch, overlapping speakers, microphone quality</td></tr>
+      <tr><td>Sensor system</td><td>Distance, motion, temperature, location, etc.</td><td>Measure condition or support control</td><td>Calibration, interference, weather, stale readings</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Why conditions matter</h2>
+  <p>A model learns and operates through particular representations. If training examples mostly show objects in clear daylight, it may perform less reliably at night. If an audio system is evaluated with one microphone and one accent pattern, it may struggle elsewhere. A cropped image may remove exactly the evidence a model uses.</p>
+  <p>These failures do not automatically mean that a system is useless. They identify <strong>conditions of use</strong>: situations where a system should be tested, monitored, limited, or paired with human review.</p>
+
+  <h2>Common environmental failure modes</h2>
+  <ul class="modes">
+    <li><strong>Lighting:</strong> shadows, glare, dusk, and backlighting change image values.</li>
+    <li><strong>Angle and scale:</strong> objects look different close up, far away, or from an unfamiliar viewpoint.</li>
+    <li><strong>Occlusion:</strong> a relevant object is partly blocked.</li>
+    <li><strong>Noise:</strong> unwanted signals interfere with speech or sensors.</li>
+    <li><strong>Distribution shift:</strong> the new environment differs meaningfully from the examples used to build or test the system.</li>
+  </ul>
+
+  <div class="widget" id="stressWidget">
+    <div class="bar"><span>Interactive · Stress your stroke</span><span class="tag">Find the breaking point</span></div>
+    <div class="body">
+      <p>This is the stroke you drew above, fed to the same rules. Now change the conditions. Move one dial at a time and find the point where the interpretation changes. Some dials will break your shape and some will not; noticing which is the point.</p>
+      <div class="bench">
+        <div>
+          <canvas class="pad" id="spad" width="560" height="340" role="img" aria-label="Your stroke under the chosen conditions. The faint line is the original; the bright line is what the sensor now records."></canvas>
+          <div class="versus" id="versus" aria-live="polite">
+            <div><span class="k">Clean conditions</span><span class="v" id="vBase">—</span><br><span class="c" id="cBase"></span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div><span class="k">These conditions</span><span class="v" id="vNow">—</span><br><span class="c" id="cNow"></span></div>
+          </div>
+        </div>
+        <div class="dials">
+          <div class="dial" id="dNoise"><label for="rNoise">Noise <span id="oNoise">0%</span></label><input type="range" id="rNoise" min="0" max="100" value="0"><p class="d">Unwanted signal shakes every sample.</p><div class="brk" id="bNoise">no change yet</div></div>
+          <div class="dial" id="dOcc"><label for="rOcc">Occlusion <span id="oOcc">0%</span></label><input type="range" id="rOcc" min="0" max="100" value="0"><p class="d">Part of the stroke is blocked from the sensor.</p><div class="brk" id="bOcc">no change yet</div></div>
+          <div class="dial" id="dScale"><label for="rScale">Scale <span id="oScale">full size</span></label><input type="range" id="rScale" min="0" max="100" value="0"><p class="d">The shape gets smaller, but the sensor’s grid does not.</p><div class="brk" id="bScale">no change yet</div></div>
+        </div>
+      </div>
+      <div class="status" id="stressStatus" role="status" aria-live="polite"></div>
+      <div class="tools"><span class="opts" style="margin:0"><button type="button" class="opt" data-ssample="circle">Use a sample circle</button><button type="button" class="opt" data-ssample="triangle">Use a sample triangle</button><button type="button" class="opt" data-ssample="line">Use a sample line</button></span><button type="button" class="btn ghost" id="stressReset">Reset dials</button></div>
+      <p class="hint">The rules were set using large, clean, complete strokes. Every dial moves the input away from those examples. That gap between the examples a system was built with and the input it meets later is what the last item in the list above names.</p>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Stress-test habit:</strong> Do not ask only “Does it work?” Ask “Under what conditions was it tested, and what changes might make the input no longer resemble the examples it learned from?”</div>
+
+  <h2>Key vocabulary</h2>
+  <ul class="vocab">
+    <li><strong>sensor:</strong> a device that records a signal from the environment.</li>
+    <li><strong>perception:</strong> interpreting signals into usable information.</li>
+    <li><strong>computer vision:</strong> methods that extract information from images or video.</li>
+    <li><strong>occlusion:</strong> partial blocking of relevant information.</li>
+    <li><strong>distribution shift:</strong> a meaningful difference between conditions/data used before and conditions/data encountered later.</li>
+  </ul>
+
+  <h2>As you move to the lesson</h2>
+  <p>Choose one perception system. Be ready to name three environmental conditions that could degrade its output and explain why.</p>
+
+  <footer class="colophon">
+    <p>AI Literacy • Module 2 • Lesson 2.2 Reading | Essential content is available as selectable text.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+    del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  };
+  function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+
+  /* ================= The bicycle at the crossing ================= */
+  var COND={
+    dusk:{n:"At dusk",ev:[22,60,100],note:"Dusk: less light reaches the sensor, so the bicycle and the road end up with similar values. The whole bicycle is in view, but it barely stands out."},
+    rain:{n:"In rain",ev:[62,28,100],note:"Rain: streaks and droplets add unwanted signal and smear the edges. The bicycle is all there, but its outline is no longer clean."},
+    truck:{n:"Behind a truck",ev:[100,100,42],note:"Truck: what the camera can see is sharp and bright, but more than half of the bicycle never reaches the sensor at all."}
+  };
+  var EVN=["Contrast with background","Clean edges","Parts in view"];
+  var P=store.get("ail22-pred",null)||{pick:null,locked:false,seen:{},view:"clear"};
+  (function(){var g=$("rainG"),r=rng(7),s="";for(var i=0;i<110;i++){var x=Math.round(r()*680)-20,y=Math.round(r()*250);s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-7)+'" y2="'+(y+20)+'"/>'}g.innerHTML=s;g.removeAttribute("opacity")})();
+  function predRender(){
+    var po=$("predOpts");po.innerHTML="";
+    Object.keys(COND).forEach(function(k){var b=el("button","opt",COND[k].n);b.type="button";b.setAttribute("aria-pressed",P.pick===k?"true":"false");b.disabled=P.locked;
+      b.addEventListener("click",function(){P.pick=k;store.set("ail22-pred",P);predRender()});po.appendChild(b)});
+    var lock=el("button","btn",P.locked?"Prediction locked":"Lock in my prediction");lock.type="button";lock.disabled=P.locked||!P.pick;
+    lock.addEventListener("click",function(){P.locked=true;store.set("ail22-pred",P);predRender()});po.appendChild(lock);
+    var vo=$("viewOpts");vo.innerHTML="";
+    [["clear","Clear day"],["dusk","Dusk"],["rain","Rain"],["truck","Behind a truck"]].forEach(function(v){var b=el("button","opt",v[1]);b.type="button";b.setAttribute("aria-pressed",P.view===v[0]?"true":"false");b.disabled=!P.locked;
+      b.addEventListener("click",function(){P.view=v[0];if(v[0]!=="clear")P.seen[v[0]]=1;store.set("ail22-pred",P);predRender()});vo.appendChild(b)});
+    $("scene").setAttribute("data-view",P.locked?P.view:"clear");
+    var ev=P.locked&&COND[P.view]?COND[P.view].ev:[100,100,100],e=$("evi");e.innerHTML="";
+    EVN.forEach(function(n,i){var r=el("div","r");r.appendChild(el("span",null,n));var b=el("span","b"),f=el("i",ev[i]<50?"low":"");f.style.width=ev[i]+"%";b.appendChild(f);r.appendChild(b);r.appendChild(el("span",null,ev[i]+"%"));e.appendChild(r)});
+    var seen=Object.keys(P.seen).length;$("predSeen").textContent=seen;
+    var st=$("predStatus");st.className="status";
+    if(!P.locked)st.textContent=P.pick?"You chose “"+COND[P.pick].n.toLowerCase()+".” Lock it in to look at the scene.":"Lock in a prediction to start.";
+    else if(seen<3)st.textContent=(COND[P.view]?COND[P.view].note+" ":"Clear day: this is the kind of example a system is most often built and tested with. ")+"View all three conditions.";
+    else{st.className="status ok";st.textContent=(COND[P.view]?COND[P.view].note+" ":"")+"You predicted “"+COND[P.pick].n.toLowerCase()+".” Notice that each condition removes a different kind of evidence, so which one causes the most trouble depends on what evidence a system relies on and what examples it was built with. Keep your prediction in mind as you read. (The bars are an illustration, not measurements.)"}
+  }
+  $("predReset").addEventListener("click",function(){P={pick:null,locked:false,seen:{},view:"clear"};store.del("ail22-pred");predRender()});
+  predRender();
+
+  /* ================= A tiny rule-based shape recognizer ================= */
+  function dist(a,b){return Math.sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1]))}
+  function analyze(pts){
+    if(!pts||pts.length<8)return {label:"Not enough signal",conf:0,cues:null,why:"Too few samples to interpret."};
+    var minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9,i;
+    pts.forEach(function(p){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1])});
+    var diag=Math.sqrt((maxx-minx)*(maxx-minx)+(maxy-miny)*(maxy-miny));
+    if(diag<14)return {label:"Not enough signal",conf:0,cues:null,why:"The stroke is smaller than the sensor can resolve."};
+    var a=pts[0],b=pts[pts.length-1],D=dist(a,b),dev=0,gap=D;
+    for(i=0;i<pts.length;i++){
+      if(D>1){var t=Math.abs((b[0]-a[0])*(a[1]-pts[i][1])-(a[0]-pts[i][0])*(b[1]-a[1]))/D;if(t>dev)dev=t}
+      if(i){var g=dist(pts[i],pts[i-1]);if(g>gap)gap=g}
+    }
+    /* resample evenly along the path so slow parts of the stroke do not count extra */
+    var L=0,seg=[];for(i=1;i<pts.length;i++){var d=dist(pts[i],pts[i-1]);seg.push(d);L+=d}
+    var R=[],N=64,step=L/N,acc=0,j=1,cur=pts[0].slice(),left=seg[0];R.push(cur.slice());
+    while(R.length<N&&j<pts.length){
+      if(left>=step-acc&&left>0){var need=step-acc,f=need/left;cur=[cur[0]+(pts[j][0]-cur[0])*f,cur[1]+(pts[j][1]-cur[1])*f];left-=need;acc=0;R.push(cur.slice())}
+      else{acc+=left;cur=pts[j].slice();j++;left=j<pts.length?seg[j-1]:0}
+    }
+    var cx=0,cy=0;R.forEach(function(p){cx+=p[0];cy+=p[1]});cx/=R.length;cy/=R.length;
+    var m=0,rs=R.map(function(p){var r=dist(p,[cx,cy]);m+=r;return r});m/=rs.length;
+    var sd=0;rs.forEach(function(r){sd+=(r-m)*(r-m)});sd=Math.sqrt(sd/rs.length);var cv=m?sd/m:1;
+    var straight=D>1?dev/D:1,open=gap/diag;
+    var cues={straight:straight,open:open,cv:cv};
+    if(D>.8*diag&&straight<.09)return {label:"Line",conf:Math.round(99-straight/.09*38),cues:cues,why:"The samples stay close to one straight path."};
+    if(open<.3){
+      if(cv<.115)return {label:"Circle",conf:Math.round(98-cv/.115*36),cues:cues,why:"The stroke closes, and every sample is about the same distance from the center."};
+      if(cv>=.15&&cv<.42)return {label:"Triangle",conf:Math.round(62+Math.min(1,(cv-.15)/.07)*30),cues:cues,why:"The stroke closes, and the distance from the center rises and falls as it would around corners."};
+      return {label:"Not sure",conf:35,cues:cues,why:"The stroke closes, but its roundness falls between the rule for a circle and the rule for a triangle."};
+    }
+    return {label:"Not sure",conf:22,cues:cues,why:"The stroke is neither straight nor closed. None of the three rules fits."};
+  }
+  function sample(kind){
+    var p=[],i,r=rng(kind.length*31),w=function(){return (r()-.5)*5};
+    if(kind==="line"){for(i=0;i<=40;i++)p.push([110+i*8.5+w(),250-i*4+w(),i*.02])}
+    else if(kind==="circle"){for(i=0;i<=60;i++){var a=i/60*Math.PI*2-1.2;p.push([280+105*Math.cos(a)+w(),170+105*Math.sin(a)+w(),i*.02])}}
+    else{var V=[[280,55],[410,275],[150,275],[280,55]];for(var s=0;s<3;s++)for(i=0;i<20;i++){var f=i/20;p.push([V[s][0]+(V[s+1][0]-V[s][0])*f+w(),V[s][1]+(V[s+1][1]-V[s][1])*f+w(),(s*20+i)*.02])}p.push([282,57,1.2])}
+    return p.map(function(q){return [Math.round(q[0]),Math.round(q[1]),+q[2].toFixed(2)]});
+  }
+  function drawStroke(ctx,pts,color,width,breakAt){
+    if(!pts.length)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(var i=1;i<pts.length;i++){if(breakAt&&dist(pts[i],pts[i-1])>breakAt)ctx.moveTo(pts[i][0],pts[i][1]);else ctx.lineTo(pts[i][0],pts[i][1])}ctx.stroke();
+  }
+
+  /* ================= Your pointer is the sensor ================= */
+  var pad=$("pad"),pc=pad.getContext("2d"),stroke=store.get("ail22-stroke",[])||[],drawing=false,t0=0;
+  function pos(e){var r=pad.getBoundingClientRect();return [Math.round((e.clientX-r.left)*pad.width/r.width),Math.round((e.clientY-r.top)*pad.height/r.height)]}
+  function fmt(n,w){n=String(n);while(n.length<w)n="0"+n;return n}
+  function padRender(final,keep){
+    pc.clearRect(0,0,pad.width,pad.height);drawStroke(pc,stroke,"#4fd1e8",4);
+    pc.fillStyle="#ffffff";stroke.forEach(function(p,i){if(i%4===0){pc.beginPath();pc.arc(p[0],p[1],2.2,0,7);pc.fill()}});
+    var n=stroke.length;
+    if(!n){$("sigCount").textContent="no samples yet";$("sig").textContent="waiting for a stroke…";return}
+    $("sigCount").textContent=n+" samples · "+stroke[n-1][2].toFixed(2)+" s";
+    var rows=[],show=function(i){var p=stroke[i];rows.push("#"+fmt(i+1,3)+"  x="+fmt(p[0],3)+"  y="+fmt(p[1],3)+"  t="+p[2].toFixed(2)+"s")};
+    if(n<=7)for(var i=0;i<n;i++)show(i);else{show(0);show(1);show(2);rows.push("  ⋮   "+(n-6)+" more rows");show(n-3);show(n-2);show(n-1)}
+    $("sig").textContent=rows.join("\n");
+    if(!final)return;
+    var A=analyze(stroke),box=$("interp");box.innerHTML="";box.appendChild(el("div","big",A.label));
+    box.appendChild(el("div","conf",A.conf?"rule confidence "+A.conf+"% · "+A.why:A.why));
+    if(A.cues){var ul=el("ul","cues");[["Bend away from a straight path",Math.round(A.cues.straight*100)+"% of its length"],["Largest gap in the stroke",Math.round(A.cues.open*100)+"% of its size"],["Unevenness of distance from center",Math.round(A.cues.cv*100)+"%"]].forEach(function(c){var li=el("li");li.appendChild(document.createTextNode(c[0]+": "));li.appendChild(el("b",null,c[1]));ul.appendChild(li)});box.appendChild(ul)}
+    var st=$("padStatus");st.className="status"+(A.label==="Not sure"||!A.conf?"":" ok");
+    st.textContent="The sensor collected "+n+" samples: positions and times, nothing else. “"+A.label+"” is not in that list of numbers. It is an interpretation that the rules produced from them.";
+    stressLoad(keep);
+  }
+  function begin(e){e.preventDefault();drawing=true;t0=performance.now();stroke=[];var p=pos(e);stroke.push([p[0],p[1],0]);try{pad.setPointerCapture(e.pointerId)}catch(x){}padRender(false)}
+  function move(e){if(!drawing)return;e.preventDefault();var p=pos(e),l=stroke[stroke.length-1];if(Math.abs(p[0]-l[0])+Math.abs(p[1]-l[1])<2)return;if(stroke.length<600)stroke.push([p[0],p[1],+((performance.now()-t0)/1000).toFixed(2)]);padRender(false)}
+  function end(){if(!drawing)return;drawing=false;store.set("ail22-stroke",stroke);padRender(true)}
+  pad.addEventListener("pointerdown",begin);pad.addEventListener("pointermove",move);pad.addEventListener("pointerup",end);pad.addEventListener("pointercancel",end);pad.addEventListener("pointerleave",function(e){if(drawing&&e.pointerType==="mouse")end()});
+  document.querySelectorAll("[data-sample]").forEach(function(b){b.addEventListener("click",function(){stroke=sample(b.getAttribute("data-sample"));store.set("ail22-stroke",stroke);padRender(true)})});
+
+  /* ================= Stress your stroke ================= */
+  var sp=$("spad"),sc=sp.getContext("2d"),base=[],baseA=null,GRID=16;
+  var BR=store.get("ail22-breaks",{})||{};
+  var DIALS=[["Noise","rNoise","oNoise","bNoise","dNoise"],["Occ","rOcc","oOcc","bOcc","dOcc"],["Scale","rScale","oScale","bScale","dScale"]];
+  function stressed(){
+    var nz=+$("rNoise").value/100,oc=+$("rOcc").value/100*.6,sk=+$("rScale").value/100,Q=base.map(function(p){return [p[0],p[1]]}),i;
+    if(oc>0){var n=Q.length,s=Math.floor(n*(.5-oc/2)),e=Math.ceil(n*(.5+oc/2));Q=Q.slice(0,s).concat(Q.slice(e))}
+    if(sk>0){var f=1-sk*.93,cx=sp.width/2,cy=sp.height/2,out=[];Q.forEach(function(p){var x=Math.round((cx+(p[0]-cx)*f)/GRID)*GRID,y=Math.round((cy+(p[1]-cy)*f)/GRID)*GRID,l=out[out.length-1];if(!l||l[0]!==x||l[1]!==y)out.push([x,y])});Q=out}
+    if(nz>0){var r=rng(99),amp=nz*34*(sk>0?1-sk*.8:1);Q=Q.map(function(p){return [p[0]+(r()-.5)*2*amp,p[1]+(r()-.5)*2*amp]})}
+    return Q;
+  }
+  function stressRender(){
+    var nz=+$("rNoise").value,oc=+$("rOcc").value,sk=+$("rScale").value;
+    $("oNoise").textContent=nz+"%";$("oOcc").textContent=Math.round(oc*.6)+"% hidden";$("oScale").textContent=sk?Math.round(100-sk*.93)+"% of full size":"full size";
+    sc.clearRect(0,0,sp.width,sp.height);
+    if(sk>0){sc.fillStyle="rgba(79,209,232,.35)";for(var x=0;x<=sp.width;x+=GRID)for(var y=0;y<=sp.height;y+=GRID)sc.fillRect(x-1,y-1,2,2)}
+    if(!base.length){$("vBase").textContent="—";$("vNow").textContent="—";$("cBase").textContent="";$("cNow").textContent="";var s0=$("stressStatus");s0.className="status";s0.textContent="No stroke yet. Draw one in the pad above, or use a sample.";return}
+    drawStroke(sc,base,"rgba(255,255,255,.22)",3);
+    var Q=stressed();drawStroke(sc,Q,"#4fd1e8",3.5,oc>0?Math.max(40,GRID*2.5):0);
+    var A=analyze(Q);$("vBase").textContent=baseA.label;$("cBase").textContent=baseA.conf?baseA.conf+"%":"";$("vNow").textContent=A.label;$("cNow").textContent=A.conf?A.conf+"%":"";
+    var changed=A.label!==baseA.label;$("versus").className="versus"+(changed?" changed":"");
+    var active=[nz,oc,sk],on=active.filter(function(v){return v>0}).length;
+    if(changed&&on===1){var k=nz?"Noise":oc?"Occ":"Scale",lv=nz||oc||sk;if(BR[k]==null||lv<BR[k]){BR[k]=lv;store.set("ail22-breaks",BR)}}
+    DIALS.forEach(function(d){var v=BR[d[0]];$(d[4]).className="dial"+(v!=null?" broke":"");$(d[3]).textContent=v!=null?"changed the answer at "+v+"% on the dial":"no change yet"});
+    var st=$("stressStatus"),nb=Object.keys(BR).length;
+    if(baseA.label==="Not sure"||!baseA.conf){st.className="status bad";st.textContent="Under clean conditions the rules already could not name this stroke, so there is nothing to break. Draw a clearer line, circle, or triangle above, or use a sample."}
+    else if(!on){st.className="status";st.textContent="Clean conditions: “"+baseA.label+"” at "+baseA.conf+"%. Move one dial."+(nb?" So far "+nb+" of 3 dials have changed the answer for this stroke.":"")}
+    else if(changed){st.className="status ok";st.textContent="The stroke did not change. The conditions did, and the interpretation went from “"+baseA.label+"” to “"+A.label+".” "+A.why+(on>1?" (More than one dial is on, so set the others to zero to find each breaking point.)":"")}
+    else{st.className="status";st.textContent="Still “"+A.label+"”"+(A.conf?", now at "+A.conf+"%":"")+". Enough evidence remains for the rule. Keep going, or try another dial."+(oc>60&&baseA.label==="Line"?" A line survives heavy occlusion: what is left still points the same way.":"")}
+  }
+  function stressLoad(keep){
+    base=(stroke||[]).map(function(p){return [p[0],p[1]]});baseA=analyze(base);
+    if(!keep){BR={};store.del("ail22-breaks");DIALS.forEach(function(d){$(d[1]).value=0})}
+    stressRender();
+  }
+  DIALS.forEach(function(d){$(d[1]).addEventListener("input",stressRender)});
+  $("stressReset").addEventListener("click",function(){DIALS.forEach(function(d){$(d[1]).value=0});stressRender()});
+  document.querySelectorAll("[data-ssample]").forEach(function(b){b.addEventListener("click",function(){stroke=sample(b.getAttribute("data-ssample"));store.set("ail22-stroke",stroke);padRender(true)})});
+  if(stroke.length)padRender(true,true);else stressLoad(true);
+})();
+</script>
+</body>
+</html>
